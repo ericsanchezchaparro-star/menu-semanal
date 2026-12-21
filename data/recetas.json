@@ -98,7 +98,7 @@
     },
     {
       "id": "calabacines-rellenos-atun", "nombre": "Calabacines rellenos de atún gratinados", "tipo": "principal", "cocina": "mediterránea", "dificultad": "media", "min": 40, "equipo": ["horno", "microondas", "vitro"],
-      "ing": { "calabacin": 700, "atun": 160, "cebolla": 150, "tomate_frito": 150, "queso_rallado": 40, "huevo": 120, "pan_integral": 87, "aceite": 10 },
+      "ing": { "calabacin": 700, "atun": 160, "cebolla": 150, "tomate_frito": 190, "queso_rallado": 40, "huevo": 120, "pan_integral": 87, "aceite": 10 },
       "pasos": ["Parte los calabacines a lo largo y cuécelos 6 min en el microondas. Vacía la pulpa con una cuchara.", "Sofríe la cebolla en el aceite, añade la pulpa picada, el atún, el tomate y los huevos batidos; remueve 3 min.", "Rellena los calabacines, cubre con el queso y gratina a 200 °C 15 min. Sirve con el pan."]
     },
     {
@@ -118,7 +118,7 @@
     },
     {
       "id": "macarrones-atun-tomate", "nombre": "Macarrones integrales con atún y tomate", "tipo": "principal", "cocina": "italiana", "dificultad": "facil", "min": 20, "equipo": ["vitro"],
-      "ing": { "macarron_integral": 160, "atun": 160, "tomate_frito": 200, "cebolla": 150, "oregano": 1, "queso_rallado": 20, "aceite": 10, "mezcla_ensalada": 125 },
+      "ing": { "macarron_integral": 160, "atun": 160, "tomate_frito": 380, "cebolla": 150, "oregano": 1, "queso_rallado": 20, "aceite": 10, "mezcla_ensalada": 125 },
       "pasos": ["Cuece la pasta según el paquete.", "Pocha la cebolla en el aceite, añade el tomate, el atún y el orégano; calienta 5 min.", "Mezcla con la pasta y espolvorea el queso. Acompaña con la ensalada."]
     },
     {
@@ -682,6 +682,131 @@
       "id": "ten-datiles-yogur", "nombre": "Dátiles con almendras; yogur griego", "tipo": "tentempie", "cocina": "magrebí", "origen": "Marruecos", "dificultad": "facil", "min": 2, "equipo": [],
       "ing": { "datiles": 60, "almendras": 30, "yogur_griego": 250 },
       "pasos": ["A media mañana: tres dátiles y unas almendras.", "Por la tarde: un yogur griego."]
+    },
+    {
+      "id": "lubina-judias-patata", "nombre": "Lubina al horno con judías verdes y patata", "tipo": "principal", "cocina": "mediterránea", "dificultad": "facil", "min": 35, "equipo": ["horno", "vitro"],
+      "ing": { "lubina": 400, "judia_verde_cong": 300, "patata": 460, "ajo": 10, "limon_zumo": 15, "perejil": 2, "aceite": 20 },
+      "pasos": ["Corta las patatas en rodajas finas, mézclalas con la mitad del aceite y sal y hornea a 200 °C 20 min.", "Pon los filetes de lubina sobre las patatas, riega con el limón y hornea 10-12 min más.", "Mientras, cuece las judías verdes 8 min y saltéalas 2 min con el ajo laminado y el resto del aceite.", "Sirve el pescado con las patatas y las judías, con perejil por encima."]
+    },
+    {
+      "id": "lubina-pisto-arroz", "nombre": "Lubina a la plancha con pisto y arroz integral", "tipo": "principal", "cocina": "española", "dificultad": "facil", "min": 35, "equipo": ["vitro"],
+      "ing": { "lubina": 400, "calabacin": 350, "pimiento_rojo": 250, "cebolla": 150, "tomate_triturado": 200, "arroz_integral": 120, "aceite": 20 },
+      "pasos": ["Cuece el arroz integral según el paquete.", "Pocha la cebolla y el pimiento en dados con la mitad del aceite 8 min; añade el calabacín y cocina 6 min; agrega el tomate y cuece 8 min.", "Haz la lubina a la plancha con el resto del aceite, 3 min por la piel y 1 min por el otro lado.", "Sirve con el pisto y el arroz."]
+    },
+    {
+      "id": "bacalao-garbanzos-espinacas", "nombre": "Bacalao con garbanzos y espinacas", "tipo": "principal", "cocina": "española", "dificultad": "facil", "min": 25, "equipo": ["vitro"],
+      "ing": { "bacalao": 400, "garbanzos": 400, "espinaca_cong": 300, "ajo": 10, "pimenton": 3, "tomate_triturado": 200, "aceite": 20 },
+      "pasos": ["Dora el ajo laminado en el aceite, añade el pimentón y el tomate y cuece 5 min.", "Incorpora las espinacas y cocina hasta que se evapore el agua.", "Añade los garbanzos escurridos y 100 ml de agua; cuando hierva, pon encima el bacalao en trozos.", "Tapa y cuece 6-8 min hasta que el pescado se separe en lascas."]
+    },
+    {
+      "id": "bacalao-vizcaina-patata", "nombre": "Bacalao con pimientos, tomate y patata", "tipo": "principal", "cocina": "española", "dificultad": "facil", "min": 40, "equipo": ["vitro"],
+      "ing": { "bacalao": 400, "pimiento_rojo": 250, "cebolla": 150, "ajo": 5, "tomate_triturado": 400, "patata": 460, "aceite": 20 },
+      "pasos": ["Pocha la cebolla, el pimiento en tiras y el ajo en el aceite 10 min.", "Añade el tomate y cuece 8 min.", "Agrega la patata en rodajas finas y 200 ml de agua y cuece tapado 12 min.", "Coloca el bacalao encima, tapa y cuece 7 min más."]
+    },
+    {
+      "id": "salmon-cuscus-calabacin", "nombre": "Salmón a la plancha con cuscús, calabacín y salsa de yogur", "tipo": "principal", "cocina": "mediterránea", "dificultad": "facil", "min": 20, "equipo": ["vitro"],
+      "ing": { "salmon": 250, "cuscus": 140, "calabacin": 350, "limon_zumo": 15, "yogur_griego": 100, "eneldo": 1, "aceite": 10 },
+      "pasos": ["Hidrata el cuscús con el mismo volumen de agua hirviendo con sal, tapado 5 min.", "Saltea el calabacín en medias lunas con el aceite 6 min.", "Haz el salmón a la plancha 3-4 min por lado.", "Mezcla el yogur con el eneldo y el limón y sírvelo con el salmón, el cuscús y el calabacín."]
+    },
+    {
+      "id": "merluza-coliflor-judias", "nombre": "Merluza a la plancha con puré de coliflor y judías verdes", "tipo": "principal", "cocina": "mediterránea", "dificultad": "facil", "min": 25, "equipo": ["vitro", "batidora_mano"],
+      "ing": { "merluza": 400, "coliflor_cong": 600, "judia_verde_cong": 200, "leche": 100, "ajo": 5, "aceite": 20, "pan_integral": 58 },
+      "pasos": ["Cuece la coliflor 12 min; escúrrela y tritúrala con la leche, la mitad del aceite y sal.", "Cuece las judías verdes 8 min y saltéalas con el ajo.", "Haz la merluza a la plancha con el resto del aceite 3 min por lado.", "Sirve con el puré, las judías y el pan."]
+    },
+    {
+      "id": "merluza-panaderas", "nombre": "Merluza al horno con patatas panaderas", "tipo": "principal", "cocina": "española", "dificultad": "facil", "min": 45, "equipo": ["horno"],
+      "ing": { "merluza": 400, "patata": 460, "cebolla": 150, "pimiento_verde": 110, "ajo": 5, "perejil": 2, "aceite": 20, "mezcla_ensalada": 125 },
+      "pasos": ["Corta las patatas en rodajas finas, la cebolla en plumas y el pimiento en tiras; mézclalas con el aceite y sal.", "Hornea a 190 °C 30 min, removiendo a mitad.", "Pon la merluza encima con el ajo y el perejil picados y hornea 10 min más.", "Sirve con la ensalada."]
+    },
+    {
+      "id": "pavo-curry-basmati", "nombre": "Pavo al curry con arroz basmati y espinacas", "tipo": "principal", "cocina": "india", "dificultad": "facil", "min": 30, "equipo": ["vitro"],
+      "ing": { "pavo": 300, "cebolla": 150, "ajo": 5, "curry": 6, "tomate_triturado": 200, "yogur_griego": 100, "espinaca_cong": 150, "arroz_basmati": 150, "aceite": 15 },
+      "pasos": ["Cuece el arroz.", "Dora el pavo en dados en el aceite y sácalo. Pocha la cebolla y el ajo 5 min y añade el curry.", "Agrega el tomate y las espinacas y cuece 8 min.", "Vuelve a poner el pavo, cuece 3 min y retira del fuego; añade el yogur. Sirve con el arroz."]
+    },
+    {
+      "id": "brochetas-pavo-cuscus", "nombre": "Brochetas de pavo con calabacín, cuscús y yogur", "tipo": "principal", "cocina": "oriente medio", "dificultad": "facil", "min": 25, "equipo": ["freidora"],
+      "ing": { "pavo": 280, "calabacin": 350, "pimiento_rojo": 250, "comino": 2, "pimenton": 2, "cuscus": 140, "yogur_griego": 100, "aceite": 15 },
+      "pasos": ["Corta el pavo, el calabacín y el pimiento en dados y mézclalos con el aceite, el comino, el pimentón y sal.", "Ensártalos en brochetas y hazlas en la freidora a 200 °C 12 min, dando la vuelta a mitad.", "Hidrata el cuscús.", "Sirve con el yogur con sal y comino."]
+    },
+    {
+      "id": "solomillo-boniato-brocoli", "nombre": "Solomillo de cerdo con boniato asado y brócoli", "tipo": "principal", "cocina": "mediterránea", "dificultad": "facil", "min": 40, "equipo": ["horno", "vitro"],
+      "ing": { "solomillo_cerdo": 500, "boniato": 380, "brocoli_cong": 300, "romero": 1, "ajo": 5, "aceite": 15, "mostaza": 15 },
+      "pasos": ["Corta el boniato en gajos, mézclalo con la mitad del aceite, el romero y sal y hornea a 200 °C 20 min.", "Unta el solomillo con la mostaza, dóralo en la sartén por todos los lados y pásalo al horno con el boniato 12-15 min.", "Cuece el brócoli 5 min y saltéalo con el ajo.", "Deja reposar la carne 3 min, córtala en medallones y sirve."]
+    },
+    {
+      "id": "solomillo-champinon-arroz", "nombre": "Solomillo de cerdo con champiñones y arroz", "tipo": "principal", "cocina": "española", "dificultad": "facil", "min": 30, "equipo": ["vitro"],
+      "ing": { "solomillo_cerdo": 500, "champinon": 300, "cebolla": 150, "ajo": 5, "tomillo": 1, "arroz_integral": 120, "aceite": 15 },
+      "pasos": ["Cuece el arroz integral.", "Corta el solomillo en medallones y dóralos 3 min por lado; sácalos.", "Saltea la cebolla y los champiñones laminados con el ajo y el tomillo 8 min.", "Vuelve a poner la carne con 80 ml de agua, cocina 3 min y sirve con el arroz."]
+    },
+    {
+      "id": "calabaza-garbanzos-feta", "nombre": "Calabaza asada con garbanzos, feta y huevo", "tipo": "principal", "cocina": "mediterránea", "dificultad": "facil", "min": 35, "equipo": ["horno", "vitro"],
+      "ing": { "calabaza": 560, "garbanzos": 400, "feta": 80, "huevo": 120, "comino": 2, "espinaca_baby": 100, "aceite": 15 },
+      "pasos": ["Mezcla la calabaza en dados y los garbanzos escurridos con el aceite, el comino y sal.", "Hornea a 200 °C 25 min, removiendo a mitad.", "Cuece los huevos 10 min.", "Sirve sobre las espinacas con el feta desmigado y el huevo partido."]
+    },
+    {
+      "id": "pollo-puerros-champinones", "nombre": "Pollo con puerros y champiñones con arroz", "tipo": "principal", "cocina": "mediterránea", "dificultad": "facil", "min": 30, "equipo": ["vitro"],
+      "ing": { "pechuga_pollo": 400, "puerro": 300, "champinon": 300, "leche": 200, "harina_trigo": 10, "arroz_redondo": 140, "aceite": 15 },
+      "pasos": ["Cuece el arroz.", "Dora el pollo en tiras en el aceite y sácalo.", "Pocha el puerro en rodajas y los champiñones 8 min; añade la harina y remueve 1 min.", "Agrega la leche poco a poco y cuece 3 min hasta que espese; vuelve a poner el pollo y sirve con el arroz."]
+    },
+    {
+      "id": "bol-pollo-hummus", "nombre": "Bol de pollo, hummus, cuscús y verduras asadas", "tipo": "principal", "cocina": "oriente medio", "dificultad": "facil", "min": 30, "equipo": ["horno"],
+      "ing": { "pechuga_pollo": 300, "hummus": 120, "cuscus": 120, "calabacin": 350, "pimiento_rojo": 250, "comino": 2, "pimenton": 2, "aceite": 15 },
+      "pasos": ["Corta el calabacín y el pimiento en trozos y el pollo en tiras; mézclalos con el aceite, el comino, el pimentón y sal.", "Hornea a 200 °C 20 min.", "Hidrata el cuscús.", "Monta los boles con el cuscús, las verduras, el pollo y el hummus."]
+    },
+    {
+      "id": "pasta-horno-espinacas-mozzarella", "nombre": "Macarrones al horno con pollo, espinacas y mozzarella", "tipo": "principal", "cocina": "italiana", "dificultad": "facil", "min": 35, "equipo": ["vitro", "horno"],
+      "ing": { "macarron_integral": 160, "picada_pollo": 250, "espinaca_cong": 300, "tomate_triturado": 400, "mozzarella": 125, "cebolla": 75, "oregano": 1, "aceite": 10 },
+      "pasos": ["Cuece la pasta 2 min menos de lo que indique el paquete.", "Sofríe la cebolla y la carne 6 min, añade las espinacas y el tomate y cuece 8 min.", "Mezcla con la pasta en una fuente, cubre con la mozzarella en trozos y el orégano.", "Gratina a 220 °C 8-10 min."]
+    },
+    {
+      "id": "bol-pollo-mexicano", "nombre": "Bol mexicano de pollo con arroz, alubias y salsa", "tipo": "principal", "cocina": "mexicana", "dificultad": "facil", "min": 25, "equipo": ["vitro"],
+      "ing": { "pechuga_pollo": 400, "sazonador_fajitas": 10, "salsa_mexicana": 200, "alubia_roja": 200, "arroz_redondo": 120, "maiz_cong": 150, "lechuga": 100, "aceite": 10 },
+      "pasos": ["Cuece el arroz y, al final, añade el maíz 3 min.", "Saltea el pollo en tiras con el aceite y el sazonador 6 min.", "Calienta las alubias escurridas.", "Monta los boles con lechuga, arroz con maíz, alubias, pollo y la salsa por encima."]
+    },
+    {
+      "id": "tacos-carne-pico", "nombre": "Tacos de carne picada con pico de gallo y aguacate", "tipo": "principal", "cocina": "mexicana", "dificultad": "facil", "min": 25, "equipo": ["vitro"],
+      "ing": { "picada_vacuno": 300, "tortilla_maiz": 200, "tomate": 260, "cebolla_morada": 60, "cilantro": 10, "limon_zumo": 15, "aguacate": 270, "lechuga": 100, "comino": 2, "pimenton": 2 },
+      "pasos": ["Dora la carne con el comino, el pimentón y sal 8 min, deshaciéndola bien.", "Pica el tomate, la cebolla morada y el cilantro y alíñalos con el limón y sal: es el pico de gallo.", "Calienta las tortillas en la sartén.", "Rellena con lechuga, carne, pico de gallo y aguacate en láminas."]
+    },
+    {
+      "id": "pollo-feta-cuscus", "nombre": "Pollo al horno con tomate cherry, feta y cuscús", "tipo": "principal", "cocina": "griega", "dificultad": "facil", "min": 30, "equipo": ["horno"],
+      "ing": { "pechuga_pollo": 400, "tomate_cherry": 250, "feta": 80, "aceitunas_negras": 40, "oregano": 2, "cuscus": 130, "aceite": 15, "limon_zumo": 10 },
+      "pasos": ["Pon el pollo en una fuente con los cherry, las aceitunas, el orégano, el aceite, el limón y sal.", "Hornea a 200 °C 20 min.", "Añade el feta desmigado y hornea 3 min más.", "Hidrata el cuscús y sírvelo con el pollo y su jugo."]
+    },
+    {
+      "id": "ramen-pollo-shiitake", "nombre": "Ramen de pollo con shiitake y huevo", "tipo": "principal", "cocina": "japonesa", "dificultad": "media", "min": 30, "equipo": ["vitro"],
+      "ing": { "ramen": 160, "pechuga_pollo": 300, "shiitake": 240, "huevo": 120, "cebolleta": 125, "salsa_soja": 30, "miso": 20, "caldo": 10, "espinaca_baby": 100, "aceite": 5 },
+      "pasos": ["Cuece los huevos 7 min, enfríalos y pélalos.", "Calienta 1 l de agua con el caldo, la soja y el miso disuelto. Añade el pollo en tiras finas y las setas laminadas y cuece 8 min.", "Cuece los fideos aparte según el paquete y repártelos en dos cuencos con las espinacas.", "Vierte el caldo con el pollo y las setas encima y termina con el huevo partido y la cebolleta."]
+    },
+    {
+      "id": "tortilla-setas-patata", "nombre": "Tortilla de setas y patata con ensalada", "tipo": "principal", "cocina": "española", "dificultad": "facil", "min": 35, "equipo": ["vitro", "microondas"],
+      "ing": { "huevo": 360, "setas_cong": 450, "patata": 460, "cebolla": 75, "aceite": 20, "mezcla_ensalada": 125, "tomate": 130 },
+      "pasos": ["Corta la patata en láminas finas y hazla en el microondas tapada 8 min con sal.", "Saltea la cebolla y las setas en la mitad del aceite hasta que se evapore el agua.", "Bate los huevos, mezcla con la patata y las setas y cuaja la tortilla en la sartén con el resto del aceite, 4 min por lado.", "Sirve con la ensalada y el tomate."]
+    },
+    {
+      "id": "tofu-teriyaki-freidora", "nombre": "Tofu crujiente teriyaki con arroz y brócoli", "tipo": "principal", "cocina": "japonesa", "dificultad": "facil", "min": 30, "equipo": ["freidora", "vitro"],
+      "ing": { "tofu": 400, "harina_trigo": 15, "salsa_teriyaki": 40, "arroz_redondo": 150, "brocoli_cong": 300, "sesamo": 5, "aceite": 10 },
+      "pasos": ["Seca bien el tofu, córtalo en dados, pásalo por la harina y el aceite y hazlo en la freidora a 200 °C 15 min, moviendo la cesta.", "Cuece el arroz y el brócoli.", "Saltea el tofu 1 min con la salsa teriyaki.", "Sirve sobre el arroz con el brócoli y el sésamo."]
+    },
+    {
+      "id": "alubias-gambas-espinacas", "nombre": "Alubias blancas con gambas y espinacas", "tipo": "principal", "cocina": "española", "dificultad": "facil", "min": 25, "equipo": ["vitro"],
+      "ing": { "alubia_blanca": 400, "gambas": 250, "espinaca_cong": 300, "ajo": 10, "pimenton": 3, "tomate_triturado": 200, "aceite": 15, "pan_integral": 58 },
+      "pasos": ["Dora el ajo en el aceite, añade el pimentón y el tomate y cuece 5 min.", "Agrega las espinacas y cocina 4 min.", "Incorpora las alubias escurridas y 150 ml de agua y cuece 5 min.", "Añade las gambas y cuece 3 min. Sirve con el pan."]
+    },
+    {
+      "id": "ensalada-lentejas-atun", "nombre": "Ensalada de lentejas con atún, verduras y huevo", "tipo": "principal", "cocina": "mediterránea", "dificultad": "facil", "min": 15, "equipo": ["vitro"],
+      "ing": { "lentejas": 400, "atun": 120, "tomate": 130, "pimiento_verde": 110, "cebolla_morada": 60, "pepino": 190, "huevo": 120, "vinagre": 10, "aceite": 20 },
+      "pasos": ["Cuece los huevos 10 min y pélalos.", "Enjuaga y escurre las lentejas.", "Pica el tomate, el pimiento, la cebolla y el pepino.", "Mezcla todo con el atún escurrido, aliña con aceite, vinagre y sal y sirve con el huevo."]
+    },
+    {
+      "id": "ternera-guisada-patatas", "nombre": "Ternera guisada con patatas y zanahoria", "tipo": "principal", "cocina": "española", "dificultad": "facil", "min": 50, "equipo": ["vitro"],
+      "ing": { "ternera": 420, "patata": 460, "zanahoria": 160, "cebolla": 150, "ajo": 5, "tomate_triturado": 200, "laurel": 1, "aceite": 15 },
+      "pasos": ["Corta la ternera en dados y dórala en el aceite; sácala.", "Pocha la cebolla y el ajo 6 min, añade el tomate y cuece 3 min.", "Vuelve a poner la carne con la zanahoria en rodajas, el laurel y 500 ml de agua; cuece tapado 20 min.", "Añade las patatas en trozos y cuece 15 min más."]
+    },
+    {
+      "id": "lomo-pimientos-patatas", "nombre": "Lomo de cerdo con pimientos asados y patatas", "tipo": "principal", "cocina": "española", "dificultad": "facil", "min": 45, "equipo": ["horno", "vitro"],
+      "ing": { "lomo_cerdo": 400, "pimiento_rojo": 500, "patata": 460, "ajo": 5, "aceite": 20 },
+      "pasos": ["Asa los pimientos enteros con las patatas en gajos a 200 °C 35 min, con la mitad del aceite y sal.", "Pela los pimientos, córtalos en tiras y alíñalos con el ajo picado y su jugo.", "Haz los filetes de lomo a la plancha con el resto del aceite 2-3 min por lado.", "Sirve con los pimientos y las patatas."]
     }
   ]
 }

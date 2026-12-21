@@ -1,5 +1,5 @@
 // Caché primero: la app funciona sin conexión dentro del súper.
-const VERSION = "menu-semanal-v5";
+const VERSION = "menu-semanal-v6";
 const ARCHIVOS = [
   "./", "index.html", "app.css", "app.js", "planificador.js", "trabajador.js", "datos.json", "manifest.webmanifest",
   "iconos/icono.svg", "iconos/icono-180.png", "iconos/icono-192.png", "iconos/icono-512.png",

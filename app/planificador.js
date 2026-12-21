@@ -273,7 +273,14 @@ export function evaluar(plan, ctx) {
   });
 
   const tiendas = [...new Set(compra.map((c) => c.tienda))];
-  return { coste, extra, compra, desperdicio, tirar, congelar, sobrasInv, edadInv, ajustes, dias, tiendas };
+  // comidas y cenas no se repiten en la semana (desayunos y tentempiés sí pueden)
+  const vistas = new Set();
+  let repetidos = 0;
+  for (const s of plan.slots) {
+    if (!s.receta || !s.rac || D.recetas[s.receta].tipo !== "principal") continue;
+    if (vistas.has(s.receta)) repetidos++; else vistas.add(s.receta);
+  }
+  return { coste, extra, repetidos, compra, desperdicio, tirar, congelar, sobrasInv, edadInv, ajustes, dias, tiendas };
 }
 
 /** Penalización total de un plan ya evaluado (menos es mejor). */
@@ -305,7 +312,7 @@ export function puntuar(plan, ev, ctx) {
     vistos[x.receta] = (vistos[x.receta] || 0) + 1;
     if (r.tipo === "principal") {
       principales++;
-      if (vistos[x.receta] > 1) s += 18;
+      if (vistos[x.receta] > 1) s += ctx.construyendo ? 40 : 2000; // regla dura: ver cumple()
       if (r.pescado) pescado++;
       if (r.legumbre) legumbre++;
       if (r.carneRoja) roja++;
@@ -400,7 +407,12 @@ export function optimizar(planBase, ctx, opciones = {}) {
       if (k2 === null) {
         const c = cand[s.toma];
         if (!c.length) continue;
-        s.receta = coger(c);
+        if (TIPO_DE_TOMA[s.toma] === "principal") {
+          const usadas = principalesEnUso(p, k);
+          const libresC = c.filter((id) => !usadas.has(id));
+          if (!libresC.length) continue;
+          s.receta = coger(libresC);
+        } else s.receta = coger(c);
       }
       const nuevo = valorar(p);
       if (nuevo.s <= act.s || rnd() < Math.exp((act.s - nuevo.s) / T)) act = nuevo;
@@ -416,6 +428,13 @@ export function optimizar(planBase, ctx, opciones = {}) {
   return mejor;
 }
 
+/** Comidas y cenas ya puestas en otros huecos (no se repiten en la semana). */
+function principalesEnUso(p, k) {
+  const u = new Set();
+  p.slots.forEach((x, j) => { if (j !== k && x.receta && x.rac && TIPO_DE_TOMA[x.toma] === "principal") u.add(x.receta); });
+  return u;
+}
+
 /**
  * Construcción voraz con azar: rellena los huecos libres en orden aleatorio eligiendo, en cada uno,
  * una de las 3 recetas que menos empeoran el plan (contando lo que ya está comprado).
@@ -428,7 +447,9 @@ function construir(plan, libres, cand, ctx, rnd) {
   for (const k of orden) {
     const s = p.slots[k];
     const notas = [];
+    const usadas = TIPO_DE_TOMA[s.toma] === "principal" ? principalesEnUso(p, k) : null;
     for (const id of cand[s.toma]) {
+      if (usadas?.has(id)) continue;
       s.receta = id;
       notas.push({ id, v: puntuar(p, evaluar(p, cc), cc) });
     }
@@ -447,8 +468,15 @@ export function planificar(planBase, ctx, opciones = {}) {
   const semilla = opciones.semilla ?? Date.now();
   const r = optimizar(planBase, ctx, { ...opciones, semilla });
   if (cumple(r.ev, ctx)) return { ...r, ok: true };
-  const barato = optimizar(planBase, { ...ctx, modo: "barato" }, { iter: 2000, reinicios: 3, semilla: semilla + 1 });
-  barato.s = puntuar(barato.plan, barato.ev, ctx);
+  // semana más barata sin sobras; si la primera búsqueda se atasca en sobras, se reintenta con otra semilla
+  let barato = null;
+  for (let intento = 0; intento < 3; intento++) {
+    const b = optimizar(planBase, { ...ctx, modo: "barato" }, { iter: 3000, reinicios: 4, semilla: semilla + 1 + intento * 97 });
+    b.s = puntuar(b.plan, b.ev, ctx);
+    const valido = (x) => x.ev.desperdicio === 0 && x.ev.repetidos === 0;
+    if (!barato || (valido(b) && !valido(barato)) || (valido(b) === valido(barato) && b.ev.coste + b.ev.extra < barato.ev.coste + barato.ev.extra)) barato = b;
+    if (cumple(barato.ev, ctx) || (valido(barato) && barato.ev.coste > (ctx.presupuesto ?? Infinity) * 1.08)) break;
+  }
   if (!cumple(barato.ev, ctx)) return { ...barato, ok: false, minimo: barato.ev.coste, minimoExtra: barato.ev.extra };
   const fijas = { slots: barato.plan.slots.map((x) => ({ ...x })) };
   const mejora = optimizar(fijas, ctx, { iter: 2500, reinicios: 1, semilla: semilla + 2 });
@@ -465,8 +493,9 @@ function pulir(mejor, libres, cand, ctx, valorar, rondas = 4) {
     for (const k of libres) {
       const s = p.slots[k];
       let elegido = s.receta;
+      const usadas = TIPO_DE_TOMA[s.toma] === "principal" ? principalesEnUso(p, k) : null;
       for (const id of cand[s.toma]) {
-        if (id === elegido) continue;
+        if (id === elegido || usadas?.has(id)) continue;
         s.receta = id;
         const v = valorar(p);
         if (v.s < act.s - 1e-9) { act = v; elegido = id; mejoro = true; }
@@ -480,13 +509,23 @@ function pulir(mejor, libres, cand, ctx, valorar, rondas = 4) {
 
 /** ¿Cumple las reglas duras? (presupuesto y cero sobras) */
 export function cumple(ev, ctx) {
-  return ev.coste <= (ctx.presupuesto ?? Infinity) + 1e-9 && ev.extra <= (ctx.extra ?? Infinity) + 1e-9 && ev.desperdicio === 0;
+  return ev.coste <= (ctx.presupuesto ?? Infinity) + 1e-9 && ev.extra <= (ctx.extra ?? Infinity) + 1e-9 && ev.desperdicio === 0 && ev.repetidos === 0;
 }
 
 /**
  * Alternativas para cambiar el plato del hueco k. Primero las que encajan tal cual;
  * si hay pocas, prueba reajustando otros platos no fijados y lo indica.
  */
+/** Calorías de cada día dentro de ±10 % (o no peor que antes, si ya se salía). */
+function kcalBien(ev, antes) {
+  return ev.dias.every((d, i) => {
+    if (!d.tomas || !d.objetivo) return true;
+    const dev = Math.abs(d.kcal - d.objetivo) / d.objetivo;
+    const dev0 = antes ? Math.abs(antes.dias[i].kcal - antes.dias[i].objetivo) / (antes.dias[i].objetivo || 1) : 0;
+    return dev <= Math.max(0.1, dev0) + 1e-9;
+  });
+}
+
 export function alternativas(plan, k, ctx, max = 5) {
   const s = plan.slots[k];
   const actual = s.receta;
@@ -499,7 +538,7 @@ export function alternativas(plan, k, ctx, max = 5) {
     if (id === actual) continue;
     const p = { slots: plan.slots.map((x, j) => (j === k ? { ...x, receta: id } : x)) };
     const ev = evaluar(p, ctx);
-    lista.push({ id, ev, s: puntuar(p, ev, ctx), ok: cumple(ev, ctx), plan: p, cambios: [] });
+    lista.push({ id, ev, s: puntuar(p, ev, ctx), ok: cumple(ev, ctx) && kcalBien(ev, evActual), plan: p, cambios: [] });
   }
   lista.sort((a, b) => (b.ok - a.ok) || a.s - b.s);
   const buenas = lista.filter((a) => a.ok).slice(0, max);
@@ -519,7 +558,7 @@ export function alternativas(plan, k, ctx, max = 5) {
           if (id === p.slots[j].receta) continue;
           const q = { slots: p.slots.map((x, i) => (i === j ? { ...x, receta: id } : x)) };
           const ev = evaluar(q, ctx);
-          const v = { j, q, ev, s: puntuar(q, ev, ctx), ok: cumple(ev, ctx) };
+          const v = { j, q, ev, s: puntuar(q, ev, ctx), ok: cumple(ev, ctx) && kcalBien(ev, evActual) };
           if (!mejor || (v.ok && !mejor.ok) || (v.ok === mejor.ok && v.s < mejor.s)) mejor = v;
         }
       }

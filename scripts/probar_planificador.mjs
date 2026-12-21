@@ -21,6 +21,7 @@ function comprobar(nombre, r, ctx, casa) {
   const ev = r.ev;
   if (ev.coste > ctx.presupuesto + 1e-9) fallo(`${nombre}: ${ev.coste.toFixed(2)} € > ${ctx.presupuesto} €`);
   if (ev.extra > (ctx.extra ?? Infinity) + 1e-9) fallo(`${nombre}: botes ${ev.extra.toFixed(2)} € > ${ctx.extra} €`);
+  { const pr = r.plan.slots.filter((s) => s.receta && s.rac && ctx.D.recetas[s.receta].tipo === "principal").map((s) => s.receta); if (new Set(pr).size !== pr.length) fallo(`${nombre}: comida o cena repetida`); }
   if (ev.desperdicio > 0) fallo(`${nombre}: sobra comida perecedera ${JSON.stringify(ev.tirar)}`);
   r.plan.slots.forEach((s) => {
     if (s.rac === 0 && s.receta) fallo(`${nombre}: hay receta en una toma fuera de casa`);
@@ -54,6 +55,7 @@ function comprobar(nombre, r, ctx, casa) {
 const presupuestos = [90, 100, 110];
 const t0 = Date.now();
 const costes = [];
+let noLlega = 0;
 for (let n = 0; n < SEMANAS; n++) {
   const presupuesto = presupuestos[n % 3];
   // variar los escenarios: cocinas, chino, fuera de casa, vetadas
@@ -71,6 +73,14 @@ for (let n = 0; n < SEMANAS; n++) {
   const r = optimizar(semanaVacia(casa), ctx, { semilla: 1000 + n });
   const ms = Date.now() - t;
   const nombre = `semana ${n + 1} (${presupuesto} €)`;
+  if (!r.ok) {
+    // no cabe: la app no enseña el plan, avisa del mínimo. Con todas las cocinas sí debe caber.
+    console.log(`${nombre}: no llega; mínimo encontrado ${r.minimo.toFixed(2)} € (${cocinas.length} cocinas)`);
+    noLlega++;
+    if (cocinas.length === COCINAS.length) fallo(`${nombre}: no cabe ni con todas las cocinas`);
+    if (r.minimo <= presupuesto && r.minimoExtra <= 15) fallo(`${nombre}: dice que no llega pero el mínimo cabe`);
+    continue;
+  }
   comprobar(nombre, r, ctx, casa);
   costes.push(r.ev.coste);
   const huecos = r.plan.slots.filter((s) => s.rac).length;
@@ -121,6 +131,6 @@ for (let n = 0; n < SEMANAS; n++) {
   if (cumple(r.ev, ctx)) fallo("50 € no debería ser alcanzable");
   console.log(`presupuesto de 50 €: imposible, el mínimo encontrado es ${r.ev.coste.toFixed(2)} €`);
 }
-console.log(`\n${SEMANAS} semanas en ${((Date.now() - t0) / 1000).toFixed(1)} s; coste medio ${(costes.reduce((a, b) => a + b, 0) / costes.length).toFixed(2)} €`);
+console.log(`\n${SEMANAS} semanas en ${((Date.now() - t0) / 1000).toFixed(1)} s; no llegan ${noLlega}; coste medio ${(costes.reduce((a, b) => a + b, 0) / costes.length).toFixed(2)} €`);
 console.log(fallos ? `${fallos} fallos` : "Todo correcto");
 process.exit(fallos ? 1 : 0);

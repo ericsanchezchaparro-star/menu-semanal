@@ -98,7 +98,7 @@
     { "id": "harina_trigo", "nombre": "Harina de trigo", "grupo": "cereal", "vida": "despensa", "n": [340, 10, 1.2, 72, 3], "opciones": [{ "p": "29100" }], "casa": true },
 
     { "id": "tomate_triturado", "nombre": "Tomate triturado", "grupo": "verdura", "vida": "abierto", "n": [24, 1.2, 0.2, 4, 1.2], "opciones": [{ "p": "16044" }, { "p": "16043" }] },
-    { "id": "tomate_frito", "nombre": "Tomate frito sin azúcares añadidos", "grupo": "salsa", "vida": "abierto", "n": [60, 1.6, 3.2, 6, 1.7], "opciones": [{ "p": "17330" }] },
+    { "id": "tomate_frito", "nombre": "Tomate frito", "grupo": "salsa", "vida": "abierto", "n": [60, 1.6, 3.2, 6, 1.7], "opciones": [{ "p": "17153" }, { "p": "17330" }] },
     { "id": "salsa_mexicana", "nombre": "Salsa mexicana", "grupo": "salsa", "vida": "abierto", "n": [40, 1, 0.5, 7, 1.5], "opciones": [{ "p": "16827" }] },
     { "id": "caldo", "nombre": "Caldo de pollo en pastillas", "grupo": "condimento", "vida": "despensa", "n": [250, 10, 15, 20, 0], "ud": { "g": 10, "s": "pastilla de caldo", "pl": "pastillas de caldo" }, "opciones": [{ "p": "7867" }] },
     { "id": "sazonador_fajitas", "nombre": "Sazonador para fajitas (sobre)", "grupo": "condimento", "vida": "despensa", "n": [300, 8, 5, 50, 10], "ud": { "g": 17, "s": "sobre", "pl": "sobres" }, "opciones": [{ "p": "23353" }] },
@@ -157,6 +157,7 @@
     { "id": "anacardos", "nombre": "Anacardos naturales", "grupo": "fruto_seco", "vida": "despensa", "n": [580,18,46,30,3], "opciones": [{"p": "23365"}] },
     { "id": "datiles", "nombre": "Dátiles sin hueso", "grupo": "fruta", "vida": "despensa", "n": [282,2.5,0.4,75,8], "opciones": [{"p": "15301"}] },
     { "id": "pasas", "nombre": "Pasas sultanas", "grupo": "fruta", "vida": "despensa", "n": [299,3,0.5,79,3.7], "opciones": [{"p": "23010"}] },
-    { "id": "fideo_fino", "nombre": "Fideo mediano", "grupo": "cereal", "vida": "despensa", "n": [355,12,1.5,72,3], "opciones": [{"p": "6256"}] }
+    { "id": "fideo_fino", "nombre": "Fideo mediano", "grupo": "cereal", "vida": "despensa", "n": [355,12,1.5,72,3], "opciones": [{"p": "6256"}] },
+    { "id": "lubina", "nombre": "Filetes de lubina", "grupo": "pescado", "proteina": "pescado", "vida": "fresco", "n": [97,18.4,2.5,0,0], "opciones": [{"p": "87313"}] }
   ]
 }

@@ -329,6 +329,13 @@ function avisoImposible() {
     <p>La semana cabe en ${eur.format(fallo.presupuesto)}, pero necesita <span class="cifra">${eur.format(fallo.minimoExtra)}</span> en botes que duran meses y el extra está en ${eur.format(fallo.extra)}.</p>
     <div class="acciones-nota"><button class="boton primario" data-subir-extra="${subeE}">Subir el extra a ${eur.format(subeE)} y planificar</button></div></section>`;
   }
+  if (fallo.minimo <= fallo.presupuesto + 1e-9 && !(fallo.minimoExtra > fallo.extra)) {
+    return `<section class="imposible" aria-labelledby="imp-t">
+    <h2 id="imp-t">No he cuadrado la semana</h2>
+    <p>No he encontrado una semana sin repetir comidas ni cenas y sin que sobre nada con estos tipos de cocina. Prueba a generar otra vez o a añadir tipos de cocina.</p>
+    <div class="acciones-nota"><button class="boton primario" data-generar>Probar otra vez</button>
+      ${estado.aj.cocinas.length < COCINAS.length ? `<a class="boton" href="#/ajustes">Añadir más tipos de cocina</a>` : ""}</div></section>`;
+  }
   const sube = Math.ceil(fallo.minimo);
   return `<section class="imposible" aria-labelledby="imp-t">
     <h2 id="imp-t">Con ${eur.format(fallo.presupuesto)} no llega</h2>

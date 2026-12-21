@@ -344,8 +344,10 @@ export function puntuar(plan, ev, ctx) {
 /** Recetas que pueden ir en una toma según los ajustes. */
 export function candidatas(D, toma, aj) {
   const tipo = TIPO_DE_TOMA[toma];
+  const recientes = new Set(aj.recientes || []); // comidas y cenas de las semanas anteriores: no se repiten
   return Object.values(D.recetas).filter((r) =>
     r.tipo === tipo &&
+    (tipo !== "principal" || !recientes.has(r.id)) &&
     !r.faltan.length &&
     !(aj.vetadas || []).includes(r.id) &&
     (aj.chino !== false || !r.chino) &&

@@ -104,12 +104,22 @@ for (let n = 0; n < SEMANAS; n++) {
 {
   let inventario = { ...inventarioCasa }, edad = {};
   const aj = { cocinas: COCINAS, chino: true, vetadas: [], dificultad: "media" };
-  for (let w = 0; w < 4; w++) {
-    const ctx = { D, inventario, edad, obj, presupuesto: 90, aj };
-    const r = optimizar(semanaVacia(), ctx, { semilla: 500 + w });
+  const hist = [];
+  for (let w = 0; w < 5; w++) {
+    // no repetir comidas ni cenas en el mes (3 semanas anteriores); si no cuadra, en tres semanas (2 anteriores)
+    let r, ctx, ventana;
+    for (ventana of [3, 2]) {
+      ctx = { D, inventario, edad, obj, presupuesto: 90, extra: 15, aj: { ...aj, recientes: hist.slice(-ventana).flat() } };
+      r = optimizar(semanaVacia(), ctx, { semilla: 500 + w });
+      if (r.ok) break;
+    }
+    if (!r.ok) { fallo(`cadena semana ${w + 1}: no cuadra ni sin repetir en tres semanas`); break; }
     comprobar(`cadena semana ${w + 1}`, r, ctx);
-    console.log(`cadena semana ${w + 1}: ${r.ev.coste.toFixed(2)} €, ${Object.keys(r.ev.sobrasInv).length} cosas en casa`);
-    inventario = r.ev.sobrasInv; edad = r.ev.edadInv;
+    const pr = r.plan.slots.filter((s) => s.receta && D.recetas[s.receta].tipo === "principal").map((s) => s.receta);
+    const repetidas = pr.filter((id) => hist.slice(-ventana).flat().includes(id));
+    if (repetidas.length) fallo(`cadena semana ${w + 1}: repite ${repetidas.join(", ")}`);
+    console.log(`cadena semana ${w + 1}: ${r.ev.coste.toFixed(2)} €, sin repetir en ${ventana + 1} semanas, ${Object.keys(r.ev.sobrasInv).length} cosas en casa`);
+    hist.push(pr); inventario = r.ev.sobrasInv; edad = r.ev.edadInv;
   }
 }
 // comer fuera abarata la semana: compara la semana más barata con todo en casa y con 6 comidas fuera

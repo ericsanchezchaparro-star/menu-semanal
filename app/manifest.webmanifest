@@ -1,0 +1,18 @@
+{
+  "name": "Menú semanal",
+  "short_name": "Menú",
+  "description": "Menú semanal sano y lista de la compra de Mercadona sin pasarse del presupuesto ni tirar comida.",
+  "lang": "es-ES",
+  "start_url": "./#/semana",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f5f1",
+  "theme_color": "#1f3d34",
+  "icons": [
+    { "src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "iconos/icono.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T11:01:59.276Z",
+  "title": "Design System: Menú semanal",
+  "extensions": {
+    "colorMeta": {
+      "verde-toldo": {
+        "role": "tertiary",
+        "displayName": "Verde toldo",
+        "canonical": "#1f3d34",
+        "tonalRamp": [
+          "#020e0a",
+          "#132c25",
+          "#2e4c43",
+          "#4f6e64",
+          "#719186",
+          "#9ab5ac",
+          "#c4d6cf",
+          "#e9f0ee"
+        ]
+      },
+      "verde-toldo-2": {
+        "role": "tertiary",
+        "displayName": "Verde toldo 2",
+        "canonical": "#2a5145",
+        "tonalRamp": [
+          "#010f0a",
+          "#0b2d24",
+          "#274e42",
+          "#487063",
+          "#6b9386",
+          "#95b7ab",
+          "#c1d7cf",
+          "#e8f1ee"
+        ]
+      },
+      "verde-claro": {
+        "role": "tertiary",
+        "displayName": "Verde claro",
+        "canonical": "#c9dcd3",
+        "tonalRamp": [
+          "#060d0a",
+          "#1d2a24",
+          "#394942",
+          "#5a6b63",
+          "#7c8e86",
+          "#a3b2ab",
+          "#cad4cf",
+          "#ebefee"
+        ]
+      },
+      "suelo": {
+        "role": "neutral",
+        "displayName": "Suelo",
+        "canonical": "#f3f5f1",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262724",
+          "#444642",
+          "#656763",
+          "#888a86",
+          "#adaeab",
+          "#d0d1cf",
+          "#eeeeee"
+        ]
+      },
+      "papel": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#141a17",
+        "tonalRamp": [
+          "#090c0a",
+          "#222825",
+          "#404743",
+          "#616864",
+          "#848b87",
+          "#a9b0ac",
+          "#ced2d0",
+          "#edefee"
+        ]
+      },
+      "tinta-2": {
+        "role": "neutral",
+        "displayName": "Tinta 2",
+        "canonical": "#46544c",
+        "tonalRamp": [
+          "#070d09",
+          "#1e2923",
+          "#3b4941",
+          "#5c6a62",
+          "#7e8d85",
+          "#a5b2aa",
+          "#cbd3ce",
+          "#ecefed"
+        ]
+      },
+      "tinta-3": {
+        "role": "neutral",
+        "displayName": "Tinta 3",
+        "canonical": "#6a7770",
+        "tonalRamp": [
+          "#070d0a",
+          "#1f2924",
+          "#3c4842",
+          "#5d6a63",
+          "#808d86",
+          "#a6b1ab",
+          "#cbd3cf",
+          "#ecefee"
+        ]
+      },
+      "linea": {
+        "role": "neutral",
+        "displayName": "Línea",
+        "canonical": "#d6ded9",
+        "tonalRamp": [
+          "#090c0a",
+          "#232825",
+          "#404743",
+          "#616864",
+          "#848b87",
+          "#a9b0ac",
+          "#ced2cf",
+          "#edefee"
+        ]
+      },
+      "linea-2": {
+        "role": "neutral",
+        "displayName": "Línea 2",
+        "canonical": "#b8c4bd",
+        "tonalRamp": [
+          "#080c0a",
+          "#212924",
+          "#3e4842",
+          "#5e6963",
+          "#818c86",
+          "#a7b1ab",
+          "#ccd3cf",
+          "#edefee"
+        ]
+      },
+      "amarillo-precio": {
+        "role": "primary",
+        "displayName": "Amarillo cartel de precio",
+        "canonical": "#ffe14d",
+        "tonalRamp": [
+          "#160800",
+          "#3a2100",
+          "#5e4000",
+          "#806300",
+          "#a58700",
+          "#c5ae39",
+          "#e0d290",
+          "#f4efd6"
+        ]
+      },
+      "coral": {
+        "role": "secondary",
+        "displayName": "Coral de aviso",
+        "canonical": "#ff7a59",
+        "tonalRamp": [
+          "#270000",
+          "#5a0000",
+          "#890000",
+          "#b2330e",
+          "#dc5a3a",
+          "#f98b6f",
+          "#ffbca9",
+          "#ffe7df"
+        ]
+      },
+      "coral-suave": {
+        "role": "secondary",
+        "displayName": "Coral suave",
+        "canonical": "#ffe6de",
+        "tonalRamp": [
+          "#110906",
+          "#32221d",
+          "#534039",
+          "#76615a",
+          "#9a837c",
+          "#bda9a3",
+          "#dbceca",
+          "#f2edeb"
+        ]
+      },
+      "coral-tinta": {
+        "role": "secondary",
+        "displayName": "Coral tinta",
+        "canonical": "#8f2c12",
+        "tonalRamp": [
+          "#230000",
+          "#520000",
+          "#7e1b00",
+          "#a64229",
+          "#cf664c",
+          "#ed937c",
+          "#fdc1b1",
+          "#ffe8e2"
+        ]
+      },
+      "verde-bien": {
+        "role": "tertiary",
+        "displayName": "Verde bien",
+        "canonical": "#1f7a4d",
+        "tonalRamp": [
+          "#001202",
+          "#003311",
+          "#00552b",
+          "#1d784b",
+          "#489d6e",
+          "#7cc097",
+          "#b3ddc2",
+          "#e3f3e8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "cifra-cartel": {
+        "displayName": "Cifra de cartel",
+        "purpose": "Solo el importe del cartel principal (4rem en Semana, 3rem en Compra)."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Título de la cabecera; 2.5rem en el nombre de receta. Mayúsculas."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Día, tienda, secciones de receta, título de la hoja. Mayúsculas, filete de 3 px debajo."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Títulos de nota, etiquetas de precio, cantidades y cifras de datos."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido en la fuente del sistema; pasos de receta a 68ch."
+      },
+      "plato": {
+        "displayName": "Plato",
+        "purpose": "Nombre del plato en filas y alternativas."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Comida del día y pasillo del súper, en mayúsculas tinta-3."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sombra-cartel",
+        "value": "0 10px 18px -6px rgb(20 26 23 / 0.28), 0 2px 3px rgb(20 26 23 / 0.12)",
+        "purpose": "Cartel de presupuesto y de compra; aviso imposible."
+      },
+      {
+        "name": "sombra-etiqueta",
+        "value": "0 3px 6px -2px rgb(20 26 23 / 0.3)",
+        "purpose": "Etiquetas de precio; se quita al marcar el artículo."
+      },
+      {
+        "name": "sombra-hoja",
+        "value": "0 -12px 32px -8px rgb(20 26 23 / 0.28)",
+        "purpose": "Hoja inferior de cambiar plato."
+      }
+    ],
+    "motion": [
+      {
+        "name": "salida",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Curva única de salida para transiciones y entradas."
+      },
+      {
+        "name": "clavar",
+        "value": "0.7s salida: translateY(-14px) rotate(-4deg) scale(1.03) → rotate(-1.1deg)",
+        "purpose": "El cartel se clava al aparecer."
+      },
+      {
+        "name": "llenar",
+        "value": "0.9s 0.15s salida: scaleX(0) → 1",
+        "purpose": "La barra del presupuesto se llena tras clavarse el cartel."
+      },
+      {
+        "name": "subir",
+        "value": "0.35s salida: translateY(40px), opacity 0 → reposo",
+        "purpose": "Entrada de la hoja inferior."
+      },
+      {
+        "name": "estado",
+        "value": "0.15s",
+        "purpose": "Cambios de fondo en botones, casillas y celdas."
+      },
+      {
+        "name": "reducido",
+        "value": "prefers-reduced-motion: duraciones a 0.01ms",
+        "purpose": "Sin movimiento cuando el sistema lo pide."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "columna",
+        "value": "600px"
+      },
+      {
+        "name": "escritorio",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón primario",
+      "kind": "button",
+      "refersTo": "boton-primario",
+      "description": "Acción principal en el cuerpo: generar, ajustar, planificar.",
+      "html": "<button class=\"ds-boton ds-primario\">Generar la semana</button>",
+      "css": ":host{--verde:#1f3d34;--verde-2:#2a5145;--verde-claro:#c9dcd3;--suelo:#f3f5f1;--papel:#fff;--tinta:#141a17;--tinta-2:#46544c;--tinta-3:#6a7770;--linea:#d6ded9;--linea-2:#b8c4bd;--fluor:#ffe14d;--coral:#ff7a59;--coral-suave:#ffe6de;--coral-tinta:#8f2c12;--rotulo:'Barlow Condensed','Arial Narrow',sans-serif;--texto:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--salida:cubic-bezier(0.16,1,0.3,1);} .ds-boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:2px solid var(--tinta,#141a17);border-radius:4px;background:var(--papel,#fff);color:var(--tinta,#141a17);font:700 1rem/1 var(--texto,system-ui);cursor:pointer;transition:background-color .15s,transform .15s var(--salida,ease);} .ds-boton:hover{background:var(--suelo,#f3f5f1);} .ds-boton:active{transform:translateY(1px);} .ds-boton:focus-visible{outline:3px solid var(--verde,#1f3d34);outline-offset:2px;} .ds-primario{background:var(--tinta,#141a17);color:var(--suelo,#f3f5f1);} .ds-primario:hover{background:#2b3530;}"
+    },
+    {
+      "name": "Botón base",
+      "kind": "button",
+      "refersTo": "boton",
+      "description": "Acción secundaria en papel con borde de tinta.",
+      "html": "<button class=\"ds-boton\">Presupuesto y cocinas</button>",
+      "css": ":host{--verde:#1f3d34;--verde-2:#2a5145;--verde-claro:#c9dcd3;--suelo:#f3f5f1;--papel:#fff;--tinta:#141a17;--tinta-2:#46544c;--tinta-3:#6a7770;--linea:#d6ded9;--linea-2:#b8c4bd;--fluor:#ffe14d;--coral:#ff7a59;--coral-suave:#ffe6de;--coral-tinta:#8f2c12;--rotulo:'Barlow Condensed','Arial Narrow',sans-serif;--texto:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--salida:cubic-bezier(0.16,1,0.3,1);} .ds-boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:2px solid var(--tinta,#141a17);border-radius:4px;background:var(--papel,#fff);color:var(--tinta,#141a17);font:700 1rem/1 var(--texto,system-ui);cursor:pointer;transition:background-color .15s,transform .15s var(--salida,ease);} .ds-boton:hover{background:var(--suelo,#f3f5f1);} .ds-boton:active{transform:translateY(1px);} .ds-boton:focus-visible{outline:3px solid var(--verde,#1f3d34);outline-offset:2px;}"
+    },
+    {
+      "name": "Botón claro sobre toldo",
+      "kind": "button",
+      "refersTo": "boton-claro",
+      "description": "Acción de la cabecera verde.",
+      "html": "<div class=\"ds-toldo\"><button class=\"ds-boton ds-claro\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4v4.5H15\"/></svg>Nueva</button></div>",
+      "css": ":host{--verde:#1f3d34;--verde-2:#2a5145;--verde-claro:#c9dcd3;--suelo:#f3f5f1;--papel:#fff;--tinta:#141a17;--tinta-2:#46544c;--tinta-3:#6a7770;--linea:#d6ded9;--linea-2:#b8c4bd;--fluor:#ffe14d;--coral:#ff7a59;--coral-suave:#ffe6de;--coral-tinta:#8f2c12;--rotulo:'Barlow Condensed','Arial Narrow',sans-serif;--texto:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--salida:cubic-bezier(0.16,1,0.3,1);} .ds-boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:2px solid var(--tinta,#141a17);border-radius:4px;background:var(--papel,#fff);color:var(--tinta,#141a17);font:700 1rem/1 var(--texto,system-ui);cursor:pointer;transition:background-color .15s,transform .15s var(--salida,ease);} .ds-boton:hover{background:var(--suelo,#f3f5f1);} .ds-boton:active{transform:translateY(1px);} .ds-boton:focus-visible{outline:3px solid var(--verde,#1f3d34);outline-offset:2px;} .ds-toldo{background:var(--verde,#1f3d34);padding:16px;} .ds-claro{background:transparent;border-color:var(--verde-claro,#c9dcd3);color:var(--suelo,#f3f5f1);} .ds-claro:hover{background:var(--verde-2,#2a5145);} .ds-claro:focus-visible{outline-color:var(--suelo,#f3f5f1);}"
+    },
+    {
+      "name": "Cartel de presupuesto",
+      "kind": "custom",
+      "refersTo": "cartel",
+      "description": "Firma: cartel amarillo clavado con chincheta, solo para dinero.",
+      "html": "<div class=\"ds-cartel\"><div class=\"ds-l1\"><span class=\"ds-total\">89,61 €</span><span class=\"ds-de\">de 90,00 €</span></div><div class=\"ds-barra\"><i style=\"width:99%\"></i></div><p class=\"ds-resto\">Te sobran 0,39 €</p></div>",
+      "css": ":host{--verde:#1f3d34;--verde-2:#2a5145;--verde-claro:#c9dcd3;--suelo:#f3f5f1;--papel:#fff;--tinta:#141a17;--tinta-2:#46544c;--tinta-3:#6a7770;--linea:#d6ded9;--linea-2:#b8c4bd;--fluor:#ffe14d;--coral:#ff7a59;--coral-suave:#ffe6de;--coral-tinta:#8f2c12;--rotulo:'Barlow Condensed','Arial Narrow',sans-serif;--texto:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--salida:cubic-bezier(0.16,1,0.3,1);} .ds-cartel{position:relative;margin:16px;background:var(--fluor,#ffe14d);color:var(--tinta,#141a17);border-radius:2px;padding:24px 16px 16px;box-shadow:0 10px 18px -6px rgb(20 26 23 / .28),0 2px 3px rgb(20 26 23 / .12);transform:rotate(-1.1deg);} .ds-cartel::before{content:'';position:absolute;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--verde,#1f3d34);box-shadow:0 2px 3px rgb(20 26 23 / .4),inset -2px -2px 0 rgb(0 0 0 / .25);} .ds-l1{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;} .ds-total{font:800 4rem/.85 var(--rotulo);letter-spacing:-.01em;font-variant-numeric:tabular-nums;} .ds-de{font:600 1.375rem/1 var(--rotulo);} .ds-barra{height:10px;background:rgb(20 26 23 / .14);border-radius:1px;margin:12px 0 8px;overflow:hidden;} .ds-barra i{display:block;height:100%;background:var(--tinta,#141a17);} .ds-resto{margin:0;font:600 .9375rem var(--texto);}"
+    },
+    {
+      "name": "Etiqueta de precio",
+      "kind": "chip",
+      "refersTo": "etiqueta-precio",
+      "description": "Precio de cada artículo o diferencia de coste; giro distinto por fila.",
+      "html": "<span class=\"ds-precio\">1,40 €</span> <span class=\"ds-precio ds-g2\">1,15 €</span> <span class=\"ds-precio ds-baja\">−0,80 €</span>",
+      "css": ":host{--verde:#1f3d34;--verde-2:#2a5145;--verde-claro:#c9dcd3;--suelo:#f3f5f1;--papel:#fff;--tinta:#141a17;--tinta-2:#46544c;--tinta-3:#6a7770;--linea:#d6ded9;--linea-2:#b8c4bd;--fluor:#ffe14d;--coral:#ff7a59;--coral-suave:#ffe6de;--coral-tinta:#8f2c12;--rotulo:'Barlow Condensed','Arial Narrow',sans-serif;--texto:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--salida:cubic-bezier(0.16,1,0.3,1);} .ds-precio{display:inline-block;background:var(--fluor,#ffe14d);color:var(--tinta,#141a17);font:800 1.125rem/1 var(--rotulo);padding:5px 7px 4px;border-radius:2px;transform:rotate(-1.6deg);box-shadow:0 3px 6px -2px rgb(20 26 23 / .3);white-space:nowrap;} .ds-g2{transform:rotate(-.5deg);} .ds-baja{background:var(--verde-claro,#c9dcd3);transform:rotate(.6deg);}"
+    },
+    {
+      "name": "Nota de atención",
+      "kind": "card",
+      "refersTo": "nota-atencion",
+      "description": "Aviso que pide acción, en coral.",
+      "html": "<div class=\"ds-nota\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4 2.8 19.5h18.4z\"/><path d=\"M12 10v4.5M12 17.2v.3\"/></svg><div><h3>Sobraría comida</h3><p>Cambia algún plato o rehaz la semana.</p></div></div>",
+      "css": ":host{--verde:#1f3d34;--verde-2:#2a5145;--verde-claro:#c9dcd3;--suelo:#f3f5f1;--papel:#fff;--tinta:#141a17;--tinta-2:#46544c;--tinta-3:#6a7770;--linea:#d6ded9;--linea-2:#b8c4bd;--fluor:#ffe14d;--coral:#ff7a59;--coral-suave:#ffe6de;--coral-tinta:#8f2c12;--rotulo:'Barlow Condensed','Arial Narrow',sans-serif;--texto:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--salida:cubic-bezier(0.16,1,0.3,1);} .ds-nota{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border:2px solid var(--coral,#ff7a59);border-radius:4px;background:var(--coral-suave,#ffe6de);color:var(--tinta,#141a17);font:1rem/1.5 var(--texto);} .ds-nota svg{color:var(--coral-tinta,#8f2c12);flex:none;margin-top:1px;} .ds-nota h3{margin:0;font:800 1.25rem/1.1 var(--rotulo);text-transform:uppercase;} .ds-nota p{margin:4px 0 0;}"
+    },
+    {
+      "name": "Entrada",
+      "kind": "input",
+      "refersTo": "entrada",
+      "description": "Campo de texto o número.",
+      "html": "<input class=\"ds-entrada\" placeholder=\"Añadir alimento\">",
+      "css": ":host{--verde:#1f3d34;--verde-2:#2a5145;--verde-claro:#c9dcd3;--suelo:#f3f5f1;--papel:#fff;--tinta:#141a17;--tinta-2:#46544c;--tinta-3:#6a7770;--linea:#d6ded9;--linea-2:#b8c4bd;--fluor:#ffe14d;--coral:#ff7a59;--coral-suave:#ffe6de;--coral-tinta:#8f2c12;--rotulo:'Barlow Condensed','Arial Narrow',sans-serif;--texto:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--salida:cubic-bezier(0.16,1,0.3,1);} .ds-entrada{min-height:48px;border:2px solid var(--tinta,#141a17);border-radius:4px;background:var(--papel,#fff);padding:0 12px;font:600 1.0625rem var(--texto);color:var(--tinta,#141a17);width:100%;} .ds-entrada::placeholder{color:var(--tinta-3,#6a7770);} .ds-entrada:focus-visible{outline:3px solid var(--verde,#1f3d34);outline-offset:2px;}"
+    },
+    {
+      "name": "Chip de filtro",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Selección múltiple (cocinas); marcado en tinta.",
+      "html": "<label class=\"ds-chip\"><input type=\"checkbox\" checked><span>mediterránea</span></label> <label class=\"ds-chip\"><input type=\"checkbox\"><span>asiática</span></label>",
+      "css": ":host{--verde:#1f3d34;--verde-2:#2a5145;--verde-claro:#c9dcd3;--suelo:#f3f5f1;--papel:#fff;--tinta:#141a17;--tinta-2:#46544c;--tinta-3:#6a7770;--linea:#d6ded9;--linea-2:#b8c4bd;--fluor:#ffe14d;--coral:#ff7a59;--coral-suave:#ffe6de;--coral-tinta:#8f2c12;--rotulo:'Barlow Condensed','Arial Narrow',sans-serif;--texto:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--salida:cubic-bezier(0.16,1,0.3,1);} .ds-chip{position:relative;display:inline-block;} .ds-chip input{position:absolute;opacity:0;inset:0;cursor:pointer;} .ds-chip span{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:2px solid var(--tinta,#141a17);border-radius:3px;font:600 1rem var(--texto);background:var(--papel,#fff);color:var(--tinta,#141a17);} .ds-chip span::before{content:'';width:10px;height:10px;border-radius:1px;border:2px solid var(--tinta,#141a17);} .ds-chip input:checked+span{background:var(--tinta,#141a17);color:var(--suelo,#f3f5f1);} .ds-chip input:checked+span::before{background:var(--suelo,#f3f5f1);border-color:var(--suelo,#f3f5f1);} .ds-chip input:focus-visible+span{outline:3px solid var(--verde,#1f3d34);outline-offset:2px;}"
+    },
+    {
+      "name": "Pestañas",
+      "kind": "nav",
+      "refersTo": "pestanas",
+      "description": "Barra inferior fija en verde toldo; activa en suelo con raya superior.",
+      "html": "<nav class=\"ds-pestanas\"><a aria-current=\"page\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"1.5\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/></svg>Semana</a><a href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 4h2.2l2.1 10.6a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.2L20 8H6.2\"/><circle cx=\"9.5\" cy=\"19.5\" r=\"1.3\"/><circle cx=\"17\" cy=\"19.5\" r=\"1.3\"/></svg>Compra</a><a href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z\"/></svg>En casa</a><a href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/></svg>Ajustes</a></nav>",
+      "css": ":host{--verde:#1f3d34;--verde-2:#2a5145;--verde-claro:#c9dcd3;--suelo:#f3f5f1;--papel:#fff;--tinta:#141a17;--tinta-2:#46544c;--tinta-3:#6a7770;--linea:#d6ded9;--linea-2:#b8c4bd;--fluor:#ffe14d;--coral:#ff7a59;--coral-suave:#ffe6de;--coral-tinta:#8f2c12;--rotulo:'Barlow Condensed','Arial Narrow',sans-serif;--texto:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--salida:cubic-bezier(0.16,1,0.3,1);} .ds-pestanas{display:grid;grid-template-columns:repeat(4,1fr);height:64px;background:var(--verde,#1f3d34);border-top:1px solid #16302a;} .ds-pestanas a{display:grid;place-items:center;align-content:center;gap:2px;color:var(--verde-claro,#c9dcd3);text-decoration:none;font:600 .75rem var(--texto);position:relative;} .ds-pestanas a:hover,.ds-pestanas a[aria-current=page]{color:var(--suelo,#f3f5f1);} .ds-pestanas a[aria-current=page]::after{content:'';position:absolute;top:0;left:30%;right:30%;height:3px;background:var(--suelo,#f3f5f1);} .ds-pestanas a:focus-visible{outline:3px solid var(--suelo,#f3f5f1);outline-offset:-3px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Cartel de mercado",
+    "overview": "El dinero se lee como en un puesto de mercado. Cada coste es un cartelito amarillo clavado con chincheta y el presupuesto de la semana es el cartel principal, con cifras gruesas de rotulador en letra condensada. El resto de la app es el puesto: un toldo verde oscuro arriba y abajo, un suelo pálido y frío, tinta casi negra, filetes gruesos de tinta separando días y secciones, esquinas casi rectas. No hay fotos de comida, ni degradados, ni tarjetas redondeadas de recetario; la categoría (verde fresco, fotos, cantos redondos) queda rechazada a propósito.\n\nLa densidad es de lista de trabajo: filas de 60 a 64 px, separadas por líneas finas, que se leen de un vistazo en el móvil con una mano. La jerarquía la llevan los rótulos condensados en mayúsculas y los filetes de 3 px, no las cajas. Solo el cartel y las etiquetas de precio salen del plano: están giradas un grado, con sombra suave, como papel clavado sobre el mostrador. Es una app de un solo usuario, solo móvil (columna máxima de 600 px), en español.",
+    "keyCharacteristics": [
+      "Toldo verde oscuro (cabecera y barra de pestañas) enmarcando un suelo claro.",
+      "Amarillo fluorescente reservado al dinero; coral reservado a lo que pide atención.",
+      "Cifras y rótulos en Barlow Condensed autoalojada; texto corrido en la fuente del sistema.",
+      "Filetes de tinta de 3 px bajo cada cabecera de sección; líneas de 1 px entre filas.",
+      "Esquinas de 2 a 4 px; nada redondeado salvo la hoja inferior y el interruptor.",
+      "Firma: el cartel de precio amarillo, girado y clavado con chincheta."
+    ],
+    "rules": [
+      {
+        "name": "La regla del dinero amarillo",
+        "body": "El amarillo solo pinta dinero: el cartel de presupuesto, las etiquetas de precio y la diferencia de coste. Botones, pestaña activa, casillas, chips, foco y selección van en tinta o en verde. Si algo amarillo no es un precio, sobra.",
+        "section": "colors"
+      },
+      {
+        "name": "La regla del coral que avisa",
+        "body": "El coral solo aparece cuando hay que hacer algo o algo va mal. Nunca decora.",
+        "section": "colors"
+      },
+      {
+        "name": "La regla del rotulador",
+        "body": "Las cifras de dinero, kcal, macros y cantidades van en Barlow Condensed 800; el texto que se lee en frases, nunca.",
+        "section": "typography"
+      },
+      {
+        "name": "La regla del papel clavado",
+        "body": "Solo lo que es un cartel (dinero, o el aviso de presupuesto imposible) se gira y hace sombra. Todo lo demás está plano sobre el suelo.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do reservar el amarillo (#ffe14d) para importes: cartel de presupuesto, etiquetas de precio y diferencias de coste.",
+      "Do usar el coral solo para avisos que piden acción o para el presupuesto imposible.",
+      "Do rotular cifras y cabeceras en Barlow Condensed 800 en mayúsculas, con un filete de 3 px en tinta debajo.",
+      "Do variar el giro de las etiquetas de precio por fila (−1.6°, −0.5°, 0.6°, −1.1°).",
+      "Do mantener esquinas de 2 a 4 px y bordes de control de 2 px en tinta.",
+      "Do marcar el estado activo (pestaña, casilla, chip) en tinta o suelo, y el foco con un contorno de 3 px en verde toldo.",
+      "Do usar iconos de trazo SVG de 24 px con trazo 2 y puntas redondas."
+    ],
+    "donts": [
+      "Don't pintar de amarillo botones, pestañas, casillas, chips, foco, selección ni cajas de carga.",
+      "Don't usar fotos de comida, degradados ni tarjetas redondeadas de recetario.",
+      "Don't girar ni dar sombra a nada que no sea un cartel (dinero o presupuesto imposible).",
+      "Don't usar Barlow Condensed para texto corrido ni la fuente del sistema para cifras de dinero.",
+      "Don't redondear esquinas por encima de 4 px salvo la hoja inferior, su asa, el interruptor y la chincheta."
+    ]
+  }
+}

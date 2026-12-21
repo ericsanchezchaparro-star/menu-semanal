@@ -1,0 +1,11 @@
+{
+  "name": "menu-semanal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "descargar": "node scripts/descargar_mercadona.mjs",
+    "datos": "node scripts/construir_datos.mjs",
+    "probar": "node scripts/probar_planificador.mjs",
+    "servir": "node scripts/servir.mjs 8080"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "nota": "Precios aproximados de un supermercado asiático (diciembre de 2026). Se pueden corregir desde Ajustes.",
+  "productos": [
+    { "id": "gochujang", "nombre": "Gochujang (pasta de pimiento coreana)", "precio": 4.5, "g": 500, "formato": "Tarro" },
+    { "id": "salsa_pescado", "nombre": "Salsa de pescado", "precio": 2.5, "g": 700, "formato": "Botella" },
+    { "id": "salsa_ostras", "nombre": "Salsa de ostras", "precio": 2.8, "g": 510, "formato": "Botella" },
+    { "id": "aceite_sesamo", "nombre": "Aceite de sésamo tostado", "precio": 2.9, "g": 150, "formato": "Botella" },
+    { "id": "pasta_curry_rojo", "nombre": "Pasta de curry rojo", "precio": 1.6, "g": 114, "formato": "Lata" },
+    { "id": "mirin", "nombre": "Mirin", "precio": 3.0, "g": 300, "formato": "Botella" },
+    { "id": "udon", "nombre": "Fideos udon (3 raciones)", "precio": 2.2, "g": 600, "formato": "Paquete" },
+    { "id": "kimchi", "nombre": "Kimchi", "precio": 3.95, "g": 400, "formato": "Tarro" },
+    { "id": "miso", "nombre": "Pasta de miso", "precio": 3.2, "g": 300, "formato": "Tarrina" },
+    { "id": "vinagre_arroz", "nombre": "Vinagre de arroz", "precio": 2.2, "g": 500, "formato": "Botella" }
+  ]
+}

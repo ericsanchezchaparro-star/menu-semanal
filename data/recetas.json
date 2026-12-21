@@ -1,0 +1,687 @@
+{
+  "leyenda": "Cantidades en gramos para 2 raciones. tipo: principal (comida o cena), desayuno o tentempie (media mañana + merienda de un día). equipo: vitro, horno, microondas, freidora, batidora_mano, batidora_pie, tostadora.",
+  "recetas": [
+    {
+      "id": "lentejas-estofadas", "nombre": "Lentejas estofadas con verduras", "tipo": "principal", "cocina": "española", "dificultad": "facil", "min": 35, "equipo": ["vitro"],
+      "ing": { "lentejas": 600, "zanahoria": 160, "cebolla": 150, "pimiento_verde": 110, "patata": 230, "ajo": 10, "tomate_triturado": 200, "pimenton": 4, "comino": 2, "laurel": 1, "aceite": 20, "caldo": 10 },
+      "pasos": ["Pica la cebolla, el pimiento y el ajo; pela y corta en rodajas la zanahoria y en dados la patata.", "Sofríe cebolla, pimiento y ajo 5 min en una olla con el aceite.", "Añade el tomate, el pimentón y el comino y cocina 3 min.", "Agrega patata, zanahoria, laurel, la pastilla de caldo y 600 ml de agua. Cuece 15 min.", "Añade las lentejas escurridas y cuece 8 min más. Ajusta de sal."]
+    },
+    {
+      "id": "garbanzos-espinacas-huevo", "nombre": "Garbanzos con espinacas y huevo", "tipo": "principal", "cocina": "española", "dificultad": "facil", "min": 25, "equipo": ["vitro"],
+      "ing": { "garbanzos": 400, "espinaca_cong": 300, "ajo": 10, "pimenton": 4, "comino": 2, "tomate_triturado": 200, "huevo": 240, "pan_integral": 58, "aceite": 20 },
+      "pasos": ["Cuece 4 huevos 10 min, enfría y pela.", "Dora el ajo laminado y la rebanada de pan en el aceite; retira el pan.", "Añade pimentón y comino fuera del fuego y luego el tomate; cocina 5 min.", "Incorpora las espinacas congeladas y cocina hasta que se evapore el agua.", "Añade los garbanzos escurridos y el pan desmenuzado; cocina 5 min. Sirve con los huevos en mitades."]
+    },
+    {
+      "id": "pollo-horno-patatas", "nombre": "Pollo al horno con patatas y pimiento", "tipo": "principal", "cocina": "española", "dificultad": "facil", "min": 50, "equipo": ["horno"],
+      "ing": { "contramuslo": 450, "patata": 460, "pimiento_rojo": 250, "cebolla": 150, "ajo": 10, "romero": 2, "limon_zumo": 30, "aceite": 20 },
+      "pasos": ["Precalienta el horno a 200 °C.", "Corta las patatas en rodajas finas, el pimiento en tiras y la cebolla en juliana. Ponlo en la bandeja con la mitad del aceite y sal; hornea 15 min.", "Adoba los contramuslos con el ajo picado, romero, limón, el resto del aceite, sal y pimienta.", "Coloca el pollo sobre las verduras y hornea 30 min, dándole la vuelta a mitad."]
+    },
+    {
+      "id": "merluza-salsa-verde", "nombre": "Merluza en salsa verde con patatas", "tipo": "principal", "cocina": "española", "dificultad": "media", "min": 35, "equipo": ["vitro"],
+      "ing": { "merluza": 400, "patata": 460, "ajo": 15, "perejil": 4, "harina_trigo": 10, "caldo": 10, "aceite": 20 },
+      "pasos": ["Descongela la merluza en la nevera desde la noche anterior.", "Cuece las patatas en rodajas gruesas 15 min en agua con sal.", "En una cazuela dora el ajo picado en el aceite, añade la harina y remueve 1 min.", "Añade 300 ml de agua con la pastilla de caldo y el perejil, removiendo hasta que espese.", "Coloca la merluza y las patatas, mueve la cazuela en vaivén y cocina 6-8 min."]
+    },
+    {
+      "id": "tortilla-patata-calabacin", "nombre": "Tortilla de patata y calabacín con ensalada", "tipo": "principal", "cocina": "española", "dificultad": "media", "min": 40, "equipo": ["freidora", "vitro"],
+      "ing": { "huevo": 360, "patata": 460, "calabacin": 350, "cebolla": 150, "aceite": 20, "mezcla_ensalada": 125, "tomate": 130, "vinagre": 10 },
+      "pasos": ["Corta patata y calabacín en láminas finas y la cebolla en juliana. Mézclalo con 10 g de aceite y sal.", "Cocínalo en la freidora de aire a 180 °C 20-25 min, removiendo cada 7 min.", "Bate los huevos, mezcla con las verduras y deja reposar 5 min.", "Cuaja en sartén antiadherente con unas gotas de aceite, 4 min por lado.", "Acompaña con la ensalada y el tomate aliñados con el resto del aceite y el vinagre."]
+    },
+    {
+      "id": "salmon-boniato-brocoli", "nombre": "Salmón al horno con boniato y brócoli", "tipo": "principal", "cocina": "mediterránea", "dificultad": "facil", "min": 40, "equipo": ["horno"],
+      "ing": { "salmon": 250, "boniato": 380, "brocoli": 460, "limon_zumo": 20, "aceite": 15, "ajo_granulado": 2 },
+      "pasos": ["Descongela el salmón en la nevera la noche anterior. Precalienta el horno a 200 °C.", "Corta el boniato en gajos, alíñalo con la mitad del aceite y hornea 15 min.", "Añade el brócoli en ramilletes y el salmón, con el resto del aceite, el ajo, el limón y sal.", "Hornea 12-15 min más."]
+    },
+    {
+      "id": "pisto-huevo", "nombre": "Pisto de verduras con huevo", "tipo": "principal", "cocina": "española", "dificultad": "facil", "min": 40, "equipo": ["vitro"],
+      "ing": { "calabacin": 350, "pimiento_rojo": 250, "pimiento_verde": 110, "cebolla": 150, "tomate_triturado": 400, "huevo": 240, "pan_integral": 87, "aceite": 20 },
+      "pasos": ["Corta todas las verduras en dados pequeños.", "Pocha la cebolla y los pimientos en el aceite 10 min a fuego medio.", "Añade el calabacín y cocina 8 min; después el tomate y cocina 15 min más.", "Haz 4 huecos, casca los huevos y tapa 5 min hasta que cuajen. Sirve con el pan tostado."]
+    },
+    {
+      "id": "crema-calabaza-pollo", "nombre": "Crema de calabaza y zanahoria con pollo a la plancha", "tipo": "principal", "cocina": "mediterránea", "dificultad": "facil", "min": 35, "equipo": ["vitro", "batidora_mano"],
+      "ing": { "calabaza": 560, "zanahoria": 160, "cebolla": 150, "caldo": 10, "pechuga_pollo": 260, "aceite": 20, "queso_batido": 100, "pan_integral": 58 },
+      "pasos": ["Pocha la cebolla en 10 g de aceite. Añade calabaza y zanahoria troceadas, la pastilla de caldo y agua hasta cubrir.", "Cuece 20 min y tritura con la batidora de mano junto con el queso batido.", "Haz la pechuga a la plancha con el resto del aceite, sal y pimienta.", "Sirve la crema con el pollo en tiras y el pan tostado."]
+    },
+    {
+      "id": "ensalada-garbanzos-atun", "nombre": "Ensalada de garbanzos y atún", "tipo": "principal", "cocina": "mediterránea", "dificultad": "facil", "min": 15, "equipo": [],
+      "ing": { "garbanzos": 400, "atun": 160, "tomate": 260, "pepino": 190, "cebolla_morada": 60, "pimiento_verde": 110, "aceite": 20, "vinagre": 15, "huevo": 120 },
+      "pasos": ["Cuece 2 huevos 10 min (o usa huevos ya cocidos).", "Lava y escurre los garbanzos.", "Pica tomate, pepino, cebolla y pimiento en dados.", "Mezcla todo con el atún escurrido y los huevos troceados. Aliña con aceite, vinagre y sal."]
+    },
+    {
+      "id": "arroz-pollo-verduras", "nombre": "Arroz con pollo y verduras", "tipo": "principal", "cocina": "española", "dificultad": "media", "min": 45, "equipo": ["vitro"],
+      "ing": { "arroz_redondo": 160, "contramuslo": 300, "judia_verde_cong": 200, "pimiento_rojo": 250, "tomate_triturado": 100, "ajo": 10, "pimenton": 3, "caldo": 10, "aceite": 20, "curcuma": 1 },
+      "pasos": ["Trocea el pollo y dóralo en el aceite en una sartén amplia o paellera. Reserva.", "Sofríe el pimiento en tiras y el ajo 5 min, añade las judías y el tomate y cocina 5 min.", "Añade el pimentón, la cúrcuma y el arroz; remueve 1 min.", "Vierte 650 ml de agua caliente con la pastilla de caldo, devuelve el pollo y cuece 18 min sin remover.", "Reposa 5 min tapado."]
+    },
+    {
+      "id": "albondigas-pollo-tomate", "nombre": "Albóndigas de pollo en salsa de tomate con arroz", "tipo": "principal", "cocina": "española", "dificultad": "media", "min": 40, "equipo": ["freidora", "vitro"],
+      "ing": { "picada_pollo": 500, "pan_rallado": 30, "huevo": 60, "ajo": 10, "perejil": 2, "tomate_triturado": 400, "cebolla": 150, "arroz_basmati": 120, "aceite": 15 },
+      "pasos": ["Mezcla la carne con el huevo, el pan rallado, la mitad del ajo picado, el perejil y sal. Forma bolas.", "Hazlas en la freidora de aire a 190 °C 12 min.", "Mientras, sofríe la cebolla y el resto del ajo en el aceite, añade el tomate y cocina 10 min.", "Mete las albóndigas en la salsa 5 min. Cuece el arroz y sirve."]
+    },
+    {
+      "id": "lomo-champinones-pure-coliflor", "nombre": "Lomo de cerdo con champiñones y puré de coliflor", "tipo": "principal", "cocina": "mediterránea", "dificultad": "facil", "min": 30, "equipo": ["vitro", "microondas", "batidora_mano"],
+      "ing": { "lomo_cerdo": 300, "champinon": 300, "ajo": 10, "coliflor_cong": 600, "leche": 100, "aceite": 15, "tomillo": 1, "pan_integral": 58 },
+      "pasos": ["Cuece la coliflor en el microondas con un poco de agua, tapada, 10-12 min.", "Escúrrela y tritúrala con la leche caliente, sal y pimienta.", "Saltea los champiñones laminados con el ajo y la mitad del aceite.", "Haz el lomo a la plancha con el resto del aceite y el tomillo. Sirve con el puré, los champiñones y el pan."]
+    },
+    {
+      "id": "bacalao-horno-tomate", "nombre": "Bacalao al horno con tomate y patata", "tipo": "principal", "cocina": "española", "dificultad": "facil", "min": 45, "equipo": ["horno"],
+      "ing": { "bacalao": 400, "tomate": 260, "cebolla": 150, "patata": 460, "pimenton": 3, "aceite": 20, "ajo": 5 },
+      "pasos": ["Descongela el bacalao en la nevera. Precalienta el horno a 200 °C.", "Corta patata, cebolla y tomate en rodajas finas; colócalos en capas en la bandeja con la mitad del aceite y sal. Hornea 25 min.", "Pon encima el bacalao, el ajo picado, el pimentón y el resto del aceite.", "Hornea 12-15 min más."]
+    },
+    {
+      "id": "pavo-quinoa-verduras", "nombre": "Pavo a la plancha con quinoa y verduras salteadas", "tipo": "principal", "cocina": "mediterránea", "dificultad": "facil", "min": 25, "equipo": ["vitro"],
+      "ing": { "pavo": 300, "quinoa": 140, "calabacin": 350, "pimiento_rojo": 250, "cebolla": 150, "aceite": 20, "comino": 2 },
+      "pasos": ["Lava la quinoa y cuécela 12 min en el doble de agua con sal.", "Saltea la cebolla, el pimiento y el calabacín en dados con la mitad del aceite y el comino.", "Haz el pavo a la plancha con el resto del aceite.", "Mezcla la quinoa con las verduras y sirve con el pavo."]
+    },
+    {
+      "id": "espaguetis-gambas-ajillo", "nombre": "Espaguetis integrales con gambas al ajillo y cherry", "tipo": "principal", "cocina": "italiana", "dificultad": "facil", "min": 20, "equipo": ["vitro"],
+      "ing": { "espagueti_integral": 160, "gambas": 250, "ajo": 15, "cayena": 0.5, "perejil": 2, "aceite": 25, "tomate_cherry": 250 },
+      "pasos": ["Cuece la pasta según el paquete.", "Dora el ajo laminado y la cayena en el aceite a fuego suave.", "Sube el fuego, añade las gambas y los cherry partidos; saltea 3 min.", "Mezcla con la pasta escurrida y un chorrito del agua de cocción. Termina con perejil."]
+    },
+    {
+      "id": "alubias-verduras-huevo", "nombre": "Alubias blancas con verduras y huevo duro", "tipo": "principal", "cocina": "española", "dificultad": "facil", "min": 30, "equipo": ["vitro"],
+      "ing": { "alubia_blanca": 400, "puerro": 150, "zanahoria": 160, "pimiento_verde": 110, "tomate_triturado": 200, "pimenton": 3, "aceite": 20, "huevo": 240, "caldo": 10 },
+      "pasos": ["Cuece 4 huevos 10 min y pélalos.", "Sofríe el puerro, la zanahoria y el pimiento picados en el aceite 10 min.", "Añade el pimentón, el tomate, la pastilla de caldo y 300 ml de agua; cuece 10 min.", "Añade las alubias escurridas, cocina 5 min y sirve con los huevos."]
+    },
+    {
+      "id": "crema-verduras-tortilla", "nombre": "Crema de calabacín y puerro con tortilla francesa", "tipo": "principal", "cocina": "mediterránea", "dificultad": "facil", "min": 30, "equipo": ["vitro", "batidora_mano"],
+      "ing": { "calabacin": 350, "puerro": 150, "patata": 230, "cebolla": 150, "caldo": 10, "huevo": 240, "pan_integral": 58, "aceite": 20, "queso_burgos": 125 },
+      "pasos": ["Pocha cebolla y puerro en la mitad del aceite.", "Añade calabacín y patata troceados, la pastilla de caldo y agua justa para cubrir. Cuece 20 min.", "Tritura con el queso fresco hasta que quede fino.", "Haz dos tortillas francesas de 2 huevos con el resto del aceite. Sirve con el pan."]
+    },
+    {
+      "id": "ensalada-pollo-quinoa-aguacate", "nombre": "Ensalada templada de pollo, quinoa y aguacate", "tipo": "principal", "cocina": "mediterránea", "dificultad": "facil", "min": 25, "equipo": ["vitro"],
+      "ing": { "quinoa": 120, "pechuga_pollo": 300, "aguacate": 270, "tomate_cherry": 200, "mezcla_ensalada": 125, "limon_zumo": 20, "aceite": 10, "mostaza": 10 },
+      "pasos": ["Cuece la quinoa 12 min y escúrrela.", "Haz el pollo a la plancha y córtalo en tiras.", "Mezcla la ensalada, los cherry partidos, el aguacate en dados, la quinoa y el pollo.", "Aliña con aceite, limón, mostaza y sal."]
+    },
+    {
+      "id": "pimientos-rellenos", "nombre": "Pimientos rellenos de carne y arroz", "tipo": "principal", "cocina": "española", "dificultad": "media", "min": 55, "equipo": ["horno", "vitro"],
+      "ing": { "pimiento_rojo": 500, "picada_vacuno": 250, "arroz_redondo": 80, "cebolla": 150, "tomate_triturado": 200, "queso_rallado": 30, "aceite": 10, "mezcla_ensalada": 125 },
+      "pasos": ["Cuece el arroz 10 min (quedará al dente).", "Sofríe la cebolla picada en el aceite, añade la carne y dórala; agrega el tomate y cocina 5 min. Mezcla con el arroz.", "Corta la tapa de los pimientos, quita las semillas y rellénalos.", "Cubre con el queso y hornea a 190 °C 35 min. Sirve con la ensalada."]
+    },
+    {
+      "id": "calabacines-rellenos-atun", "nombre": "Calabacines rellenos de atún gratinados", "tipo": "principal", "cocina": "mediterránea", "dificultad": "media", "min": 40, "equipo": ["horno", "microondas", "vitro"],
+      "ing": { "calabacin": 700, "atun": 160, "cebolla": 150, "tomate_frito": 150, "queso_rallado": 40, "huevo": 120, "pan_integral": 87, "aceite": 10 },
+      "pasos": ["Parte los calabacines a lo largo y cuécelos 6 min en el microondas. Vacía la pulpa con una cuchara.", "Sofríe la cebolla en el aceite, añade la pulpa picada, el atún, el tomate y los huevos batidos; remueve 3 min.", "Rellena los calabacines, cubre con el queso y gratina a 200 °C 15 min. Sirve con el pan."]
+    },
+    {
+      "id": "merluza-papillote-cuscus", "nombre": "Merluza en papillote con verduras y cuscús", "tipo": "principal", "cocina": "mediterránea", "dificultad": "facil", "min": 30, "equipo": ["horno", "vitro"],
+      "ing": { "merluza": 400, "calabacin": 350, "zanahoria": 160, "cebolla_morada": 120, "limon_zumo": 20, "cuscus": 140, "aceite": 20, "oregano": 1 },
+      "pasos": ["Descongela la merluza en la nevera. Precalienta el horno a 200 °C.", "Corta las verduras en bastones finos y ponlas sobre papel de horno con la merluza, limón, orégano, la mitad del aceite y sal. Cierra el paquete.", "Hornea 18 min.", "Hidrata el cuscús con el mismo peso de agua hirviendo y el resto del aceite; tapa 5 min y suelta con un tenedor."]
+    },
+    {
+      "id": "hamburguesa-pollo-boniato", "nombre": "Hamburguesas caseras de pollo con boniato", "tipo": "principal", "cocina": "mediterránea", "dificultad": "facil", "min": 35, "equipo": ["freidora"],
+      "ing": { "picada_pollo": 400, "pan_rallado": 20, "huevo": 60, "boniato": 380, "cebolla_morada": 60, "tomate": 130, "lechuga": 100, "mostaza": 15, "aceite": 10, "pimenton": 2 },
+      "pasos": ["Corta el boniato en bastones, alíñalo con el aceite y pimentón y hazlo en la freidora de aire a 190 °C 18 min.", "Mezcla la carne con el huevo, el pan rallado y sal; forma 4 hamburguesas.", "Hazlas en la freidora 10-12 min a 190 °C, dándoles la vuelta a mitad.", "Sirve con lechuga, tomate, cebolla y mostaza."]
+    },
+    {
+      "id": "espaguetis-bolonesa-pollo", "nombre": "Espaguetis integrales a la boloñesa de pollo y verduras", "tipo": "principal", "cocina": "italiana", "dificultad": "facil", "min": 35, "equipo": ["vitro"],
+      "ing": { "espagueti_integral": 160, "picada_pollo": 250, "zanahoria": 160, "cebolla": 150, "tomate_triturado": 400, "ajo": 10, "oregano": 1, "queso_rallado": 20, "aceite": 15 },
+      "pasos": ["Pica fino la cebolla, la zanahoria y el ajo y sofríe en el aceite 8 min.", "Añade la carne y dórala, deshaciéndola.", "Añade el tomate y el orégano y cocina 15 min a fuego suave.", "Cuece la pasta, mézclala con la salsa y espolvorea el queso."]
+    },
+    {
+      "id": "macarrones-atun-tomate", "nombre": "Macarrones integrales con atún y tomate", "tipo": "principal", "cocina": "italiana", "dificultad": "facil", "min": 20, "equipo": ["vitro"],
+      "ing": { "macarron_integral": 160, "atun": 160, "tomate_frito": 200, "cebolla": 150, "oregano": 1, "queso_rallado": 20, "aceite": 10, "mezcla_ensalada": 125 },
+      "pasos": ["Cuece la pasta según el paquete.", "Pocha la cebolla en el aceite, añade el tomate, el atún y el orégano; calienta 5 min.", "Mezcla con la pasta y espolvorea el queso. Acompaña con la ensalada."]
+    },
+    {
+      "id": "pasta-pollo-espinacas", "nombre": "Pasta integral con pollo, espinacas y cherry", "tipo": "principal", "cocina": "italiana", "dificultad": "facil", "min": 25, "equipo": ["vitro"],
+      "ing": { "macarron_integral": 160, "pechuga_pollo": 260, "espinaca_baby": 100, "tomate_cherry": 250, "ajo": 10, "queso_rallado": 20, "aceite": 15 },
+      "pasos": ["Cuece la pasta.", "Saltea el pollo en dados con el ajo y el aceite hasta que se dore.", "Añade los cherry partidos 3 min y luego las espinacas hasta que se ablanden.", "Mezcla con la pasta y el queso."]
+    },
+    {
+      "id": "pizza-tortilla", "nombre": "Pizza de base fina con pavo, champiñones y mozzarella", "tipo": "principal", "cocina": "italiana", "dificultad": "facil", "min": 20, "equipo": ["horno"],
+      "ing": { "tortilla_trigo": 144, "tomate_triturado": 120, "mozzarella": 125, "pavo_lonchas": 100, "champinon": 150, "oregano": 1, "mezcla_ensalada": 125, "aceite": 10 },
+      "pasos": ["Precalienta el horno a 220 °C.", "Extiende el tomate sobre 4 tortillas, añade el pavo, los champiñones laminados, la mozzarella en trozos y el orégano.", "Hornea 8-10 min sobre la rejilla hasta que estén crujientes.", "Sirve con la ensalada aliñada con el aceite."]
+    },
+    {
+      "id": "lasana-calabacin", "nombre": "Lasaña de calabacín y carne", "tipo": "principal", "cocina": "italiana", "dificultad": "media", "min": 50, "equipo": ["horno", "vitro"],
+      "ing": { "calabacin": 700, "picada_vacuno": 250, "cebolla": 150, "tomate_triturado": 400, "queso_rallado": 40, "queso_batido": 150, "pan_integral": 58, "aceite": 10, "oregano": 1 },
+      "pasos": ["Corta el calabacín en láminas finas a lo largo, sálalas y deja que suelten agua 10 min; sécalas.", "Sofríe la cebolla en el aceite, añade la carne y luego el tomate y el orégano; cocina 15 min.", "Monta capas de calabacín y carne en una fuente; termina con el queso batido y el rallado.", "Hornea a 190 °C 25 min. Sirve con el pan."]
+    },
+    {
+      "id": "arroz-cremoso-champinones", "nombre": "Arroz cremoso de champiñones y pollo", "tipo": "principal", "cocina": "italiana", "dificultad": "media", "min": 35, "equipo": ["vitro"],
+      "ing": { "arroz_redondo": 160, "champinon": 300, "pechuga_pollo": 260, "cebolla": 150, "caldo": 10, "queso_rallado": 20, "aceite": 15 },
+      "pasos": ["Dora el pollo en dados en la mitad del aceite y reserva.", "Pocha la cebolla, añade los champiñones y saltea 5 min.", "Añade el arroz y ve echando 700 ml de caldo caliente poco a poco, removiendo, durante 18 min.", "Incorpora el pollo y el queso, remueve y sirve."]
+    },
+    {
+      "id": "fajitas-pollo", "nombre": "Fajitas de pollo con pimientos", "tipo": "principal", "cocina": "mexicana", "dificultad": "facil", "min": 25, "equipo": ["vitro"],
+      "ing": { "tortilla_trigo": 216, "pechuga_pollo": 400, "pimiento_rojo": 250, "pimiento_verde": 110, "cebolla": 150, "sazonador_fajitas": 17, "yogur_griego": 100, "aceite": 15 },
+      "pasos": ["Corta el pollo, los pimientos y la cebolla en tiras.", "Saltea las verduras en el aceite a fuego fuerte 5 min; añade el pollo y el sazonador y cocina 6 min.", "Calienta las tortillas en la sartén.", "Rellena con el pollo y las verduras y añade el yogur como salsa."]
+    },
+    {
+      "id": "burrito-bowl", "nombre": "Burrito bowl de ternera con alubias y maíz", "tipo": "principal", "cocina": "mexicana", "dificultad": "facil", "min": 30, "equipo": ["vitro"],
+      "ing": { "arroz_basmati": 120, "picada_vacuno": 250, "alubia_roja": 200, "maiz_cong": 150, "tomate": 130, "lechuga": 100, "salsa_mexicana": 100, "comino": 2, "pimenton": 2, "aceite": 10, "limon_zumo": 10, "cilantro": 10 },
+      "pasos": ["Cuece el arroz y aliña con el limón y la mitad del cilantro picado.", "Dora la carne en el aceite con el comino, el pimentón y sal.", "Calienta las alubias y el maíz en la misma sartén 3 min.", "Monta los boles con arroz, lechuga, carne, alubias, maíz, tomate en dados y la salsa. Termina con cilantro."]
+    },
+    {
+      "id": "tacos-pescado", "nombre": "Tacos de merluza con salsa de yogur", "tipo": "principal", "cocina": "mexicana", "dificultad": "facil", "min": 25, "equipo": ["freidora", "vitro"],
+      "ing": { "merluza": 400, "tortilla_maiz": 208, "lechuga": 100, "tomate": 130, "cebolla_morada": 60, "yogur_griego": 100, "limon_zumo": 20, "comino": 2, "pimenton": 2, "cilantro": 10, "aceite": 10 },
+      "pasos": ["Descongela la merluza en la nevera. Sécala y adóbala con comino, pimentón, aceite y sal.", "Hazla en la freidora de aire a 200 °C 8-10 min.", "Mezcla el yogur con el limón y sal.", "Calienta las tortillas y rellena con lechuga, merluza desmigada, tomate, cebolla, salsa y cilantro."]
+    },
+    {
+      "id": "chili-pollo", "nombre": "Chili de pollo con alubias rojas y arroz", "tipo": "principal", "cocina": "mexicana", "dificultad": "facil", "min": 35, "equipo": ["vitro"],
+      "ing": { "picada_pollo": 250, "alubia_roja": 400, "tomate_triturado": 400, "cebolla": 150, "pimiento_rojo": 250, "comino": 3, "pimenton": 3, "cayena": 0.5, "arroz_basmati": 100, "aceite": 15 },
+      "pasos": ["Sofríe la cebolla y el pimiento picados en el aceite 8 min.", "Añade la carne y dórala; incorpora las especias.", "Añade el tomate y las alubias y cocina 15 min a fuego suave.", "Sirve con el arroz cocido."]
+    },
+    {
+      "id": "quesadillas-pollo", "nombre": "Quesadillas de pollo y verduras", "tipo": "principal", "cocina": "mexicana", "dificultad": "facil", "min": 25, "equipo": ["vitro"],
+      "ing": { "tortilla_trigo": 144, "pechuga_pollo": 260, "pimiento_rojo": 250, "cebolla": 150, "queso_rallado": 50, "salsa_mexicana": 100, "aceite": 10, "comino": 1, "mezcla_ensalada": 125 },
+      "pasos": ["Saltea la cebolla y el pimiento en tiras con el aceite; añade el pollo en tiras y el comino y cocina 6 min.", "Reparte el relleno y el queso en 2 tortillas y tapa con las otras 2.", "Dóralas en sartén sin aceite 2-3 min por lado.", "Córtalas en triángulos y sirve con la salsa y la ensalada."]
+    },
+    {
+      "id": "huevos-rancheros", "nombre": "Huevos rancheros con alubias y aguacate", "tipo": "principal", "cocina": "mexicana", "dificultad": "facil", "min": 20, "equipo": ["vitro"],
+      "ing": { "huevo": 240, "tortilla_maiz": 104, "alubia_roja": 200, "salsa_mexicana": 200, "aguacate": 270, "cebolla_morada": 60, "cilantro": 10, "aceite": 10 },
+      "pasos": ["Calienta la salsa mexicana con las alubias en una sartén 5 min.", "Haz los huevos a la plancha con el aceite.", "Calienta las tortillas y coloca encima las alubias con salsa y los huevos.", "Termina con el aguacate, la cebolla y el cilantro picados."]
+    },
+    {
+      "id": "enchiladas-pollo", "nombre": "Enchiladas de pollo al horno", "tipo": "principal", "cocina": "mexicana", "dificultad": "media", "min": 45, "equipo": ["horno", "vitro"],
+      "ing": { "tortilla_trigo": 144, "pechuga_pollo": 300, "tomate_triturado": 400, "cebolla": 150, "pimiento_verde": 110, "comino": 2, "cayena": 0.5, "queso_rallado": 50, "yogur_griego": 60, "aceite": 10 },
+      "pasos": ["Cuece el pollo en agua con sal 15 min y desmenúzalo.", "Sofríe la cebolla y el pimiento en el aceite, añade el tomate, el comino y la cayena y cocina 10 min.", "Mezcla la mitad de la salsa con el pollo, rellena y enrolla las tortillas en una fuente.", "Cubre con el resto de la salsa y el queso; hornea a 200 °C 15 min. Sirve con el yogur."]
+    },
+    {
+      "id": "ensalada-mexicana", "nombre": "Ensalada mexicana de pollo, maíz y aguacate", "tipo": "principal", "cocina": "mexicana", "dificultad": "facil", "min": 20, "equipo": ["vitro"],
+      "ing": { "pechuga_pollo": 300, "maiz_cong": 150, "aguacate": 270, "tomate_cherry": 200, "lechuga": 100, "alubia_roja": 200, "limon_zumo": 20, "cilantro": 10, "aceite": 10, "comino": 1, "tortilla_maiz": 52 },
+      "pasos": ["Haz el pollo a la plancha con el comino y córtalo en tiras.", "Saltea el maíz 3 min en la misma sartén.", "Tuesta las tortillas en la sartén y córtalas en tiras.", "Mezcla lechuga, cherry, aguacate, alubias, maíz y pollo; aliña con aceite, limón, cilantro y sal, y pon encima las tiras crujientes."]
+    },
+    {
+      "id": "lomo-saltado", "nombre": "Lomo saltado", "tipo": "principal", "cocina": "sudamericana", "origen": "Perú", "dificultad": "media", "min": 35, "equipo": ["vitro", "freidora"],
+      "ing": { "ternera": 300, "cebolla_morada": 120, "tomate": 260, "pimiento_rojo": 250, "cayena": 0.5, "salsa_soja": 30, "vinagre": 10, "patata": 460, "arroz_basmati": 80, "aceite": 20, "cilantro": 10, "ajo": 10 },
+      "pasos": ["Corta las patatas en bastones, alíñalas con 5 g de aceite y hazlas en la freidora de aire a 200 °C 20 min.", "Cuece el arroz.", "Corta la ternera en tiras y saltéala a fuego muy fuerte con el resto del aceite y el ajo, 2 min. Reserva.", "En la misma sartén saltea la cebolla en gajos, el pimiento en tiras y la cayena 3 min; añade el tomate en gajos, la soja y el vinagre.", "Devuelve la carne, mezcla con las patatas y termina con cilantro. Sirve con el arroz."],
+      "nota": "El ají amarillo se sustituye por pimiento rojo con una pizca de cayena."
+    },
+    {
+      "id": "ceviche-merluza", "nombre": "Ceviche de merluza con boniato y maíz", "tipo": "principal", "cocina": "sudamericana", "origen": "Perú", "dificultad": "media", "min": 30, "equipo": ["microondas", "vitro"],
+      "ing": { "merluza": 400, "limon_zumo": 150, "cebolla_morada": 120, "cilantro": 10, "cayena": 0.5, "boniato": 380, "maiz_cong": 150, "lechuga": 100, "aceite": 10 },
+      "pasos": ["Descongela la merluza en la nevera (al haber estado congelada es segura para comer marinada). Córtala en dados.", "Cuece el boniato en rodajas en el microondas, tapado, 8 min, y el maíz 3 min en agua hirviendo.", "Mezcla el pescado con el limón, la cayena y sal; deja 10 min en la nevera.", "Añade la cebolla en pluma fina, el cilantro y el aceite. Sirve con el boniato, el maíz y la lechuga."],
+      "nota": "Lleva limón embotellado en lugar de lima y pimiento picante molido en lugar de ají limo."
+    },
+    {
+      "id": "pollo-brasa", "nombre": "Pollo a la brasa con patatas y ensalada", "tipo": "principal", "cocina": "sudamericana", "origen": "Perú", "dificultad": "facil", "min": 40, "equipo": ["freidora"],
+      "ing": { "contramuslo": 450, "comino": 3, "pimenton": 3, "ajo": 10, "salsa_soja": 15, "limon_zumo": 15, "patata": 460, "mezcla_ensalada": 125, "tomate": 130, "aceite": 15, "oregano": 1 },
+      "pasos": ["Adoba el pollo con ajo picado, comino, pimentón, orégano, soja, limón y 5 g de aceite al menos 20 min.", "Haz las patatas en gajos con 5 g de aceite en la freidora de aire a 200 °C 15 min.", "Añade el pollo y cocina 18-20 min más a 190 °C, dándole la vuelta a mitad.", "Sirve con la ensalada y el tomate aliñados con el resto del aceite."]
+    },
+    {
+      "id": "arepas-reina-pepiada", "nombre": "Arepas reina pepiada (pollo y aguacate)", "tipo": "principal", "cocina": "sudamericana", "origen": "Venezuela", "dificultad": "media", "min": 35, "equipo": ["vitro"],
+      "ing": { "harina_maiz": 200, "pechuga_pollo": 260, "aguacate": 270, "yogur_griego": 60, "cebolla_morada": 60, "limon_zumo": 10, "cilantro": 10, "mezcla_ensalada": 125 },
+      "pasos": ["Cuece el pollo en agua con sal 15 min y desmenúzalo.", "Mezcla la harina con 260 ml de agua tibia y sal; amasa y forma 4 arepas.", "Hazlas en sartén antiadherente a fuego medio 6-7 min por lado.", "Machaca el aguacate con el yogur, el limón, la cebolla picada y el cilantro; mezcla con el pollo.", "Abre las arepas, rellénalas y sirve con la ensalada."]
+    },
+    {
+      "id": "arepas-caraotas", "nombre": "Arepas con caraotas, queso y huevo", "tipo": "principal", "cocina": "sudamericana", "origen": "Venezuela", "dificultad": "media", "min": 30, "equipo": ["vitro"],
+      "ing": { "harina_maiz": 200, "alubia_roja": 400, "queso_burgos": 125, "cebolla": 150, "comino": 2, "ajo": 5, "huevo": 120, "aceite": 10 },
+      "pasos": ["Forma 4 arepas con la harina, 260 ml de agua y sal; hazlas en sartén 6-7 min por lado.", "Sofríe la cebolla y el ajo en el aceite, añade las alubias y el comino, aplasta un poco y cocina 5 min.", "Haz los huevos revueltos.", "Rellena las arepas con las caraotas, el huevo y el queso desmigado."],
+      "nota": "Las caraotas son alubias negras; aquí se usan alubias rojas cocidas de Mercadona."
+    },
+    {
+      "id": "carne-chimichurri", "nombre": "Ternera con chimichurri, boniato y ensalada", "tipo": "principal", "cocina": "sudamericana", "origen": "Argentina", "dificultad": "facil", "min": 30, "equipo": ["vitro", "microondas"],
+      "ing": { "ternera": 360, "perejil": 5, "oregano": 2, "ajo": 10, "cayena": 0.5, "vinagre": 15, "aceite": 20, "boniato": 380, "mezcla_ensalada": 125, "tomate": 130 },
+      "pasos": ["Haz el chimichurri: mezcla perejil, orégano, ajo muy picado, cayena, vinagre, 15 g de aceite, 2 cucharadas de agua y sal. Deja reposar.", "Cuece el boniato en gajos en el microondas, tapado, 8-10 min, y dóralo en la sartén.", "Haz la ternera a la plancha muy caliente con el resto del aceite.", "Sirve la carne con el chimichurri por encima, el boniato y la ensalada con tomate."]
+    },
+    {
+      "id": "feijoada-ligera", "nombre": "Feijoada ligera de cerdo con arroz y naranja", "tipo": "principal", "cocina": "sudamericana", "origen": "Brasil", "dificultad": "facil", "min": 40, "equipo": ["vitro"],
+      "ing": { "alubia_roja": 400, "lomo_cerdo": 260, "cebolla": 150, "ajo": 10, "laurel": 1, "pimenton": 3, "arroz_basmati": 100, "naranja": 320, "aceite": 15, "caldo": 10 },
+      "pasos": ["Corta el lomo en dados y dóralo en el aceite. Añade la cebolla y el ajo picados y cocina 5 min.", "Añade el pimentón, el laurel, las alubias, la pastilla de caldo y 300 ml de agua; cuece 20 min hasta que espese.", "Cuece el arroz.", "Sirve la feijoada con el arroz y la naranja en gajos."],
+      "nota": "La feijoada lleva frijol negro; se usa alubia roja cocida de Mercadona."
+    },
+    {
+      "id": "ajiaco", "nombre": "Ajiaco ligero de pollo", "tipo": "principal", "cocina": "sudamericana", "origen": "Colombia", "dificultad": "facil", "min": 45, "equipo": ["vitro"],
+      "ing": { "pechuga_pollo": 300, "patata": 690, "maiz_cong": 150, "cebolla": 150, "ajo": 10, "caldo": 10, "oregano": 2, "cilantro": 10, "aguacate": 270 },
+      "pasos": ["Pon en una olla el pollo, la cebolla, el ajo, la pastilla de caldo y 1 l de agua; cuece 20 min. Saca y desmenuza el pollo.", "Añade las patatas en rodajas y el orégano y cuece 20 min, hasta que parte de la patata se deshaga y espese.", "Añade el maíz y el pollo, cocina 5 min.", "Sirve con cilantro y aguacate."],
+      "nota": "Las guascas se sustituyen por orégano."
+    },
+    {
+      "id": "pastel-choclo", "nombre": "Pastel de choclo", "tipo": "principal", "cocina": "sudamericana", "origen": "Chile", "dificultad": "media", "min": 55, "equipo": ["horno", "vitro", "batidora_pie"],
+      "ing": { "picada_vacuno": 250, "cebolla": 150, "maiz_cong": 400, "leche": 100, "huevo": 120, "comino": 2, "pimenton": 2, "aceite": 10, "albahaca": 1, "mezcla_ensalada": 125 },
+      "pasos": ["Sofríe la cebolla en el aceite, añade la carne, el comino y el pimentón y cocina 8 min. Pon en una fuente con los huevos cocidos en rodajas.", "Tritura el maíz con la leche y la albahaca en la batidora de vaso; cocina la crema en un cazo 5 min, removiendo, hasta que espese.", "Cubre la carne con la crema de maíz.", "Hornea a 200 °C 25 min, hasta que se dore. Sirve con la ensalada."]
+    },
+    {
+      "id": "chaufa-quinoa", "nombre": "Chaufa de quinoa con pollo", "tipo": "principal", "cocina": "sudamericana", "origen": "Perú", "dificultad": "facil", "min": 30, "equipo": ["vitro"],
+      "ing": { "quinoa": 140, "pechuga_pollo": 260, "huevo": 120, "cebolleta": 125, "pimiento_rojo": 250, "salsa_soja": 30, "jengibre": 1, "aceite": 15 },
+      "pasos": ["Cuece la quinoa 12 min y escúrrela bien (mejor si está fría).", "Haz una tortilla fina con los huevos, córtala en tiras y reserva.", "Saltea el pollo en dados a fuego fuerte con el aceite y el jengibre; añade el pimiento y la cebolleta.", "Añade la quinoa y la soja y saltea 3 min. Mezcla con la tortilla."]
+    },
+    {
+      "id": "bibimbap", "nombre": "Bibimbap de ternera", "tipo": "principal", "cocina": "coreana", "dificultad": "media", "min": 40, "equipo": ["vitro"], "chino": true,
+      "ing": { "arroz_redondo": 160, "picada_vacuno": 200, "espinaca_baby": 100, "zanahoria": 160, "calabacin": 350, "huevo": 120, "gochujang": 30, "salsa_soja": 15, "aceite_sesamo": 10, "sesamo": 5, "aceite": 10, "ajo": 5 },
+      "pasos": ["Cuece el arroz.", "Saltea por separado, con unas gotas de aceite, la zanahoria en juliana, el calabacín en bastones y las espinacas.", "Dora la carne con el ajo y la soja.", "Haz 2 huevos a la plancha.", "Monta los boles con arroz, verduras, carne y huevo. Mezcla el gochujang con el aceite de sésamo y una cucharada de agua y añádelo por encima con el sésamo."]
+    },
+    {
+      "id": "pollo-gochujang", "nombre": "Pollo con gochujang, arroz y brócoli", "tipo": "principal", "cocina": "coreana", "dificultad": "facil", "min": 30, "equipo": ["freidora", "vitro"], "chino": true,
+      "ing": { "pechuga_pollo": 400, "gochujang": 40, "salsa_soja": 20, "miel": 10, "ajo": 5, "jengibre": 1, "arroz_basmati": 120, "brocoli": 460, "sesamo": 5, "aceite": 10 },
+      "pasos": ["Mezcla el gochujang, la soja, la miel, el ajo rallado, el jengibre y el aceite. Adoba el pollo en dados 15 min.", "Cuece el arroz y el brócoli en ramilletes al vapor o hervido 5 min.", "Haz el pollo en la freidora de aire a 200 °C 12 min, removiendo a mitad.", "Sirve con sésamo por encima."]
+    },
+    {
+      "id": "pollo-teriyaki", "nombre": "Pollo teriyaki con arroz y edamame", "tipo": "principal", "cocina": "japonesa", "dificultad": "facil", "min": 25, "equipo": ["vitro"],
+      "ing": { "contramuslo": 400, "salsa_teriyaki": 60, "arroz_redondo": 140, "edamame": 200, "sesamo": 5, "aceite": 10, "cebolleta": 125 },
+      "pasos": ["Cuece el arroz.", "Dora el pollo en trozos en el aceite 8 min.", "Añade la teriyaki y deja que reduzca y glasee 3 min.", "Cuece el edamame 4 min en agua con sal.", "Sirve con sésamo y cebolleta picada."]
+    },
+    {
+      "id": "pad-thai", "nombre": "Pad thai de pollo", "tipo": "principal", "cocina": "sudeste asiático", "origen": "Tailandia", "dificultad": "media", "min": 30, "equipo": ["vitro"], "chino": true,
+      "ing": { "noodles_arroz": 160, "pechuga_pollo": 260, "huevo": 120, "zanahoria": 160, "cebolleta": 125, "cacahuetes": 30, "salsa_pescado": 20, "salsa_soja": 15, "limon_zumo": 20, "miel": 10, "aceite": 15 },
+      "pasos": ["Hidrata los noodles en agua caliente según el paquete.", "Mezcla la salsa de pescado, la soja, el limón y la miel.", "Saltea el pollo en tiras con el aceite; añade la zanahoria en juliana y la cebolleta.", "Aparta a un lado, cuaja los huevos revueltos y mezcla.", "Añade los noodles y la salsa y saltea 2 min. Sirve con los cacahuetes picados."]
+    },
+    {
+      "id": "curry-rojo-pollo", "nombre": "Curry rojo tailandés de pollo", "tipo": "principal", "cocina": "sudeste asiático", "origen": "Tailandia", "dificultad": "facil", "min": 30, "equipo": ["vitro"], "chino": true,
+      "ing": { "pechuga_pollo": 300, "pasta_curry_rojo": 40, "preparado_coco": 200, "pimiento_rojo": 250, "calabacin": 350, "arroz_basmati": 120, "salsa_pescado": 10, "aceite": 10 },
+      "pasos": ["Cuece el arroz.", "Sofríe la pasta de curry en el aceite 1 min.", "Añade el pollo en trozos y dóralo; después el pimiento y el calabacín.", "Añade el coco y 100 ml de agua y cocina 10 min. Ajusta con la salsa de pescado y sirve con el arroz."]
+    },
+    {
+      "id": "arroz-frito-gambas", "nombre": "Arroz frito con gambas y huevo", "tipo": "principal", "cocina": "china", "dificultad": "facil", "min": 25, "equipo": ["vitro"],
+      "ing": { "arroz_basmati": 160, "gambas": 250, "huevo": 120, "maiz_cong": 100, "zanahoria": 160, "cebolleta": 125, "salsa_soja": 30, "aceite": 15, "ajo": 5 },
+      "pasos": ["Cuece el arroz (mejor del día anterior, frío).", "Saltea la zanahoria en dados y el maíz en el aceite 4 min; añade el ajo y las gambas y cocina 2 min.", "Aparta, cuaja los huevos revueltos y mezcla.", "Añade el arroz y la soja y saltea a fuego fuerte 3 min. Termina con la cebolleta."]
+    },
+    {
+      "id": "tofu-brocoli", "nombre": "Tofu salteado con brócoli y cacahuetes", "tipo": "principal", "cocina": "china", "dificultad": "facil", "min": 30, "equipo": ["freidora", "vitro"],
+      "ing": { "tofu": 400, "brocoli": 460, "pimiento_rojo": 250, "salsa_soja": 30, "ajo": 5, "jengibre": 1, "miel": 10, "cacahuetes": 30, "arroz_integral": 120, "aceite": 15 },
+      "pasos": ["Cuece el arroz integral (unos 30 min).", "Seca el tofu, córtalo en dados, mézclalo con 5 g de aceite y hazlo en la freidora de aire a 200 °C 15 min.", "Saltea el brócoli y el pimiento en el resto del aceite 6 min; añade ajo y jengibre.", "Añade el tofu, la soja y la miel; saltea 2 min y termina con los cacahuetes."]
+    },
+    {
+      "id": "yakisoba-cerdo", "nombre": "Yakisoba de cerdo y verduras", "tipo": "principal", "cocina": "japonesa", "dificultad": "facil", "min": 25, "equipo": ["vitro"],
+      "ing": { "ramen": 160, "lomo_cerdo": 260, "zanahoria": 160, "pimiento_verde": 110, "cebolla": 150, "salsa_soja": 25, "salsa_teriyaki": 30, "aceite": 15 },
+      "pasos": ["Cuece los noodles 3 min y escúrrelos.", "Saltea el cerdo en tiras en el aceite a fuego fuerte; reserva.", "Saltea la cebolla, la zanahoria y el pimiento en tiras 4 min.", "Añade los noodles, el cerdo y las salsas y saltea 2 min."]
+    },
+    {
+      "id": "salmon-teriyaki", "nombre": "Salmón teriyaki con arroz, edamame y pepino", "tipo": "principal", "cocina": "japonesa", "dificultad": "facil", "min": 25, "equipo": ["freidora", "vitro"],
+      "ing": { "salmon": 250, "salsa_teriyaki": 40, "arroz_redondo": 140, "pepino": 190, "edamame": 100, "sesamo": 5, "vinagre": 10 },
+      "pasos": ["Descongela el salmón en la nevera.", "Cuece el arroz y el edamame.", "Pinta el salmón con la mitad de la teriyaki y hazlo en la freidora de aire a 200 °C 9 min; píntalo con el resto al sacarlo.", "Corta el pepino fino y alíñalo con el vinagre y sal. Sirve con sésamo."]
+    },
+    {
+      "id": "udon-ternera", "nombre": "Udon salteado con ternera y champiñones", "tipo": "principal", "cocina": "japonesa", "dificultad": "facil", "min": 20, "equipo": ["vitro"], "chino": true,
+      "ing": { "udon": 400, "ternera": 240, "champinon": 150, "cebolleta": 125, "salsa_soja": 30, "mirin": 20, "aceite": 10, "brocoli_cong": 200 },
+      "pasos": ["Escalda los udon 1 min en agua hirviendo y escúrrelos.", "Saltea la ternera en tiras en el aceite muy caliente 1 min; reserva.", "Saltea los champiñones, el brócoli y la cebolleta 4 min.", "Añade los udon, la ternera, la soja y el mirin; saltea 2 min."]
+    },
+    {
+      "id": "kimchi-arroz", "nombre": "Arroz frito con kimchi y cerdo", "tipo": "principal", "cocina": "coreana", "dificultad": "facil", "min": 25, "equipo": ["vitro"], "chino": true,
+      "ing": { "arroz_redondo": 160, "kimchi": 200, "lomo_cerdo": 200, "huevo": 120, "gochujang": 15, "cebolleta": 125, "aceite_sesamo": 10, "aceite": 10, "salsa_soja": 10 },
+      "pasos": ["Cuece el arroz (mejor si está frío).", "Saltea el cerdo en dados en el aceite; añade el kimchi picado y el gochujang y cocina 3 min.", "Añade el arroz y la soja y saltea 4 min a fuego fuerte.", "Termina con el aceite de sésamo y la cebolleta. Sirve con un huevo a la plancha encima."]
+    },
+    {
+      "id": "pollo-satay", "nombre": "Pollo satay con arroz y pepino", "tipo": "principal", "cocina": "sudeste asiático", "origen": "Indonesia", "dificultad": "facil", "min": 30, "equipo": ["freidora", "vitro"],
+      "ing": { "pechuga_pollo": 400, "crema_cacahuete": 40, "salsa_soja": 20, "limon_zumo": 15, "miel": 10, "curry": 3, "arroz_basmati": 120, "pepino": 190, "vinagre": 10 },
+      "pasos": ["Mezcla la crema de cacahuete, la soja, el limón, la miel, el curry y 3 cucharadas de agua caliente.", "Adoba el pollo en tiras con la mitad de la salsa 15 min y hazlo en la freidora de aire a 200 °C 10-12 min.", "Cuece el arroz. Corta el pepino y alíñalo con el vinagre.", "Sirve el pollo con el resto de la salsa por encima."]
+    },
+    {
+      "id": "sopa-miso-tofu", "nombre": "Sopa de miso con tofu, fideos y verduras", "tipo": "principal", "cocina": "japonesa", "dificultad": "facil", "min": 20, "equipo": ["vitro"], "chino": true,
+      "ing": { "miso": 40, "tofu": 200, "ramen": 120, "espinaca_baby": 100, "cebolleta": 125, "champinon": 150, "huevo": 120 },
+      "pasos": ["Cuece los huevos 7 min, enfría y pela.", "Calienta 1 l de agua con los champiñones laminados 5 min; añade los noodles y cuece 3 min.", "Fuera del fuego disuelve el miso (no debe hervir).", "Añade el tofu en dados y las espinacas. Sirve con la cebolleta y los huevos en mitades."]
+    },
+    {
+      "id": "ternera-brocoli", "nombre": "Ternera con brócoli en salsa de ostras", "tipo": "principal", "cocina": "china", "dificultad": "facil", "min": 25, "equipo": ["vitro"], "chino": true,
+      "ing": { "ternera": 300, "brocoli": 460, "salsa_ostras": 30, "salsa_soja": 15, "ajo": 5, "jengibre": 1, "arroz_basmati": 120, "aceite": 15, "harina_trigo": 5 },
+      "pasos": ["Cuece el arroz.", "Corta la ternera en tiras finas y mézclala con la harina y la soja.", "Escalda el brócoli 2 min.", "Saltea la ternera en el aceite muy caliente 2 min; añade ajo, jengibre, brócoli y la salsa de ostras con 3 cucharadas de agua. Saltea 2 min."]
+    },
+    {
+      "id": "cerdo-picante-coreano", "nombre": "Cerdo picante coreano con arroz y lechuga", "tipo": "principal", "cocina": "coreana", "dificultad": "facil", "min": 25, "equipo": ["vitro"], "chino": true,
+      "ing": { "lomo_cerdo": 360, "gochujang": 40, "salsa_soja": 20, "miel": 10, "ajo": 10, "jengibre": 1, "cebolla": 150, "zanahoria": 80, "arroz_redondo": 140, "lechuga": 100, "aceite": 10 },
+      "pasos": ["Mezcla el gochujang, la soja, la miel, el ajo y el jengibre y adoba el cerdo en tiras 15 min.", "Cuece el arroz.", "Saltea la cebolla y la zanahoria en el aceite 3 min; añade el cerdo y cocina 6 min a fuego fuerte.", "Sirve con arroz y hojas de lechuga para envolver."]
+    },
+    {
+      "id": "pollo-tikka-masala", "nombre": "Pollo tikka masala ligero con arroz basmati", "tipo": "principal", "cocina": "india", "dificultad": "media", "min": 40, "equipo": ["freidora", "vitro"],
+      "ing": { "pechuga_pollo": 400, "yogur_griego": 150, "curry": 6, "curcuma": 2, "comino": 2, "jengibre": 1, "ajo": 10, "tomate_triturado": 400, "cebolla": 150, "preparado_coco": 100, "arroz_basmati": 120, "aceite": 10 },
+      "pasos": ["Adoba el pollo en dados con 100 g de yogur, la mitad de las especias y sal, al menos 20 min.", "Hazlo en la freidora de aire a 200 °C 12 min.", "Sofríe la cebolla y el ajo en el aceite, añade el resto de especias y el tomate y cocina 10 min. Tritúralo si lo quieres fino.", "Añade el coco, el resto del yogur y el pollo; cocina 5 min. Sirve con el arroz."]
+    },
+    {
+      "id": "dal-lentejas", "nombre": "Dal de lentejas con espinacas", "tipo": "principal", "cocina": "india", "dificultad": "facil", "min": 30, "equipo": ["vitro"],
+      "ing": { "lentejas": 400, "espinaca_cong": 150, "tomate_triturado": 200, "cebolla": 150, "ajo": 10, "curry": 5, "curcuma": 2, "comino": 2, "preparado_coco": 100, "arroz_basmati": 100, "aceite": 10, "huevo": 120 },
+      "pasos": ["Cuece 2 huevos 10 min.", "Sofríe la cebolla y el ajo en el aceite; añade las especias 30 s y luego el tomate. Cocina 5 min.", "Añade las lentejas, las espinacas y el coco con 150 ml de agua y cocina 10 min, aplastando parte de las lentejas.", "Sirve con el arroz y el huevo en mitades."]
+    },
+    {
+      "id": "chana-masala", "nombre": "Chana masala (garbanzos al curry) con pan de pita", "tipo": "principal", "cocina": "india", "dificultad": "facil", "min": 30, "equipo": ["vitro", "tostadora"],
+      "ing": { "garbanzos": 400, "tomate_triturado": 400, "cebolla": 150, "ajo": 10, "jengibre": 1, "curry": 5, "comino": 2, "pan_pita": 120, "yogur_griego": 150, "aceite": 15, "espinaca_baby": 100 },
+      "pasos": ["Sofríe la cebolla y el ajo en el aceite 8 min; añade jengibre, curry y comino 30 s.", "Añade el tomate y los garbanzos y cocina 15 min.", "Añade las espinacas al final, hasta que se ablanden.", "Tuesta el pan de pita y sirve con el yogur."]
+    },
+    {
+      "id": "biryani-pollo", "nombre": "Biryani rápido de pollo", "tipo": "principal", "cocina": "india", "dificultad": "media", "min": 40, "equipo": ["vitro"],
+      "ing": { "arroz_basmati": 160, "contramuslo": 400, "cebolla": 150, "yogur_griego": 100, "curry": 5, "curcuma": 2, "canela": 1, "comino": 2, "maiz_cong": 100, "almendras": 20, "aceite": 15, "caldo": 10 },
+      "pasos": ["Adoba el pollo en trozos con el yogur, el curry y sal.", "Dora la cebolla en juliana en el aceite hasta que esté bien dorada; reserva la mitad.", "Añade el pollo y dóralo; incorpora la cúrcuma, la canela, el comino y el arroz.", "Añade 400 ml de agua con la pastilla de caldo y el maíz; cuece tapado 15 min a fuego bajo.", "Sirve con la cebolla reservada y las almendras."]
+    },
+    {
+      "id": "merluza-curry-coco", "nombre": "Merluza al curry con coco y arroz", "tipo": "principal", "cocina": "india", "dificultad": "facil", "min": 25, "equipo": ["vitro"],
+      "ing": { "merluza": 400, "preparado_coco": 150, "tomate_triturado": 200, "cebolla": 150, "curry": 5, "curcuma": 1, "espinaca_baby": 100, "arroz_basmati": 120, "aceite": 10 },
+      "pasos": ["Descongela la merluza en la nevera.", "Sofríe la cebolla en el aceite, añade las especias y el tomate y cocina 5 min.", "Añade el coco y la merluza en trozos y cocina 6 min tapado.", "Añade las espinacas al final. Sirve con el arroz."]
+    },
+    {
+      "id": "shawarma-pollo", "nombre": "Shawarma de pollo en pan de pita", "tipo": "principal", "cocina": "oriente medio", "dificultad": "facil", "min": 30, "equipo": ["freidora", "tostadora"],
+      "ing": { "pechuga_pollo": 400, "comino": 3, "pimenton": 3, "curcuma": 1, "ajo": 10, "limon_zumo": 20, "yogur_griego": 100, "pan_pita": 120, "tomate": 130, "pepino": 190, "lechuga": 100, "aceite": 10 },
+      "pasos": ["Adoba el pollo en tiras con las especias, la mitad del ajo, el limón y el aceite 20 min.", "Hazlo en la freidora de aire a 200 °C 12 min.", "Mezcla el yogur con el resto del ajo rallado y sal.", "Tuesta las pitas y rellénalas con lechuga, pollo, tomate, pepino y salsa de yogur."]
+    },
+    {
+      "id": "falafel-airfryer", "nombre": "Falafel en freidora de aire con hummus y ensalada", "tipo": "principal", "cocina": "oriente medio", "dificultad": "media", "min": 35, "equipo": ["freidora", "batidora_pie", "tostadora"],
+      "ing": { "garbanzos": 400, "cebolla": 75, "ajo": 5, "comino": 3, "cilantro": 10, "harina_trigo": 20, "pan_pita": 120, "hummus": 120, "tomate": 130, "pepino": 190, "yogur_griego": 100, "aceite": 10 },
+      "pasos": ["Seca bien los garbanzos y tritúralos en la batidora de vaso con la cebolla, el ajo, el comino, el cilantro y sal (textura de arena gruesa).", "Añade la harina, forma 12 bolas y aplánalas un poco. Píntalas con el aceite.", "Hazlas en la freidora de aire a 190 °C 14 min, dándoles la vuelta a mitad.", "Sirve con la pita tostada, el hummus, el yogur y la ensalada de tomate y pepino."]
+    },
+    {
+      "id": "kofta-cuscus", "nombre": "Kofta de ternera con cuscús y salsa de yogur", "tipo": "principal", "cocina": "oriente medio", "dificultad": "facil", "min": 30, "equipo": ["freidora", "vitro"],
+      "ing": { "picada_vacuno": 300, "cebolla": 75, "comino": 2, "canela": 1, "perejil": 2, "cuscus": 120, "yogur_griego": 100, "pepino": 190, "tomate": 130, "aceite": 10, "ajo": 5 },
+      "pasos": ["Mezcla la carne con la cebolla rallada, el comino, la canela, el perejil y sal; forma 6 cilindros.", "Hazlos en la freidora de aire a 200 °C 10 min.", "Hidrata el cuscús con el mismo peso de agua hirviendo y el aceite.", "Mezcla el yogur con el ajo rallado y el pepino rallado. Sirve con el tomate en dados."]
+    },
+    {
+      "id": "shakshuka", "nombre": "Shakshuka con pan tostado", "tipo": "principal", "cocina": "oriente medio", "dificultad": "facil", "min": 30, "equipo": ["vitro", "tostadora"],
+      "ing": { "huevo": 360, "tomate_triturado": 400, "pimiento_rojo": 250, "cebolla": 150, "ajo": 10, "comino": 2, "pimenton": 3, "pan_integral": 116, "aceite": 15, "queso_burgos": 125 },
+      "pasos": ["Sofríe la cebolla y el pimiento en tiras en el aceite 10 min; añade el ajo y las especias.", "Añade el tomate y cocina 10 min.", "Haz 6 huecos, casca los huevos y tapa 6-8 min.", "Desmiga el queso por encima y sirve con el pan tostado."]
+    },
+    {
+      "id": "tabule-pollo", "nombre": "Tabulé de cuscús con pollo", "tipo": "principal", "cocina": "oriente medio", "dificultad": "facil", "min": 25, "equipo": ["vitro"],
+      "ing": { "cuscus": 140, "pechuga_pollo": 300, "tomate": 260, "pepino": 190, "cebolla_morada": 60, "perejil": 4, "limon_zumo": 30, "aceite": 20, "comino": 1 },
+      "pasos": ["Hidrata el cuscús con el mismo peso de agua hirviendo; suéltalo con un tenedor y deja enfriar.", "Haz el pollo a la plancha con el comino y córtalo en dados.", "Pica el tomate, el pepino y la cebolla muy pequeños.", "Mezcla todo con el perejil, el limón, el aceite y sal."]
+    },
+
+    {
+      "id": "des-tostadas-pavo", "nombre": "Tostadas con tomate y pavo, yogur y plátano", "tipo": "desayuno", "cocina": "española", "dificultad": "facil", "min": 5, "equipo": ["tostadora"],
+      "ing": { "pan_integral": 116, "tomate": 130, "aceite": 10, "pavo_lonchas": 100, "yogur_proteico": 240, "platano": 340 },
+      "pasos": ["Tuesta el pan.", "Ralla el tomate y úntalo con el aceite y sal.", "Pon el pavo encima. Acompaña con el yogur y el plátano."]
+    },
+    {
+      "id": "des-porridge", "nombre": "Porridge de avena con plátano y nueces", "tipo": "desayuno", "cocina": "mediterránea", "dificultad": "facil", "min": 8, "equipo": ["microondas"],
+      "ing": { "avena": 100, "leche": 500, "platano": 340, "canela": 1, "nueces": 20 },
+      "pasos": ["Mezcla la avena con la leche en un bol grande.", "Calienta en el microondas 2 min, remueve y 1-2 min más.", "Añade el plátano en rodajas, la canela y las nueces."]
+    },
+    {
+      "id": "des-revuelto-tostada", "nombre": "Huevos revueltos con tostada y kiwi", "tipo": "desayuno", "cocina": "española", "dificultad": "facil", "min": 10, "equipo": ["vitro", "tostadora"],
+      "ing": { "huevo": 240, "pan_integral": 116, "kiwi": 220, "aceite": 5, "leche": 50 },
+      "pasos": ["Bate los huevos con la leche y sal.", "Cuájalos a fuego suave en una sartén con el aceite, removiendo.", "Sírvelos sobre el pan tostado, con los kiwis."]
+    },
+    {
+      "id": "des-bol-queso-frutos-rojos", "nombre": "Bol de queso batido con avena, frutos rojos y chía", "tipo": "desayuno", "cocina": "mediterránea", "dificultad": "facil", "min": 5, "equipo": [],
+      "ing": { "queso_batido": 500, "avena": 60, "frutos_rojos_cong": 150, "chia": 15, "miel": 15, "nueces": 20 },
+      "pasos": ["Descongela los frutos rojos la noche anterior en la nevera (o 1 min en el microondas).", "Reparte el queso batido en dos boles.", "Añade la avena, los frutos rojos, la chía, las nueces y la miel."]
+    },
+    {
+      "id": "des-batido-platano", "nombre": "Batido de plátano, avena y crema de cacahuete", "tipo": "desayuno", "cocina": "mediterránea", "dificultad": "facil", "min": 5, "equipo": ["batidora_pie"],
+      "ing": { "leche": 500, "platano": 340, "avena": 60, "crema_cacahuete": 30, "cacao": 10, "yogur_proteico": 120 },
+      "pasos": ["Pon todo en el vaso de la batidora.", "Tritura 1 min hasta que quede fino.", "Sirve al momento."]
+    },
+    {
+      "id": "des-tostada-aguacate-huevo", "nombre": "Tostadas con aguacate y huevo", "tipo": "desayuno", "cocina": "mediterránea", "dificultad": "facil", "min": 12, "equipo": ["tostadora", "vitro"],
+      "ing": { "pan_integral": 116, "aguacate": 270, "huevo": 240, "limon_zumo": 5 },
+      "pasos": ["Cuece los huevos 7 min (yema cremosa) o haz huevos a la plancha.", "Tuesta el pan.", "Machaca el aguacate con el limón y sal, úntalo y pon los huevos encima."]
+    },
+    {
+      "id": "des-tortitas-avena", "nombre": "Tortitas de avena y plátano con frutos rojos", "tipo": "desayuno", "cocina": "mediterránea", "dificultad": "facil", "min": 15, "equipo": ["batidora_mano", "vitro"],
+      "ing": { "avena": 100, "huevo": 180, "platano": 170, "leche": 100, "frutos_rojos_cong": 100, "miel": 10, "aceite": 3 },
+      "pasos": ["Tritura la avena, los huevos, el plátano y la leche con la batidora de mano.", "Haz tortitas pequeñas en sartén antiadherente con unas gotas de aceite, 2 min por lado.", "Calienta los frutos rojos 1 min en el microondas y sírvelos encima con la miel."]
+    },
+    {
+      "id": "des-tostada-queso-naranja", "nombre": "Tostadas con queso fresco y tomate, y naranja", "tipo": "desayuno", "cocina": "mediterránea", "dificultad": "facil", "min": 5, "equipo": ["tostadora"],
+      "ing": { "pan_integral": 116, "queso_burgos": 250, "tomate": 130, "aceite": 10, "oregano": 0.5, "naranja": 640 },
+      "pasos": ["Tuesta el pan.", "Pon encima el tomate en rodajas y el queso fresco; aliña con el aceite, el orégano y sal.", "Acompaña con la naranja."]
+    },
+    {
+      "id": "des-bol-yogur-tropical", "nombre": "Bol de yogur griego con fruta tropical y almendras", "tipo": "desayuno", "cocina": "mediterránea", "dificultad": "facil", "min": 5, "equipo": [],
+      "ing": { "yogur_griego": 400, "tropical_cong": 200, "avena": 60, "almendras": 20, "miel": 10 },
+      "pasos": ["Descongela la fruta la noche anterior en la nevera.", "Reparte el yogur en dos boles.", "Añade la fruta, la avena, las almendras picadas y la miel."]
+    },
+    {
+      "id": "des-wrap-huevo", "nombre": "Wrap de huevo, espinacas y queso", "tipo": "desayuno", "cocina": "mexicana", "dificultad": "facil", "min": 10, "equipo": ["vitro"],
+      "ing": { "tortilla_trigo": 72, "huevo": 240, "espinaca_baby": 50, "queso_rallado": 20, "tomate": 130, "aceite": 5, "manzana": 400 },
+      "pasos": ["Saltea las espinacas 1 min en el aceite.", "Añade los huevos batidos con sal y haz un revuelto.", "Calienta las tortillas, rellena con el revuelto, el queso y el tomate en dados y enrolla.", "Acompaña con una manzana."]
+    },
+    {
+      "id": "des-overnight-oats", "nombre": "Avena remojada con yogur, manzana y canela", "tipo": "desayuno", "cocina": "mediterránea", "dificultad": "facil", "min": 5, "equipo": [],
+      "ing": { "avena": 100, "leche": 300, "yogur_proteico": 240, "manzana": 200, "canela": 1, "nueces": 20 },
+      "pasos": ["La noche anterior mezcla la avena con la leche, el yogur y la canela en dos tarros.", "Por la mañana añade la manzana rallada o en dados y las nueces."]
+    },
+    {
+      "id": "des-arepa-huevo", "nombre": "Arepa de desayuno con perico (huevo, tomate y cebolleta)", "tipo": "desayuno", "cocina": "sudamericana", "origen": "Venezuela", "dificultad": "media", "min": 20, "equipo": ["vitro"],
+      "ing": { "harina_maiz": 120, "huevo": 240, "tomate": 130, "cebolleta": 125, "queso_burgos": 125, "aceite": 5 },
+      "pasos": ["Mezcla la harina con 160 ml de agua tibia y sal; forma 2 arepas y hazlas en sartén 6-7 min por lado.", "Saltea la cebolleta y el tomate picados en el aceite 3 min; añade los huevos batidos y haz un revuelto (perico).", "Abre las arepas y rellénalas con el perico y el queso."]
+    },
+    {
+      "id": "des-tostada-cacahuete", "nombre": "Tostadas con crema de cacahuete y plátano, y leche", "tipo": "desayuno", "cocina": "mediterránea", "dificultad": "facil", "min": 5, "equipo": ["tostadora"],
+      "ing": { "pan_integral": 116, "crema_cacahuete": 30, "platano": 340, "leche": 400 },
+      "pasos": ["Tuesta el pan.", "Unta la crema de cacahuete y pon el plátano en rodajas.", "Acompaña con un vaso de leche."]
+    },
+
+    {
+      "id": "ten-manzana-yogur-nueces", "nombre": "Manzana a media mañana; yogur con nueces por la tarde", "tipo": "tentempie", "cocina": "mediterránea", "dificultad": "facil", "min": 2, "equipo": [],
+      "ing": { "manzana": 400, "yogur_proteico": 240, "nueces": 40 },
+      "pasos": ["Media mañana: una manzana cada uno.", "Merienda: un yogur con 20 g de nueces cada uno."]
+    },
+    {
+      "id": "ten-bastones-hummus", "nombre": "Bastones de zanahoria y pepino con hummus; plátano", "tipo": "tentempie", "cocina": "oriente medio", "dificultad": "facil", "min": 5, "equipo": [],
+      "ing": { "zanahoria": 160, "pepino": 190, "hummus": 120, "platano": 340 },
+      "pasos": ["Media mañana: un plátano cada uno.", "Merienda: corta la zanahoria y el pepino en bastones y mójalos en el hummus."]
+    },
+    {
+      "id": "ten-queso-frutos-rojos", "nombre": "Queso batido con frutos rojos; almendras", "tipo": "tentempie", "cocina": "mediterránea", "dificultad": "facil", "min": 2, "equipo": [],
+      "ing": { "queso_batido": 300, "frutos_rojos_cong": 150, "almendras": 30, "miel": 10, "avena": 40 },
+      "pasos": ["Media mañana: 15 g de almendras cada uno.", "Merienda: queso batido con la avena, los frutos rojos descongelados y un hilo de miel."]
+    },
+    {
+      "id": "ten-tostada-pavo-mandarinas", "nombre": "Tostada con pavo y tomate; mandarinas", "tipo": "tentempie", "cocina": "española", "dificultad": "facil", "min": 5, "equipo": ["tostadora"],
+      "ing": { "pan_integral": 116, "pavo_lonchas": 100, "tomate": 130, "mandarina": 600 },
+      "pasos": ["Media mañana: dos mandarinas cada uno.", "Merienda: dos tostadas con tomate en rodajas y pavo cada uno."]
+    },
+    {
+      "id": "ten-kiwi-yogur-cacahuetes", "nombre": "Kiwi; yogur griego con cacahuetes", "tipo": "tentempie", "cocina": "mediterránea", "dificultad": "facil", "min": 2, "equipo": [],
+      "ing": { "kiwi": 220, "cacahuetes": 40, "yogur_griego": 250 },
+      "pasos": ["Media mañana: un kiwi cada uno.", "Merienda: yogur griego con 20 g de cacahuetes cada uno."]
+    },
+    {
+      "id": "ten-edamame-naranja", "nombre": "Edamame con sal; naranja", "tipo": "tentempie", "cocina": "japonesa", "dificultad": "facil", "min": 6, "equipo": ["microondas"],
+      "ing": { "edamame": 250, "naranja": 640, "almendras": 20 },
+      "pasos": ["Media mañana: una naranja y 10 g de almendras cada uno.", "Merienda: calienta el edamame 4 min en el microondas con un poco de agua, tapado; escurre y pon sal."]
+    },
+    {
+      "id": "ten-batido-fresa", "nombre": "Batido de fresa, yogur y avena", "tipo": "tentempie", "cocina": "mediterránea", "dificultad": "facil", "min": 5, "equipo": ["batidora_pie"],
+      "ing": { "fresas_cong": 200, "yogur_griego": 250, "leche": 200, "avena": 30, "almendras": 20 },
+      "pasos": ["Media mañana: 10 g de almendras cada uno.", "Merienda: tritura las fresas, el yogur, la leche y la avena en la batidora de vaso."]
+    },
+    {
+      "id": "ten-huevo-pera", "nombre": "Huevo cocido y tostada; pera", "tipo": "tentempie", "cocina": "española", "dificultad": "facil", "min": 12, "equipo": ["vitro", "tostadora"],
+      "ing": { "huevo": 240, "pera": 340, "pan_integral": 58 },
+      "pasos": ["Media mañana: una pera cada uno.", "Merienda: dos huevos cocidos (10 min) con una tostada cada uno."]
+    },
+    {
+      "id": "ten-palomitas-manzana", "nombre": "Palomitas caseras; manzana y yogur", "tipo": "tentempie", "cocina": "mediterránea", "dificultad": "facil", "min": 5, "equipo": ["microondas"],
+      "ing": { "palomitas": 60, "manzana": 400, "yogur_proteico": 240, "nueces": 20 },
+      "pasos": ["Media mañana: una manzana y un yogur con 10 g de nueces cada uno.", "Merienda: pon el maíz en un bol apto con tapa (o un plato encima) y calienta en el microondas 2-3 min, hasta que paren de explotar. Sal al gusto."]
+    },
+    {
+      "id": "ten-garbanzos-crujientes", "nombre": "Garbanzos crujientes; mandarinas", "tipo": "tentempie", "cocina": "mediterránea", "dificultad": "facil", "min": 20, "equipo": ["freidora"],
+      "ing": { "garbanzos": 200, "pimenton": 2, "aceite": 5, "mandarina": 300, "yogur_proteico": 240 },
+      "pasos": ["Media mañana: una mandarina y un yogur cada uno.", "Merienda: seca los garbanzos, mézclalos con el aceite, el pimentón y sal y hazlos en la freidora de aire a 200 °C 15 min, agitando a mitad."]
+    },
+    {
+      "id": "ten-platano-cacahuete", "nombre": "Plátano con crema de cacahuete; vaso de leche", "tipo": "tentempie", "cocina": "mediterránea", "dificultad": "facil", "min": 2, "equipo": [],
+      "ing": { "platano": 340, "crema_cacahuete": 30, "leche": 400 },
+      "pasos": ["Media mañana: un vaso de leche cada uno.", "Merienda: un plátano con 15 g de crema de cacahuete cada uno."]
+    },
+    {
+      "id": "ten-chocolate-kiwi", "nombre": "Kiwi y yogur; chocolate negro con almendras", "tipo": "tentempie", "cocina": "mediterránea", "dificultad": "facil", "min": 2, "equipo": [],
+      "ing": { "chocolate_85": 20, "almendras": 30, "kiwi": 220, "yogur_proteico": 240 },
+      "pasos": ["Media mañana: un kiwi y un yogur cada uno.", "Merienda: 10 g de chocolate negro y 15 g de almendras cada uno."]
+    },
+    {
+      "id": "ten-pudding-chia", "nombre": "Pudding de chía con frutos rojos", "tipo": "tentempie", "cocina": "mediterránea", "dificultad": "facil", "min": 5, "equipo": [],
+      "ing": { "chia": 40, "leche": 300, "frutos_rojos_cong": 150, "miel": 10, "manzana": 400 },
+      "pasos": ["La noche anterior mezcla la chía con la leche y la miel en dos tarros y deja en la nevera.", "Media mañana: una manzana cada uno.", "Merienda: el pudding con los frutos rojos por encima."]
+    },
+    {
+      "id": "ten-caprese", "nombre": "Tomates cherry con mozzarella y tostada", "tipo": "tentempie", "cocina": "italiana", "dificultad": "facil", "min": 5, "equipo": ["tostadora"],
+      "ing": { "tomate_cherry": 250, "mozzarella": 125, "albahaca": 0.5, "aceite": 5, "pan_integral": 58, "pera": 340 },
+      "pasos": ["Media mañana: una pera cada uno.", "Merienda: cherry partidos con la mozzarella, albahaca, aceite y sal, con una tostada."]
+    },
+    {
+      "id": "ten-manzana-asada", "nombre": "Manzana asada con canela y yogur", "tipo": "tentempie", "cocina": "mediterránea", "dificultad": "facil", "min": 8, "equipo": ["microondas"],
+      "ing": { "manzana": 400, "canela": 1, "yogur_griego": 200, "nueces": 20, "huevo": 120 },
+      "pasos": ["Media mañana: un huevo cocido cada uno.", "Merienda: quita el corazón a las manzanas, espolvorea canela y hazlas en el microondas 4-5 min. Sirve con el yogur y las nueces."]
+    },
+    {
+      "id": "souvlaki-pollo", "nombre": "Souvlaki de pollo con tzatziki y pita", "tipo": "principal", "cocina": "griega", "dificultad": "facil", "min": 30, "equipo": ["freidora"],
+      "ing": { "pechuga_pollo": 400, "limon_zumo": 20, "oregano": 2, "ajo": 10, "aceite": 15, "yogur_griego": 200, "pepino": 190, "eneldo": 1, "pan_pita": 120, "tomate": 130, "cebolla_morada": 60 },
+      "pasos": ["Corta el pollo en dados y mézclalo con la mitad del zumo de limón, el orégano, la mitad del ajo picado, el aceite y sal. Deja 10 min.", "Ralla medio pepino, escúrrelo apretando con las manos y mézclalo con el yogur, el resto del ajo, el eneldo y unas gotas de limón: es el tzatziki.", "Ensarta el pollo en brochetas (o déjalo suelto) y hazlo en la freidora de aire a 200 °C 12-14 min, dándole la vuelta a mitad.", "Calienta las pitas 1 min en la freidora. Sirve con el pollo, el tomate y la cebolla morada en tiras, el resto del pepino en rodajas y el tzatziki."]
+    },
+    {
+      "id": "ensalada-griega-garbanzos", "nombre": "Ensalada griega con feta y garbanzos", "tipo": "principal", "cocina": "griega", "dificultad": "facil", "min": 15, "equipo": [],
+      "ing": { "garbanzos": 400, "tomate": 260, "pepino": 190, "pimiento_verde": 110, "cebolla_morada": 60, "feta": 120, "aceitunas_negras": 60, "oregano": 2, "aceite": 20, "vinagre": 10, "pan_pita": 120 },
+      "pasos": ["Enjuaga y escurre los garbanzos.", "Corta el tomate y el pepino en trozos grandes, el pimiento en tiras y la cebolla morada en plumas finas.", "Mezcla todo con los garbanzos y las aceitunas; pon el feta por encima.", "Aliña con aceite, vinagre, orégano y sal, y acompaña con las pitas tostadas."]
+    },
+    {
+      "id": "bifteki-patatas", "nombre": "Bifteki (hamburguesas griegas) con patatas y ensalada", "tipo": "principal", "cocina": "griega", "dificultad": "facil", "min": 35, "equipo": ["freidora"],
+      "ing": { "picada_vacuno": 400, "cebolla": 75, "ajo": 5, "oregano": 2, "perejil": 2, "pan_rallado": 30, "huevo": 60, "patata": 460, "tomate": 130, "pepino": 190, "aceite": 15, "yogur_griego": 100 },
+      "pasos": ["Corta las patatas en gajos, mézclalas con la mitad del aceite, sal y pimentón si quieres, y hazlas en la freidora a 190 °C 20 min, removiendo a mitad.", "Mientras, mezcla la carne con la cebolla rallada, el ajo picado, el orégano, el perejil, el pan rallado, el huevo y sal. Forma 4 hamburguesas.", "Saca las patatas y haz las hamburguesas en la freidora a 190 °C 10-12 min.", "Sirve con ensalada de tomate y pepino aliñada con el resto del aceite, y una cucharada de yogur con orégano."]
+    },
+    {
+      "id": "gemista", "nombre": "Gemista: pimientos y tomates rellenos de arroz y pollo", "tipo": "principal", "cocina": "griega", "dificultad": "media", "min": 60, "equipo": ["vitro", "horno"],
+      "ing": { "pimiento_rojo": 500, "tomate": 390, "picada_pollo": 250, "arroz_redondo": 120, "cebolla": 150, "ajo": 5, "perejil": 2, "oregano": 1, "tomate_triturado": 200, "aceite": 20, "patata": 230 },
+      "pasos": ["Corta la tapa de los pimientos y los tomates y vacíalos. Pica la pulpa de los tomates.", "Sofríe la cebolla y el ajo picados 5 min, añade la carne y dórala. Agrega la pulpa, la mitad del tomate triturado, el arroz crudo, el perejil, el orégano y sal; cocina 5 min.", "Rellena las verduras sin apretar (el arroz crece) y ponlas en una fuente con la patata en gajos alrededor.", "Riega con el resto del tomate mezclado con 150 ml de agua y el aceite. Tapa con papel de aluminio y hornea a 190 °C 35 min; destapa y hornea 15 min más."]
+    },
+    {
+      "id": "fasolada", "nombre": "Fasolada (sopa griega de alubias) con feta y pan", "tipo": "principal", "cocina": "griega", "dificultad": "facil", "min": 30, "equipo": ["vitro"],
+      "ing": { "alubia_blanca": 600, "zanahoria": 160, "apio": 105, "cebolla": 150, "ajo": 5, "tomate_triturado": 200, "aceite": 20, "oregano": 1, "feta": 80, "pan_integral": 116 },
+      "pasos": ["Pica la cebolla, el apio y el ajo y corta la zanahoria en rodajas.", "Sofríelo todo en el aceite 8 min a fuego medio.", "Añade el tomate, el orégano y 600 ml de agua; cuece 10 min.", "Incorpora las alubias escurridas y cuece 8 min más. Ajusta de sal y sirve con el feta desmigado por encima y el pan tostado."]
+    },
+    {
+      "id": "pollo-limon-patatas", "nombre": "Pollo al limón con orégano y patatas al horno", "tipo": "principal", "cocina": "griega", "dificultad": "facil", "min": 55, "equipo": ["horno", "vitro"],
+      "ing": { "contramuslo": 500, "patata": 690, "limon_zumo": 40, "ajo": 10, "oregano": 3, "aceite": 20, "judia_verde_cong": 300 },
+      "pasos": ["Corta las patatas en gajos y ponlas en una fuente con el pollo.", "Mezcla el limón, el ajo picado, el orégano, el aceite, sal y 100 ml de agua; riega la fuente y mezcla bien.", "Hornea a 200 °C 45 min, dando la vuelta a mitad, hasta que las patatas estén doradas.", "Cuece las judías verdes 8 min en agua con sal y sírvelas al lado."]
+    },
+    {
+      "id": "keftedes-arroz", "nombre": "Keftedes (albóndigas griegas) con arroz y tzatziki", "tipo": "principal", "cocina": "griega", "dificultad": "media", "min": 35, "equipo": ["freidora", "vitro"],
+      "ing": { "picada_pollo": 400, "cebolla": 75, "ajo": 5, "perejil": 3, "oregano": 1, "pan_rallado": 30, "huevo": 60, "arroz_basmati": 140, "yogur_griego": 150, "pepino": 190, "eneldo": 1, "aceite": 10 },
+      "pasos": ["Mezcla la carne con la cebolla rallada, la mitad del ajo, el perejil, el orégano, el pan rallado, el huevo y sal. Forma unas 16 albóndigas.", "Píntalas con el aceite y hazlas en la freidora a 190 °C 12 min, moviendo la cesta a mitad.", "Cuece el arroz según el paquete.", "Ralla medio pepino, escúrrelo y mézclalo con el yogur, el eneldo y el resto del ajo. Sirve con el resto del pepino en rodajas."]
+    },
+    {
+      "id": "gyros-cerdo", "nombre": "Gyros de cerdo en pita con tzatziki", "tipo": "principal", "cocina": "griega", "dificultad": "facil", "min": 30, "equipo": ["vitro"],
+      "ing": { "lomo_cerdo": 360, "pimenton": 3, "oregano": 2, "comino": 1, "ajo": 5, "aceite": 15, "pan_pita": 240, "tomate": 130, "cebolla_morada": 60, "lechuga": 80, "yogur_griego": 150, "pepino": 95 },
+      "pasos": ["Corta el lomo en tiras finas y mézclalo con el pimentón, el orégano, el comino, la mitad del ajo, el aceite y sal.", "Saltéalo en una sartén muy caliente 5-6 min hasta que se dore.", "Ralla el pepino, escúrrelo y mézclalo con el yogur y el resto del ajo.", "Calienta las pitas y rellénalas con la carne, la lechuga, el tomate, la cebolla y el tzatziki."]
+    },
+    {
+      "id": "spanakorizo", "nombre": "Spanakorizo: arroz con espinacas, eneldo y feta, con huevo", "tipo": "principal", "cocina": "griega", "dificultad": "facil", "min": 30, "equipo": ["vitro"],
+      "ing": { "arroz_redondo": 160, "espinaca_cong": 450, "cebolleta": 125, "eneldo": 2, "limon_zumo": 15, "feta": 80, "huevo": 240, "aceite": 20 },
+      "pasos": ["Pocha la cebolleta picada en el aceite 4 min.", "Añade el arroz, remueve 1 min y agrega las espinacas, el eneldo, sal y 400 ml de agua. Cuece tapado a fuego suave 18 min.", "Mientras, cuece los huevos 10 min y pélalos.", "Termina el arroz con el zumo de limón y sirve con el feta desmigado y los huevos partidos."]
+    },
+    {
+      "id": "bulgogi-ternera", "nombre": "Bulgogi de ternera con arroz y pepino", "tipo": "principal", "cocina": "coreana", "dificultad": "facil", "min": 25, "equipo": ["vitro"],
+      "ing": { "ternera": 400, "salsa_soja": 40, "miel": 15, "ajo": 10, "aceite_sesamo": 10, "cebolla": 150, "cebolleta": 125, "sesamo": 5, "arroz_redondo": 160, "pepino": 190, "vinagre_arroz": 10 },
+      "pasos": ["Corta la ternera en tiras finas y mézclala con la soja, la miel, el ajo picado y el aceite de sésamo. Deja 10 min.", "Cuece el arroz.", "Saltea la cebolla en tiras 3 min en una sartén muy caliente, añade la carne con su marinada y cocina 4 min.", "Sirve con el arroz, la cebolleta picada, el sésamo y el pepino en rodajas aliñado con el vinagre de arroz y sal."]
+    },
+    {
+      "id": "dakgalbi", "nombre": "Dakgalbi: pollo picante con boniato y arroz", "tipo": "principal", "cocina": "coreana", "dificultad": "media", "min": 35, "equipo": ["vitro"],
+      "ing": { "contramuslo": 450, "gochujang": 40, "salsa_soja": 20, "miel": 10, "ajo": 10, "jengibre": 1, "boniato": 380, "cebolla": 150, "cebolleta": 125, "arroz_redondo": 100, "aceite": 10 },
+      "pasos": ["Mezcla el gochujang, la soja, la miel, el ajo picado y el jengibre. Corta el pollo en trozos y mézclalo con la salsa.", "Pela el boniato y córtalo en bastones finos; corta la cebolla en tiras.", "En una sartén grande con el aceite saltea el boniato 6 min, añade el pollo y la cebolla, tapa y cocina 12 min removiendo de vez en cuando.", "Cuece el arroz y sirve con la cebolleta picada por encima."]
+    },
+    {
+      "id": "kimchi-jjigae", "nombre": "Kimchi jjigae: guiso de kimchi con tofu y cerdo", "tipo": "principal", "cocina": "coreana", "dificultad": "facil", "min": 30, "equipo": ["vitro"],
+      "ing": { "kimchi": 300, "tofu": 400, "lomo_cerdo": 200, "cebolla": 75, "cebolleta": 125, "gochujang": 15, "ajo": 5, "arroz_redondo": 140, "aceite_sesamo": 5 },
+      "pasos": ["Corta el cerdo en tiras y dóralo 3 min en una olla con el aceite de sésamo.", "Añade el kimchi troceado, la cebolla en tiras, el ajo y el gochujang; rehoga 3 min.", "Cubre con 500 ml de agua y cuece 10 min. Añade el tofu en dados y cuece 5 min más.", "Sirve con la cebolleta picada y el arroz aparte."]
+    },
+    {
+      "id": "pajeon-gambas", "nombre": "Pajeon: tortitas coreanas de cebolleta y gambas", "tipo": "principal", "cocina": "coreana", "dificultad": "media", "min": 30, "equipo": ["vitro"],
+      "ing": { "harina_trigo": 150, "huevo": 120, "cebolleta": 250, "gambas": 300, "salsa_soja": 20, "vinagre_arroz": 10, "aceite": 20, "pepino": 190 },
+      "pasos": ["Bate la harina con los huevos, 200 ml de agua fría y sal hasta tener una masa fina.", "Corta la cebolleta en trozos largos y trocea las gambas; mézclalos con la masa.", "En una sartén con la mitad del aceite vierte la mitad de la masa, extiéndela y cocina 4 min por lado. Repite.", "Sirve cortadas en porciones con la salsa de soja mezclada con el vinagre, y el pepino en rodajas."]
+    },
+    {
+      "id": "oyakodon", "nombre": "Oyakodon: bol de pollo y huevo con arroz", "tipo": "principal", "cocina": "japonesa", "dificultad": "facil", "min": 25, "equipo": ["vitro"],
+      "ing": { "contramuslo": 350, "huevo": 240, "cebolla": 150, "salsa_soja": 30, "mirin": 30, "caldo": 5, "cebolleta": 125, "arroz_redondo": 160 },
+      "pasos": ["Cuece el arroz.", "En una sartén pon 150 ml de agua con la pastilla de caldo, la soja y el mirin. Añade la cebolla en tiras y cuece 3 min.", "Incorpora el pollo en trozos pequeños y cocina tapado 7 min.", "Vierte los huevos ligeramente batidos por encima, tapa y deja 1-2 min a fuego bajo, que queden jugosos. Sirve sobre el arroz con la cebolleta."]
+    },
+    {
+      "id": "gyudon", "nombre": "Gyudon: bol de ternera con cebolla, arroz y edamame", "tipo": "principal", "cocina": "japonesa", "dificultad": "facil", "min": 20, "equipo": ["vitro"],
+      "ing": { "ternera": 350, "cebolla": 300, "salsa_soja": 30, "mirin": 30, "jengibre": 1, "miel": 5, "arroz_redondo": 160, "edamame": 150 },
+      "pasos": ["Cuece el arroz y, en otro cazo, el edamame 4 min.", "En una sartén pon 120 ml de agua, la soja, el mirin, la miel y el jengibre. Añade la cebolla en tiras finas y cuece 6 min.", "Agrega la ternera en tiras muy finas y cocina 3 min removiendo.", "Sirve la carne con su jugo sobre el arroz, con el edamame al lado."]
+    },
+    {
+      "id": "pollo-katsu-curry", "nombre": "Pollo katsu en freidora con curry japonés y arroz", "tipo": "principal", "cocina": "japonesa", "dificultad": "media", "min": 40, "equipo": ["freidora", "vitro"],
+      "ing": { "pechuga_pollo": 400, "huevo": 60, "pan_rallado": 45, "harina_trigo": 25, "cebolla": 150, "zanahoria": 160, "patata": 230, "curry": 8, "caldo": 5, "salsa_soja": 10, "miel": 10, "arroz_redondo": 110, "aceite": 15 },
+      "pasos": ["Para el curry: sofríe la cebolla picada en la mitad del aceite 5 min, añade la zanahoria y la patata en dados, el curry y 20 g de harina; remueve 1 min.", "Agrega 500 ml de agua con el caldo, la soja y la miel y cuece 15 min hasta que espese.", "Abre las pechugas en filetes finos, pásalos por el resto de la harina, el huevo batido y el pan rallado. Pulveriza con el resto del aceite.", "Hazlos en la freidora a 200 °C 10-12 min, dando la vuelta a mitad. Cuece el arroz y sirve el pollo cortado en tiras con la salsa."]
+    },
+    {
+      "id": "salmon-miso", "nombre": "Salmón al miso al horno con arroz y brócoli", "tipo": "principal", "cocina": "japonesa", "dificultad": "facil", "min": 30, "equipo": ["horno", "vitro"],
+      "ing": { "salmon": 250, "miso": 30, "miel": 10, "mirin": 15, "arroz_redondo": 150, "brocoli_cong": 300, "sesamo": 4, "edamame": 150 },
+      "pasos": ["Mezcla el miso, la miel y el mirin y unta los lomos de salmón descongelados.", "Hornea a 200 °C 12-14 min.", "Cuece el arroz y, al vapor o en agua, el brócoli y el edamame 5 min.", "Sirve con sésamo por encima."]
+    },
+    {
+      "id": "pollo-kung-pao", "nombre": "Pollo kung pao con cacahuetes y arroz", "tipo": "principal", "cocina": "china", "dificultad": "facil", "min": 25, "equipo": ["vitro"],
+      "ing": { "pechuga_pollo": 400, "cacahuetes": 40, "pimiento_rojo": 250, "pimiento_verde": 110, "cebolleta": 125, "ajo": 10, "jengibre": 1, "salsa_soja": 40, "vinagre": 10, "miel": 10, "cayena": 1, "arroz_basmati": 140, "aceite": 15 },
+      "pasos": ["Mezcla la soja, el vinagre, la miel y 50 ml de agua.", "Saltea el pollo en dados en una sartén muy caliente con el aceite 5 min y sácalo.", "Saltea los pimientos en trozos, el ajo, el jengibre y la cayena 3 min; vuelve a poner el pollo, añade la salsa y deja que reduzca 2 min.", "Termina con los cacahuetes y la cebolleta. Sirve con el arroz."]
+    },
+    {
+      "id": "cerdo-agridulce", "nombre": "Cerdo agridulce con pimientos y arroz", "tipo": "principal", "cocina": "china", "dificultad": "media", "min": 30, "equipo": ["freidora", "vitro"],
+      "ing": { "lomo_cerdo": 400, "harina_trigo": 20, "pimiento_rojo": 250, "pimiento_verde": 110, "cebolla": 150, "tomate_triturado": 120, "vinagre": 20, "miel": 20, "salsa_soja": 20, "arroz_basmati": 140, "aceite": 10 },
+      "pasos": ["Corta el cerdo en dados, pásalo por la harina y hazlo en la freidora a 200 °C 10 min, removiendo a mitad.", "Mezcla el tomate triturado, el vinagre, la miel, la soja y 60 ml de agua.", "Saltea la cebolla y los pimientos en trozos con el aceite 5 min, añade la salsa y cuece 2 min.", "Incorpora el cerdo, mezcla y sirve con el arroz."]
+    },
+    {
+      "id": "mapo-tofu", "nombre": "Mapo tofu con carne picada, arroz y brócoli", "tipo": "principal", "cocina": "china", "dificultad": "media", "min": 25, "equipo": ["vitro"],
+      "ing": { "tofu": 400, "picada_vacuno": 150, "ajo": 10, "jengibre": 1, "cebolleta": 125, "salsa_soja": 30, "pimenton_picante": 3, "caldo": 5, "arroz_basmati": 140, "brocoli_cong": 300, "aceite": 10 },
+      "pasos": ["Cuece el arroz y el brócoli.", "Dora la carne en el aceite 4 min con el ajo, el jengibre y el pimentón picante.", "Añade 200 ml de agua con el caldo y la soja; cuando hierva, incorpora el tofu en dados y cuece 5 min sin remover mucho.", "Sirve con la cebolleta picada, el arroz y el brócoli."]
+    },
+    {
+      "id": "pollo-anacardos", "nombre": "Pollo con anacardos y verduras salteadas", "tipo": "principal", "cocina": "china", "dificultad": "facil", "min": 25, "equipo": ["vitro"],
+      "ing": { "pechuga_pollo": 400, "anacardos": 40, "pimiento_rojo": 250, "calabacin": 250, "cebolla": 150, "salsa_soja": 30, "miel": 10, "ajo": 5, "arroz_basmati": 140, "aceite": 10 },
+      "pasos": ["Tuesta los anacardos en la sartén sin aceite 2 min y resérvalos.", "Saltea el pollo en tiras con el aceite 5 min y sácalo.", "Saltea la cebolla, el pimiento y el calabacín en trozos con el ajo 5 min.", "Vuelve a poner el pollo, añade la soja, la miel y 40 ml de agua, deja reducir 1 min y termina con los anacardos. Sirve con el arroz."]
+    },
+    {
+      "id": "larb-pollo", "nombre": "Larb de pollo con lechuga, arroz y pepino", "tipo": "principal", "cocina": "sudeste asiático", "origen": "Tailandia", "nota": "Lleva lima y menta en el original; aquí, zumo de limón y cilantro.", "dificultad": "facil", "min": 20, "equipo": ["vitro"],
+      "ing": { "picada_pollo": 400, "salsa_pescado": 20, "limon_zumo": 30, "cebolla_morada": 60, "cebolleta": 125, "cilantro": 15, "cayena": 1, "lechuga": 150, "arroz_basmati": 140, "pepino": 190, "aceite": 5 },
+      "pasos": ["Cuece el arroz.", "Dora la carne en el aceite 6 min, deshaciéndola bien.", "Fuera del fuego añade la salsa de pescado, el limón, la cayena, la cebolla morada en plumas finas, la cebolleta y el cilantro picados.", "Sirve en hojas de lechuga, con el arroz y el pepino."]
+    },
+    {
+      "id": "tom-kha-pollo", "nombre": "Sopa tailandesa de pollo con coco y champiñones", "tipo": "principal", "cocina": "sudeste asiático", "origen": "Tailandia", "dificultad": "facil", "min": 30, "equipo": ["vitro"],
+      "ing": { "pechuga_pollo": 350, "preparado_coco": 200, "champinon": 300, "caldo": 10, "salsa_pescado": 20, "limon_zumo": 20, "jengibre": 1, "cilantro": 5, "noodles_arroz": 120 },
+      "pasos": ["Calienta 600 ml de agua con el caldo y el jengibre.", "Añade el pollo en tiras y los champiñones laminados y cuece 8 min.", "Incorpora el coco y la salsa de pescado y cuece 3 min sin que hierva fuerte. Termina con el limón.", "Hidrata los noodles según el paquete, repártelos en los cuencos, sirve la sopa encima y el cilantro picado."]
+    },
+    {
+      "id": "gambas-ajo-pimienta", "nombre": "Gambas al ajo y pimienta con arroz y brócoli", "tipo": "principal", "cocina": "sudeste asiático", "origen": "Tailandia", "dificultad": "facil", "min": 20, "equipo": ["vitro"],
+      "ing": { "gambas": 400, "ajo": 20, "pimienta": 2, "salsa_soja": 20, "salsa_ostras": 15, "miel": 5, "arroz_basmati": 160, "brocoli_cong": 300, "aceite": 15 },
+      "pasos": ["Cuece el arroz y el brócoli.", "Dora el ajo picado en el aceite 1 min sin que se queme.", "Añade las gambas y saltea 3 min; agrega la soja, la salsa de ostras, la miel y la pimienta y saltea 1 min más.", "Sirve con el arroz y el brócoli."]
+    },
+    {
+      "id": "bun-cerdo", "nombre": "Ensalada de fideos de arroz con cerdo a la vietnamita", "tipo": "principal", "cocina": "sudeste asiático", "origen": "Vietnam", "dificultad": "facil", "min": 25, "equipo": ["vitro"],
+      "ing": { "lomo_cerdo": 350, "noodles_arroz": 150, "lechuga": 100, "pepino": 190, "zanahoria": 160, "salsa_pescado": 20, "limon_zumo": 20, "miel": 10, "ajo": 5, "cacahuetes": 20, "cilantro": 10, "aceite": 10 },
+      "pasos": ["Mezcla la salsa de pescado, el limón, la miel, el ajo picado y 60 ml de agua: es el aliño.", "Saltea el cerdo en tiras con el aceite y una cucharada del aliño 5 min.", "Hidrata los noodles, enjuágalos con agua fría y escúrrelos.", "Monta los cuencos con la lechuga, los noodles, el pepino y la zanahoria en tiras, el cerdo, los cacahuetes picados y el cilantro; riega con el aliño."]
+    },
+    {
+      "id": "des-tostada-feta-huevo", "nombre": "Tostadas con feta, tomate y huevo, y naranja", "tipo": "desayuno", "cocina": "griega", "dificultad": "facil", "min": 10, "equipo": ["tostadora", "vitro"],
+      "ing": { "pan_integral": 116, "tomate": 130, "feta": 50, "huevo": 120, "oregano": 1, "aceite": 5, "naranja": 320 },
+      "pasos": ["Tuesta el pan.", "Haz los huevos a la plancha con unas gotas de aceite.", "Pon el tomate rallado sobre las tostadas, el feta desmigado, el orégano y el huevo encima.", "Acompaña con media naranja cada uno."]
+    },
+    {
+      "id": "ten-tzatziki-verduras", "nombre": "Bastones de pepino y zanahoria con tzatziki; mandarinas y almendras", "tipo": "tentempie", "cocina": "griega", "dificultad": "facil", "min": 10, "equipo": [],
+      "ing": { "yogur_griego": 250, "pepino": 190, "zanahoria": 160, "eneldo": 1, "ajo": 3, "mandarina": 300, "almendras": 40 },
+      "pasos": ["Ralla un trozo de pepino, escúrrelo y mézclalo con el yogur, el ajo, el eneldo y sal.", "Corta el resto del pepino y la zanahoria en bastones para mojar.", "Por la tarde: mandarinas y un puñado de almendras."]
+    },
+    {
+      "id": "tajine-pollo-limon", "nombre": "Tajine de pollo con limón, aceitunas y patatas", "tipo": "principal", "cocina": "magrebí", "origen": "Marruecos", "dificultad": "media", "min": 50, "equipo": ["vitro"], "nota": "En Marruecos se hace con limón en conserva; aquí, zumo de limón.",
+      "ing": { "contramuslo": 500, "cebolla": 150, "ajo": 10, "jengibre": 1, "curcuma": 2, "comino": 2, "canela": 1, "limon_zumo": 40, "aceitunas_negras": 60, "perejil": 2, "cilantro": 10, "patata": 460, "aceite": 20 },
+      "pasos": ["Mezcla el pollo con el ajo picado, el jengibre, la cúrcuma, el comino, la canela, la mitad del limón y sal.", "En una cazuela ancha con el aceite pocha la cebolla en plumas 6 min. Añade el pollo y dóralo 4 min.", "Coloca la patata en rodajas gruesas alrededor, añade 250 ml de agua, tapa y cuece a fuego suave 30 min.", "Agrega las aceitunas y el resto del limón y cuece 5 min destapado. Termina con el perejil y el cilantro picados."]
+    },
+    {
+      "id": "cuscus-verduras-pollo", "nombre": "Cuscús marroquí con verduras, garbanzos y pollo", "tipo": "principal", "cocina": "magrebí", "origen": "Marruecos", "dificultad": "facil", "min": 40, "equipo": ["vitro"],
+      "ing": { "cuscus": 130, "contramuslo": 300, "garbanzos": 200, "zanahoria": 160, "calabacin": 350, "cebolla": 150, "tomate_triturado": 200, "comino": 2, "curcuma": 2, "canela": 1, "jengibre": 1, "caldo": 10, "pasas": 25, "aceite": 15 },
+      "pasos": ["Dora el pollo troceado en una olla con el aceite 5 min. Añade la cebolla picada y las especias y rehoga 3 min.", "Agrega el tomate, la zanahoria en bastones, el caldo y 600 ml de agua; cuece 15 min.", "Incorpora el calabacín en trozos grandes, los garbanzos escurridos y las pasas, y cuece 8 min más.", "Hidrata el cuscús con 160 ml del caldo hirviendo de la olla, tapado 5 min, y suéltalo con un tenedor. Sirve con las verduras, el pollo y un poco de caldo por encima."]
+    },
+    {
+      "id": "harira", "nombre": "Harira: sopa de lentejas, garbanzos y pollo", "tipo": "principal", "cocina": "magrebí", "origen": "Marruecos", "dificultad": "facil", "min": 40, "equipo": ["vitro"],
+      "ing": { "lentejas": 400, "garbanzos": 200, "pechuga_pollo": 200, "cebolla": 150, "apio": 105, "tomate_triturado": 400, "cilantro": 10, "perejil": 2, "curcuma": 2, "jengibre": 1, "canela": 1, "harina_trigo": 15, "limon_zumo": 20, "aceite": 15, "pan_integral": 116 },
+      "pasos": ["Pocha la cebolla y el apio picados en el aceite 6 min. Añade el pollo en dados pequeños y las especias y rehoga 3 min.", "Agrega el tomate y 800 ml de agua y cuece 15 min.", "Incorpora las lentejas y los garbanzos escurridos. Disuelve la harina en un vaso de agua fría y añádela removiendo; cuece 8 min hasta que espese.", "Termina con el limón, el cilantro y el perejil picados. Sirve con el pan."]
+    },
+    {
+      "id": "kefta-tajine", "nombre": "Tajine de kefta (albóndigas) con tomate y huevo", "tipo": "principal", "cocina": "magrebí", "origen": "Marruecos", "dificultad": "facil", "min": 35, "equipo": ["vitro"],
+      "ing": { "picada_vacuno": 300, "cebolla": 150, "ajo": 10, "comino": 3, "pimenton": 3, "perejil": 3, "cilantro": 5, "tomate_triturado": 400, "huevo": 240, "pan_integral": 116, "aceite": 10 },
+      "pasos": ["Mezcla la carne con la mitad de la cebolla rallada, la mitad del comino y del pimentón, el perejil y sal. Forma albóndigas pequeñas.", "En una sartén honda con el aceite sofríe el resto de la cebolla y el ajo 4 min; añade el tomate y el resto de especias y cuece 8 min.", "Coloca las albóndigas en la salsa, tapa y cuece 12 min.", "Casca los huevos encima, tapa y deja 5 min hasta que cuaje la clara. Termina con el cilantro y moja con el pan."]
+    },
+    {
+      "id": "tajine-ternera-datiles", "nombre": "Tajine de ternera con dátiles, almendras y cuscús", "tipo": "principal", "cocina": "magrebí", "origen": "Marruecos", "dificultad": "media", "min": 45, "equipo": ["vitro"],
+      "ing": { "ternera": 400, "cebolla": 300, "datiles": 50, "almendras": 30, "canela": 2, "jengibre": 1, "curcuma": 1, "miel": 5, "cuscus": 110, "aceite": 15, "judia_verde_cong": 300 },
+      "pasos": ["Corta la ternera en dados y dórala en el aceite 4 min. Sácala.", "En la misma cazuela pocha la cebolla en plumas con la canela, el jengibre y la cúrcuma 8 min.", "Vuelve a poner la carne, añade 200 ml de agua y los dátiles partidos y cuece tapado a fuego suave 15 min. Añade la miel al final.", "Tuesta las almendras en una sartén, hidrata el cuscús y cuece las judías verdes 8 min. Sirve con las almendras por encima."]
+    },
+    {
+      "id": "loubia", "nombre": "Loubia: alubias blancas guisadas con comino y huevo", "tipo": "principal", "cocina": "magrebí", "origen": "Argelia", "dificultad": "facil", "min": 30, "equipo": ["vitro"],
+      "ing": { "alubia_blanca": 600, "cebolla": 150, "ajo": 10, "tomate_triturado": 200, "comino": 3, "pimenton": 3, "cayena": 1, "laurel": 1, "aceite": 20, "huevo": 120, "pan_integral": 116 },
+      "pasos": ["Cuece los huevos 10 min y pélalos.", "Sofríe la cebolla y el ajo picados en el aceite 6 min. Añade el comino, el pimentón y la cayena y remueve 30 s.", "Agrega el tomate, el laurel y 300 ml de agua y cuece 8 min.", "Incorpora las alubias escurridas y cuece 8 min más. Sirve con el huevo partido y el pan."]
+    },
+    {
+      "id": "chorba-pollo", "nombre": "Chorba argelina de pollo, garbanzos y fideos", "tipo": "principal", "cocina": "magrebí", "origen": "Argelia", "dificultad": "facil", "min": 40, "equipo": ["vitro"],
+      "ing": { "contramuslo": 350, "cebolla": 150, "tomate_triturado": 200, "zanahoria": 160, "calabacin": 175, "garbanzos": 200, "fideo_fino": 80, "cilantro": 5, "canela": 1, "pimenton": 2, "caldo": 5, "limon_zumo": 15, "aceite": 15 },
+      "pasos": ["Dora el pollo troceado en la olla con el aceite 5 min. Añade la cebolla picada, el pimentón y la canela y rehoga 3 min.", "Agrega el tomate, la zanahoria en dados, el caldo y 900 ml de agua; cuece 15 min.", "Añade el calabacín en dados y los garbanzos y cuece 5 min. Echa los fideos y cuece lo que indique el paquete.", "Termina con el cilantro picado y el limón."]
+    },
+    {
+      "id": "des-huevos-comino-naranja", "nombre": "Huevos al comino con pan y naranja a la canela", "tipo": "desayuno", "cocina": "magrebí", "origen": "Marruecos", "dificultad": "facil", "min": 10, "equipo": ["vitro", "tostadora"],
+      "ing": { "huevo": 240, "comino": 1, "aceite": 5, "pan_integral": 116, "naranja": 640, "canela": 1 },
+      "pasos": ["Cuece los huevos 7 min, pélalos y sírvelos con sal y comino.", "Tuesta el pan y riégalo con unas gotas de aceite.", "Pela la naranja, córtala en rodajas y espolvorea canela."]
+    },
+    {
+      "id": "ten-datiles-yogur", "nombre": "Dátiles con almendras; yogur griego", "tipo": "tentempie", "cocina": "magrebí", "origen": "Marruecos", "dificultad": "facil", "min": 2, "equipo": [],
+      "ing": { "datiles": 60, "almendras": 30, "yogur_griego": 250 },
+      "pasos": ["A media mañana: tres dátiles y unas almendras.", "Por la tarde: un yogur griego."]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+// Pruebas del planificador con los datos reales.  Uso: node scripts/probar_planificador.mjs [semanas]
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  prepararDatos, objetivos, semanaVacia, planificar as optimizar, evaluar, alternativas, cumple, contieneProhibido, COCINAS, TOMAS,
+} from "../app/planificador.js";
+
+const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
+const datos = JSON.parse(readFileSync(join(RAIZ, "app", "datos.json"), "utf8"));
+const D = prepararDatos(datos);
+const obj = objetivos({ peso: 90, altura: 178, edad: 30, objetivo: 78 });
+const SEMANAS = Number(process.argv[2] || 50);
+
+let fallos = 0;
+const fallo = (m) => { fallos++; console.log("  FALLO:", m); };
+const inventarioCasa = {};
+for (const i of Object.values(D.ing)) if (i.casa) inventarioCasa[i.id] = i.compras[0].g;
+
+function comprobar(nombre, r, ctx, casa) {
+  const ev = r.ev;
+  if (ev.coste > ctx.presupuesto + 1e-9) fallo(`${nombre}: ${ev.coste.toFixed(2)} € > ${ctx.presupuesto} €`);
+  if (ev.extra > (ctx.extra ?? Infinity) + 1e-9) fallo(`${nombre}: botes ${ev.extra.toFixed(2)} € > ${ctx.extra} €`);
+  if (ev.desperdicio > 0) fallo(`${nombre}: sobra comida perecedera ${JSON.stringify(ev.tirar)}`);
+  r.plan.slots.forEach((s) => {
+    if (s.rac === 0 && s.receta) fallo(`${nombre}: hay receta en una toma fuera de casa`);
+    if (s.rac > 0 && !s.receta) fallo(`${nombre}: toma sin receta`);
+    if (s.receta && (ctx.aj.vetadas || []).includes(s.receta)) fallo(`${nombre}: aparece una receta vetada`);
+    if (s.receta && contieneProhibido(JSON.stringify(D.recetas[s.receta]))) fallo(`${nombre}: ingrediente prohibido`);
+  });
+  ev.dias.forEach((d, i) => {
+    if (!d.tomas) return;
+    const dev = (d.kcal - d.objetivo) / d.objetivo;
+    if (Math.abs(dev) > 0.1) fallo(`${nombre}: día ${i + 1} con ${Math.round(d.kcal)} kcal frente a ${Math.round(d.objetivo)} (${(dev * 100).toFixed(0)} %)`);
+  });
+  // comprobación independiente de sobras: comprado + inventario - usado, por ingrediente perecedero
+  const usado = {};
+  r.plan.slots.forEach((s, k) => {
+    if (!s.receta || !s.rac) return;
+    for (const [id, g] of Object.entries(D.recetas[s.receta].ing)) usado[id] = (usado[id] || 0) + (g * s.rac) / 2 + (ev.ajustes[k]?.[id] || 0);
+  });
+  const comprado = {};
+  for (const c of ev.compra) comprado[c.id] = (comprado[c.id] || 0) + c.n * c.g;
+  for (const [id, g] of Object.entries(usado)) {
+    const i = D.ing[id];
+    if (!["fresco", "semana", "abierto"].includes(i.vida)) continue;
+    const sobra = (comprado[id] || 0) + (ctx.inventario[id] || 0) - g;
+    if (sobra > i.tol + 0.01) fallo(`${nombre}: sobran ${Math.round(sobra)} g de ${id}`);
+    if (sobra < -0.01) fallo(`${nombre}: faltan ${Math.round(-sobra)} g de ${id}`);
+  }
+  return ev;
+}
+
+const presupuestos = [90, 100, 110];
+const t0 = Date.now();
+const costes = [];
+for (let n = 0; n < SEMANAS; n++) {
+  const presupuesto = presupuestos[n % 3];
+  // variar los escenarios: cocinas, chino, fuera de casa, vetadas
+  const cocinas = n % 4 === 0 ? COCINAS : COCINAS.filter((_, j) => (j + n) % 3 !== 0);
+  const casa = {};
+  for (let d = 0; d < 7; d++) {
+    casa[d] = {};
+    for (const t of TOMAS) casa[d][t] = 2;
+  }
+  if (n % 2) { casa[1].comida = 0; casa[4].cena = 1; }          // martes comemos fuera, viernes cena uno solo
+  if (n % 5 === 0) for (const t of TOMAS) casa[5][t] = 0;      // sábado entero fuera
+  const aj = { cocinas, chino: n % 3 !== 1, vetadas: n % 2 ? ["lentejas-estofadas", "des-porridge"] : [], dificultad: "media" };
+  const ctx = { D, inventario: n % 4 === 3 ? {} : { ...inventarioCasa }, obj, presupuesto, extra: 15, aj };
+  const t = Date.now();
+  const r = optimizar(semanaVacia(casa), ctx, { semilla: 1000 + n });
+  const ms = Date.now() - t;
+  const nombre = `semana ${n + 1} (${presupuesto} €)`;
+  comprobar(nombre, r, ctx, casa);
+  costes.push(r.ev.coste);
+  const huecos = r.plan.slots.filter((s) => s.rac).length;
+  console.log(`${nombre}: ${r.ev.coste.toFixed(2)} €, ${huecos} tomas, tiendas ${r.ev.tiendas.join("+")}, ${ms} ms${cumple(r.ev, ctx) ? "" : "  <- no cumple"}`);
+
+  // el coste baja al comer fuera: mismo escenario con todo en casa
+  if (n === 1) {
+    const todo = optimizar(semanaVacia(), { ...ctx }, { semilla: 99 });
+    console.log(`  con todo en casa: ${todo.ev.coste.toFixed(2)} € frente a ${r.ev.coste.toFixed(2)} € con tomas fuera`);
+  }
+  // cambiar un plato
+  if (n === 2) {
+    const k = r.plan.slots.findIndex((s) => s.toma === "comida" && s.rac);
+    const alts = alternativas(r.plan, k, ctx);
+    console.log(`  alternativas para ${r.plan.slots[k].receta}: ${alts.map((a) => a.id + (a.cambios.length ? `(+${a.cambios.length} cambio)` : "")).join(", ")}`);
+    if (alts.length < 3) fallo("menos de 3 alternativas");
+    for (const a of alts) comprobar("alternativa " + a.id, { ev: a.ev, plan: a.plan }, ctx);
+  }
+}
+// cuatro semanas seguidas arrastrando el inventario y su edad
+{
+  let inventario = { ...inventarioCasa }, edad = {};
+  const aj = { cocinas: COCINAS, chino: true, vetadas: [], dificultad: "media" };
+  for (let w = 0; w < 4; w++) {
+    const ctx = { D, inventario, edad, obj, presupuesto: 90, aj };
+    const r = optimizar(semanaVacia(), ctx, { semilla: 500 + w });
+    comprobar(`cadena semana ${w + 1}`, r, ctx);
+    console.log(`cadena semana ${w + 1}: ${r.ev.coste.toFixed(2)} €, ${Object.keys(r.ev.sobrasInv).length} cosas en casa`);
+    inventario = r.ev.sobrasInv; edad = r.ev.edadInv;
+  }
+}
+// comer fuera abarata la semana: compara la semana más barata con todo en casa y con 6 comidas fuera
+{
+  const aj = { cocinas: COCINAS, chino: true };
+  const casa = {};
+  for (let d = 0; d < 7; d++) casa[d] = { desayuno: 2, comida: d < 5 ? 0 : 2, cena: 2, tentempie: 2 };
+  casa[0].cena = 1;
+  const barato = (c) => optimizar(semanaVacia(c), { D, inventario: { ...inventarioCasa }, obj, presupuesto: 1, aj }, { semilla: 8 });
+  const todo = barato(undefined), fuera = barato(casa);
+  console.log(`mínimo con todo en casa ${todo.minimo.toFixed(2)} €; con las comidas de diario fuera ${fuera.minimo.toFixed(2)} €`);
+  if (!(fuera.minimo < todo.minimo * 0.9)) fallo("comer fuera no abarata la compra");
+  if (fuera.ev.compra.length === 0) fallo("lista vacía");
+}
+// presupuesto imposible: no debe darse por bueno
+{
+  const ctx = { D, inventario: { ...inventarioCasa }, obj, presupuesto: 50, aj: { cocinas: COCINAS, chino: true } };
+  const r = optimizar(semanaVacia(), ctx, { semilla: 3 });
+  if (cumple(r.ev, ctx)) fallo("50 € no debería ser alcanzable");
+  console.log(`presupuesto de 50 €: imposible, el mínimo encontrado es ${r.ev.coste.toFixed(2)} €`);
+}
+console.log(`\n${SEMANAS} semanas en ${((Date.now() - t0) / 1000).toFixed(1)} s; coste medio ${(costes.reduce((a, b) => a + b, 0) / costes.length).toFixed(2)} €`);
+console.log(fallos ? `${fallos} fallos` : "Todo correcto");
+process.exit(fallos ? 1 : 0);

@@ -624,6 +624,11 @@
       "pasos": ["Cuece el arroz y el brócoli.", "Dora el ajo picado en el aceite 1 min sin que se queme.", "Añade las gambas y saltea 3 min; agrega la soja, la salsa de ostras, la miel y la pimienta y saltea 1 min más.", "Sirve con el arroz y el brócoli."]
     },
     {
+      "id": "pad-kra-pao", "nombre": "Pad kra pao: pollo picado con albahaca, arroz y huevo", "tipo": "principal", "cocina": "sudeste asiático", "origen": "Tailandia", "nota": "Lleva albahaca tailandesa fresca en el original; aquí, albahaca seca.", "dificultad": "facil", "min": 20, "equipo": ["vitro"],
+      "ing": { "picada_pollo": 400, "judia_verde_cong": 200, "ajo": 20, "cayena": 1, "salsa_ostras": 20, "salsa_soja": 15, "salsa_pescado": 10, "miel": 5, "albahaca": 2, "huevo": 120, "arroz_basmati": 140, "aceite": 15 },
+      "pasos": ["Cuece el arroz. Hierve las judías verdes 5 min, escúrrelas y trocéalas.", "Dora el ajo picado con la cayena en dos tercios del aceite 30 s, sin que se queme.", "Añade el pollo y saltéalo a fuego fuerte 5 min, deshaciéndolo bien.", "Agrega las judías, la salsa de ostras, la soja, la salsa de pescado, la miel y la albahaca; saltea 2 min más.", "Fríe 2 huevos con el resto del aceite, con el borde crujiente. Sirve el pollo con el arroz y el huevo encima."]
+    },
+    {
       "id": "bun-cerdo", "nombre": "Ensalada de fideos de arroz con cerdo a la vietnamita", "tipo": "principal", "cocina": "sudeste asiático", "origen": "Vietnam", "dificultad": "facil", "min": 25, "equipo": ["vitro"],
       "ing": { "lomo_cerdo": 350, "noodles_arroz": 150, "lechuga": 100, "pepino": 190, "zanahoria": 160, "salsa_pescado": 20, "limon_zumo": 20, "miel": 10, "ajo": 5, "cacahuetes": 20, "cilantro": 10, "aceite": 10 },
       "pasos": ["Mezcla la salsa de pescado, el limón, la miel, el ajo picado y 60 ml de agua: es el aliño.", "Saltea el cerdo en tiras con el aceite y una cucharada del aliño 5 min.", "Hidrata los noodles, enjuágalos con agua fría y escúrrelos.", "Monta los cuencos con la lechuga, los noodles, el pepino y la zanahoria en tiras, el cerdo, los cacahuetes picados y el cilantro; riega con el aliño."]

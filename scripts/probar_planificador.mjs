@@ -1,9 +1,12 @@
 // Pruebas del planificador con los datos reales.  Uso: node scripts/probar_planificador.mjs [semanas]
+// Se reparten entre varios procesos a la vez; «--parte i/n» ejecuta solo una porción.
 import { readFileSync } from "node:fs";
+import { spawn } from "node:child_process";
+import { availableParallelism } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  prepararDatos, objetivos, semanaVacia, planificar as optimizar, evaluar, alternativas, cumple, contieneProhibido, COCINAS, TOMAS,
+  prepararDatos, objetivos, semanaVacia, planificar as optimizar, evaluar, alternativas, cumple, colocarPedidos, planificarConPedidos, contieneProhibido, COCINAS, TOMAS,
 } from "../app/planificador.js";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -11,13 +14,33 @@ const datos = JSON.parse(readFileSync(join(RAIZ, "app", "datos.json"), "utf8"));
 const D = prepararDatos(datos);
 const obj = objetivos({ peso: 90, altura: 178, edad: 30, objetivo: 78 });
 const SEMANAS = Number(process.argv[2] || 50);
+const iParte = process.argv.indexOf("--parte");
+if (iParte < 0) {
+  const n = 24, cola = Array.from({ length: n }, (_, i) => i), codigos = [];
+  const procesos = Math.max(1, Math.min(8, Math.floor(availableParallelism() * 0.67)));
+  await Promise.all(Array.from({ length: procesos }, async () => {
+    while (cola.length) {
+      const i = cola.shift();
+      codigos.push(await new Promise((si) => {
+        const h = spawn(process.execPath, [fileURLToPath(import.meta.url), String(SEMANAS), "--parte", `${i}/${n}`]);
+        let t = ""; h.stdout.on("data", (d) => t += d); h.stderr.on("data", (d) => t += d);
+        h.on("close", (c) => { process.stdout.write(t); si(c); });
+      }));
+    }
+  }));
+  const mal = codigos.filter((c) => c !== 0).length;
+  console.log(mal ? `\n${mal} de ${n} partes con fallos` : `\nTodo correcto (${n} partes)`);
+  process.exit(mal ? 1 : 0);
+}
+const [PARTE, PARTES] = process.argv[iParte + 1].split("/").map(Number);
+const toca = (n) => n % PARTES === PARTE;
 
 let fallos = 0;
 const fallo = (m) => { fallos++; console.log("  FALLO:", m); };
 const inventarioCasa = {};
 for (const i of Object.values(D.ing)) if (i.casa) inventarioCasa[i.id] = i.compras[0].g;
 
-function comprobar(nombre, r, ctx, casa) {
+function comprobar(nombre, r, ctx, casa, margen = 0.1) {
   const ev = r.ev;
   if (ev.coste > ctx.presupuesto + 1e-9) fallo(`${nombre}: ${ev.coste.toFixed(2)} € > ${ctx.presupuesto} €`);
   if (ev.extra > (ctx.extra ?? Infinity) + 1e-9) fallo(`${nombre}: botes ${ev.extra.toFixed(2)} € > ${ctx.extra} €`);
@@ -32,7 +55,7 @@ function comprobar(nombre, r, ctx, casa) {
   ev.dias.forEach((d, i) => {
     if (!d.tomas) return;
     const dev = (d.kcal - d.objetivo) / d.objetivo;
-    if (Math.abs(dev) > 0.1) fallo(`${nombre}: día ${i + 1} con ${Math.round(d.kcal)} kcal frente a ${Math.round(d.objetivo)} (${(dev * 100).toFixed(0)} %)`);
+    if (Math.abs(dev) > margen) fallo(`${nombre}: día ${i + 1} con ${Math.round(d.kcal)} kcal frente a ${Math.round(d.objetivo)} (${(dev * 100).toFixed(0)} %)`);
   });
   // comprobación independiente de sobras: comprado + inventario - usado, por ingrediente perecedero
   const usado = {};
@@ -57,6 +80,7 @@ const t0 = Date.now();
 const costes = [];
 let noLlega = 0;
 for (let n = 0; n < SEMANAS; n++) {
+  if (!toca(n)) continue;
   const presupuesto = presupuestos[n % 3];
   // variar los escenarios: cocinas, chino, fuera de casa, vetadas
   const cocinas = n % 4 === 0 ? COCINAS : COCINAS.filter((_, j) => (j + n) % 3 !== 0);
@@ -101,16 +125,17 @@ for (let n = 0; n < SEMANAS; n++) {
   }
 }
 // cuatro semanas seguidas arrastrando el inventario y su edad
-{
+if (toca(23)) {
   let inventario = { ...inventarioCasa }, edad = {};
   const aj = { cocinas: COCINAS, chino: true, vetadas: [], dificultad: "media" };
   const hist = [];
   for (let w = 0; w < 5; w++) {
     // no repetir comidas ni cenas en el mes (3 semanas anteriores); si no cuadra, en tres semanas (2 anteriores)
     let r, ctx, ventana;
-    for (ventana of [3, 2]) {
+    let intento = 0;
+    for (ventana of [3, 2, 2]) { // los mismos intentos que hace la app
       ctx = { D, inventario, edad, obj, presupuesto: 90, extra: 15, aj: { ...aj, recientes: hist.slice(-ventana).flat() } };
-      r = optimizar(semanaVacia(), ctx, { semilla: 500 + w });
+      r = optimizar(semanaVacia(), ctx, { semilla: 500 + w + 1000 * intento++ });
       if (r.ok) break;
     }
     if (!r.ok) { fallo(`cadena semana ${w + 1}: no cuadra ni sin repetir en tres semanas`); break; }
@@ -123,7 +148,7 @@ for (let n = 0; n < SEMANAS; n++) {
   }
 }
 // comer fuera abarata la semana: compara la semana más barata con todo en casa y con 6 comidas fuera
-{
+if (toca(22)) {
   const aj = { cocinas: COCINAS, chino: true };
   const casa = {};
   for (let d = 0; d < 7; d++) casa[d] = { desayuno: 2, comida: d < 5 ? 0 : 2, cena: 2, tentempie: 2 };
@@ -135,12 +160,36 @@ for (let n = 0; n < SEMANAS; n++) {
   if (fuera.ev.compra.length === 0) fallo("lista vacía");
 }
 // presupuesto imposible: no debe darse por bueno
-{
+if (toca(21)) {
   const ctx = { D, inventario: { ...inventarioCasa }, obj, presupuesto: 50, aj: { cocinas: COCINAS, chino: true } };
   const r = optimizar(semanaVacia(), ctx, { semilla: 3 });
   if (cumple(r.ev, ctx)) fallo("50 € no debería ser alcanzable");
   console.log(`presupuesto de 50 €: imposible, el mínimo encontrado es ${r.ev.coste.toFixed(2)} €`);
 }
-console.log(`\n${SEMANAS} semanas en ${((Date.now() - t0) / 1000).toFixed(1)} s; no llegan ${noLlega}; coste medio ${(costes.reduce((a, b) => a + b, 0) / costes.length).toFixed(2)} €`);
+// platos pedidos en el recetario: entran todos, una vez, en su toma, y la semana sigue cumpliendo las reglas
+for (let n = 0; n < 6; n++) {
+  if (!toca(n + 14)) continue;
+  const de = (t) => Object.values(D.recetas).filter((r) => r.tipo === t && !r.faltan.length).map((r) => r.id);
+  const pr = de("principal"), des = de("desayuno"), ten = de("tentempie");
+  const pedidos = [...Array.from({ length: 1 + n }, (_, j) => pr[(n * 37 + j * 29) % pr.length]), des[(n * 5) % des.length], ten[(n * 3) % ten.length]];
+  const casa = Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map((d) => [d, { desayuno: 2, comida: d === 0 ? 0 : 2, cena: 2, tentempie: 2 }]));
+  const ctx = { D, inventario: { ...inventarioCasa }, obj, presupuesto: 95, extra: 20, aj: { cocinas: COCINAS, chino: true } };
+  const r = planificarConPedidos(semanaVacia(casa), pedidos, ctx, { semilla: 70 + n });
+  if (!r.ok) { // muchos platos impuestos pueden no caber (la app ofrece planificar sin ellos); con pocos, sí deben
+    const t = `pedidos ${n + 1}: no cuadra (mínimo ${r.minimo.toFixed(2)} €, botes ${r.minimoExtra.toFixed(2)} €)`;
+    if (n < 4 || (r.minimo <= 95 && r.minimoExtra <= 20)) fallo(t); else console.log(t);
+    continue;
+  }
+  comprobar(`pedidos ${n + 1}`, r, ctx, casa, 0.2); // con platos impuestos las calorías son orientativas (la app lo marca)
+  const peor = Math.max(...r.ev.dias.map((d) => Math.abs(d.kcal / d.objetivo - 1)));
+  for (const id of pedidos) if (!r.plan.slots.some((s) => s.receta === id && s.pedido && s.rac)) fallo(`pedidos ${n + 1}: falta ${id}`);
+  console.log(`pedidos ${n + 1}: ${pedidos.length} platos elegidos, ${r.ev.coste.toFixed(2)} €, día que más se aleja en kcal ${(peor * 100).toFixed(0)} %`);
+}
+if (toca(4)) { // más pedidos que huecos: no se repiten ni se salen de la semana
+  const pr = Object.values(D.recetas).filter((r) => r.tipo === "principal").slice(0, 20).map((r) => r.id);
+  const p = colocarPedidos(semanaVacia(), pr, D).slots.filter((s) => s.pedido);
+  if (p.length !== 14 || new Set(p.map((s) => s.receta)).size !== 14) fallo("pedidos de más: deberían entrar 14 distintos");
+}
+console.log(`\n${costes.length + noLlega} semanas en ${((Date.now() - t0) / 1000).toFixed(1)} s; no llegan ${noLlega}; coste medio ${(costes.reduce((a, b) => a + b, 0) / (costes.length || 1)).toFixed(2)} €`);
 console.log(fallos ? `${fallos} fallos` : "Todo correcto");
 process.exit(fallos ? 1 : 0);

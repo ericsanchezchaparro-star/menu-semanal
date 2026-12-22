@@ -130,6 +130,28 @@ export function semanaVacia(casa) {
   return { slots };
 }
 
+/**
+ * Fija en la semana los platos pedidos en el recetario, repartidos por días distintos y con comidas y cenas alternas.
+ * vuelta cambia el reparto, por si con el primero no cuadra. Lo que no cabe se queda sin marcar.
+ */
+export function colocarPedidos(plan, ids, D, vuelta = 0) {
+  const slots = plan.slots.map((s) => ({ ...s }));
+  const orden = [0, 3, 5, 1, 4, 6, 2].map((d) => (d + vuelta * 2) % 7);
+  const usos = Array(7).fill(0); // platos principales pedidos en cada día
+  let n = vuelta;
+  for (const id of ids) {
+    const tipo = D.recetas[id]?.tipo;
+    const libres = slots.filter((s) => s.rac && !s.fija && TIPO_DE_TOMA[s.toma] === tipo);
+    if (!libres.length) continue;
+    const prefiere = n++ % 2 ? "cena" : "comida";
+    const nota = (s) => (tipo === "principal" ? usos[s.dia] * 100 + (s.toma === prefiere ? 0 : 10) : 0) + (s.rac === 2 ? 0 : 50) + orden.indexOf(s.dia);
+    const s = libres.reduce((a, b) => (nota(b) < nota(a) ? b : a));
+    Object.assign(s, { receta: id, fija: true, pedido: true });
+    if (tipo === "principal") usos[s.dia]++;
+  }
+  return { slots };
+}
+
 /** Elige la combinación de envases más barata que cubra g gramos (si es perecedero, la que menos sobra). */
 function comprar(i, g) {
   if (g <= 0) return { unidades: [], total: 0, coste: 0 };
@@ -484,6 +506,22 @@ export function planificar(planBase, ctx, opciones = {}) {
   const mejora = optimizar(fijas, ctx, { iter: 2500, reinicios: 1, semilla: semilla + 2 });
   const mejor = cumple(mejora.ev, ctx) && mejora.s <= barato.s ? mejora : barato;
   return { ...mejor, ok: true };
+}
+
+/**
+ * Planifica con platos pedidos: prueba repartos distintos y se queda con el que cumple y menos se sale de las calorías.
+ * Sin pedidos es lo mismo que planificar().
+ */
+export function planificarConPedidos(base, pedidos, ctx, opciones = {}) {
+  if (!pedidos?.length) return planificar(base, ctx, opciones);
+  const fuera = (ev) => ev.dias.reduce((a, d) => a + (d.tomas ? Math.max(0, Math.abs(d.kcal - d.objetivo) / d.objetivo - 0.1) : 0), 0);
+  let mejor = null;
+  for (let vuelta = 0; vuelta < 3; vuelta++) {
+    const r = planificar(colocarPedidos(base, pedidos, ctx.D, vuelta), ctx, opciones);
+    if (!mejor || (r.ok && !mejor.ok) || (r.ok === mejor.ok && (r.ok ? fuera(r.ev) < fuera(mejor.ev) : r.minimo < mejor.minimo))) mejor = r;
+    if (mejor.ok && fuera(mejor.ev) === 0) break;
+  }
+  return mejor;
 }
 
 /** Descenso local: prueba cada receta en cada hueco libre y se queda con cualquier mejora, hasta que no haya. */

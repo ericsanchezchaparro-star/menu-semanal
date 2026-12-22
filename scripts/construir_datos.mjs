@@ -1,6 +1,6 @@
 // Valida ingredientes y recetas y genera app/datos.json (solo los productos que se usan).
 // Uso: node scripts/construir_datos.mjs [--nutricion]
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { prepararDatos, contieneProhibido, EQUIPO, COCINAS } from "../app/planificador.js";
@@ -11,6 +11,8 @@ const merc = leer("data/mercadona.json");
 const chino = leer("data/chino.json");
 const { ingredientes } = leer("data/ingredientes.json");
 const { recetas } = leer("data/recetas.json");
+
+const fotos = leer("data/fotos.json"); // { idReceta: { titulo, autor, lic, licUrl, pag } }
 
 const errores = [], avisos = [];
 const porId = Object.fromEntries(merc.productos.map((p) => [p.id, p]));
@@ -44,6 +46,8 @@ for (const r of recetas) {
   const texto = [r.nombre, ...(r.pasos || []), r.nota || "", ...Object.keys(r.ing)].join(" ");
   const pr = contieneProhibido(texto);
   if (pr) errores.push(`${r.id}: contiene ${pr}`);
+  if (!existsSync(join(RAIZ, "app", "fotos", r.id + ".webp"))) errores.push(`${r.id}: falta la foto`);
+  if (!fotos[r.id]?.pag || !fotos[r.id]?.lic) errores.push(`${r.id}: falta el crédito de la foto`);
   if (!["facil", "media"].includes(r.dificultad)) errores.push(`${r.id}: dificultad "${r.dificultad}" no permitida`);
   if (!["principal", "desayuno", "tentempie"].includes(r.tipo)) errores.push(`${r.id}: tipo ${r.tipo}`);
   if (!COCINAS.includes(r.cocina)) errores.push(`${r.id}: cocina ${r.cocina} desconocida`);
@@ -70,6 +74,6 @@ if (errores.length) {
   for (const e of errores) console.error("ERROR:", e);
   process.exit(1);
 }
-writeFileSync(join(RAIZ, "app", "datos.json"), JSON.stringify({ fecha: merc.fecha, almacen: merc.almacen, ...datos }));
+writeFileSync(join(RAIZ, "app", "datos.json"), JSON.stringify({ fecha: merc.fecha, almacen: merc.almacen, ...datos, fotos }));
 const cuenta = (t) => recetas.filter((r) => r.tipo === t).length;
 console.log(`OK: ${ingredientes.length} ingredientes, ${Object.keys(productos).length} productos, ${cuenta("principal")} principales, ${cuenta("desayuno")} desayunos, ${cuenta("tentempie")} tentempiés. Sin berenjena ni alcachofa.`);

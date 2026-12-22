@@ -1,5 +1,5 @@
 import {
-  prepararDatos, evaluar, objetivos, semanaVacia, cumple, TOMAS, NOMBRE_TOMA, DIAS, COCINAS, EQUIPO, PERECEDERO,
+  prepararDatos, evaluar, objetivos, semanaVacia, TOMAS, NOMBRE_TOMA, DIAS, COCINAS, EQUIPO, PERECEDERO, TIPO_DE_TOMA,
 } from "./planificador.js";
 
 // ---------------------------------------------------------------------------------------------
@@ -24,7 +24,6 @@ const copia = (o) => JSON.parse(JSON.stringify(o));
 
 let datos, D, estado;
 let fallo = null; // { minimo, presupuesto } cuando el presupuesto no alcanza
-let casaCambiada = false;
 
 function porDefecto() {
   return {
@@ -32,11 +31,14 @@ function porDefecto() {
     aj: { presupuesto: 90, extra: 15, cocinas: [...COCINAS], conocidas: [...COCINAS], chino: true, dificultad: "media", vetadas: [] },
     preciosChino: {},
     patron: casaCompleta(),
-    inventario: null,
+    inventario: null, // lo que hay en casa antes de la primera semana; después cada semana lleva el suyo
     edad: {},
-    semana: null,
-    checks: {},
-    historial: [], // [{ inicio, principales: [ids] }] de semanas ya pasadas
+    // [{ inicio, casa, ventana, slots, inventario, edad, manual, checks }], ordenadas por fecha.
+    // inventario = lo que hay en casa al empezar esa semana; manual = correcciones hechas a mano.
+    semanas: [],
+    ver: { semana: null, compra: null }, // semana elegida en el menú y en la compra (van por separado)
+    pedidos: [], // platos del recetario para el próximo menú
+    historial: [], // [{ inicio, principales: [ids] }] de semanas que ya no se guardan enteras
   };
 }
 
@@ -50,10 +52,18 @@ function cargar() {
       est.aj.cocinas = [...new Set([...est.aj.cocinas.filter((c) => COCINAS.includes(c)), ...COCINAS.filter((c) => !conocidas.includes(c))])];
       if (!est.aj.cocinas.length) est.aj.cocinas = [...COCINAS];
       est.aj.conocidas = [...COCINAS];
-      return est;
+      return migrarSemanas(est, g);
     }
   } catch { /* estado dañado: se empieza de cero */ }
   return porDefecto();
+}
+/** Versiones anteriores guardaban una sola semana: pasa a ser la primera de la lista, con su compra marcada. */
+function migrarSemanas(est, g) {
+  if (g.semana && !g.semanas) {
+    est.semanas = [{ ...g.semana, inventario: g.inventario || {}, edad: g.edad || {}, manual: {}, checks: g.checks?.[g.semana.inicio] || {} }];
+  }
+  delete est.semana; delete est.checks;
+  return est;
 }
 const guardar = () => localStorage.setItem(CLAVE, JSON.stringify(estado));
 
@@ -63,33 +73,80 @@ function inventarioInicial() {
   return inv;
 }
 
-function ctx() {
+// ---------------------------------------------------------------------------------------------
+// Semanas: cada una guarda su menú, su compra marcada y lo que había en casa al empezarla
+
+const SEMANAS_GUARDADAS = 8;
+const lunesDeHoy = () => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
+
+/** La semana en curso; si no está planificada, la siguiente que haya, y si no, la última. */
+function semanaPorDefecto() {
+  const hoy = lunesDeHoy();
+  return estado.semanas.find((s) => s.inicio >= hoy) || estado.semanas.at(-1) || null;
+}
+/** Semana elegida en una pantalla ("semana" o "compra"). */
+function sem(donde = "semana") {
+  return estado.semanas.find((s) => s.inicio === estado.ver[donde]) || semanaPorDefecto();
+}
+const casaCambiada = (s) => !!s && s.slots.some((x) => s.casa[x.dia][x.toma] !== x.rac);
+const inicioSiguiente = () => {
+  const ultima = estado.semanas.at(-1);
+  if (!ultima) return lunes();
+  const sig = fechaDia(ultima.inicio, 7).toISOString().slice(0, 10);
+  return sig > lunes() ? sig : lunes();
+};
+
+/** Lo que sobra de una semana cambia si se toca su menú: se pasa a las semanas ya planificadas detrás. */
+function propagar(s) {
+  for (let i = estado.semanas.indexOf(s) + 1; i > 0 && i < estado.semanas.length; i++) {
+    const ev = evSemana(estado.semanas[i - 1]), w = estado.semanas[i];
+    w.inventario = { ...ev.sobrasInv }; w.edad = { ...ev.edadInv };
+    for (const [id, g] of Object.entries(w.manual || {})) {
+      if (g > 0) w.inventario[id] = g; else delete w.inventario[id];
+      delete w.edad[id];
+    }
+  }
+}
+function corregirInventario(id, g) {
+  const s = sem(), donde = s || estado;
+  if (g > 0) donde.inventario[id] = g; else delete donde.inventario[id];
+  delete donde.edad[id];
+  if (s) { (s.manual ||= {})[id] = g; propagar(s); }
+  guardar();
+}
+
+function ctx(s = sem()) {
+  const casa = s || estado;
   return {
-    D, inventario: estado.inventario || {}, edad: estado.edad || {}, obj: objetivos(estado.perfil),
+    D, inventario: casa.inventario || {}, edad: casa.edad || {}, obj: objetivos(estado.perfil),
     presupuesto: Number(estado.aj.presupuesto) || 0, extra: Number(estado.aj.extra ?? 15), aj: estado.aj,
   };
 }
-function ctxTrabajador(recientes) {
-  const { D: _, ...resto } = ctx();
-  const rec = recientes ?? (estado.semana ? platosRecientes(estado.historial, estado.semana.inicio, estado.semana.ventana ?? 0) : []);
+function ctxTrabajador(s) {
+  const { D: _, ...resto } = ctx(s);
+  const rec = s ? platosRecientes(s.inicio, s.ventana ?? 0) : [];
   return { ...resto, aj: { ...resto.aj, recientes: rec }, preciosChino: estado.preciosChino };
 }
 
-// Comidas y cenas de las `ventana` semanas anteriores a `inicio` (3 = no repetir en el mes; 2 = en tres semanas)
-function platosRecientes(historial, inicio, ventana) {
+// Comidas y cenas de las `ventana` semanas de antes o de después de `inicio` (3 = no repetir en el mes; 2 = en tres semanas)
+function platosRecientes(inicio, ventana) {
   if (!ventana) return [];
-  const desde = fechaDia(inicio, -7 * ventana).toISOString().slice(0, 10);
-  return [...new Set((historial || []).filter((h) => h.inicio < inicio && h.inicio >= desde).flatMap((h) => h.principales))];
+  const dia = (n) => fechaDia(inicio, 7 * n).toISOString().slice(0, 10);
+  const todas = [...(estado.historial || []), ...estado.semanas.map((s) => ({ inicio: s.inicio, principales: principalesDe(s) }))];
+  return [...new Set(todas.filter((h) => h.inicio !== inicio && h.inicio >= dia(-ventana) && h.inicio <= dia(ventana)).flatMap((h) => h.principales))];
 }
 const principalesDe = (semana) => semana.slots.filter((x) => x.receta && x.rac && D.recetas[x.receta]?.tipo === "principal").map((x) => x.receta);
 const TEXTO_VENTANA = { 3: "sin repetir comidas ni cenas del último mes", 2: "sin repetir comidas ni cenas de las últimas tres semanas", 0: "repite algún plato de semanas anteriores" };
 
-let evCache = { clave: null, ev: null };
-function evSemana() {
-  if (!estado.semana) return null;
-  const clave = JSON.stringify([estado.semana.slots, estado.inventario, estado.edad, estado.preciosChino]);
-  if (evCache.clave !== clave) evCache = { clave, ev: evaluar({ slots: estado.semana.slots }, ctx()) };
-  return evCache.ev;
+const evCache = new Map(); // inicio -> { clave, ev }
+function evSemana(s = sem()) {
+  if (!s) return null;
+  const clave = JSON.stringify([s.slots, s.inventario, s.edad, estado.preciosChino]);
+  const c = evCache.get(s.inicio);
+  if (c?.clave === clave) return c.ev;
+  const ev = evaluar({ slots: s.slots }, ctx(s));
+  evCache.set(s.inicio, { clave, ev });
+  return ev;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -162,6 +219,24 @@ function rangoSemana(inicio) {
     : `Del ${a.getDate()} de ${mes(a)} al ${b.getDate()} de ${mes(b)}`;
 }
 const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+function rangoCorto(inicio) {
+  const a = fechaDia(inicio, 0), b = fechaDia(inicio, 6);
+  const mes = (d) => d.toLocaleDateString("es-ES", { month: "short" }).replace(".", "");
+  return a.getMonth() === b.getMonth() ? `${a.getDate()}–${b.getDate()} ${mes(b)}` : `${a.getDate()} ${mes(a)} – ${b.getDate()} ${mes(b)}`;
+}
+function cuando(inicio) {
+  const n = Math.round((fechaDia(inicio, 0) - fechaDia(lunesDeHoy(), 0)) / 6048e5);
+  return n === 0 ? "Esta semana" : n === 1 ? "La próxima" : n === -1 ? "La pasada" : n > 0 ? `En ${n} semanas` : `Hace ${-n} semanas`;
+}
+/** Selector de semana de la cabecera; solo aparece cuando hay más de una guardada. */
+function selectorSemanas(donde) {
+  if (estado.semanas.length < 2) return "";
+  const actual = sem(donde).inicio;
+  return `<div class="semanas" role="group" aria-label="Elegir semana">${estado.semanas.map((s) =>
+    `<button data-ver="${s.inicio}" data-donde="${donde}" aria-pressed="${s.inicio === actual}"><small>${cuando(s.inicio)}</small>${rangoCorto(s.inicio)}</button>`).join("")}</div>`;
+}
+// Foto real de un plato igual o parecido; los créditos están en datos.fotos
+const foto = (r, clase = "foto", carga = "lazy") => `<img class="${clase}" src="fotos/${r.id}.webp" alt="" width="480" height="360" loading="${carga}" decoding="async">`;
 const nombreHueco = (s) => `${NOMBRE_TOMA[s.toma].toLowerCase()} del ${DIAS[s.dia].toLowerCase()}`;
 
 function avisar(texto) {
@@ -186,6 +261,7 @@ function cargando(titulo, texto) {
 let foco = null;
 function abrirHoja(html, alAbrir) {
   foco = document.activeElement;
+  $("#aviso").classList.remove("visible");
   hoja.innerHTML = `<div class="hoja-panel" role="dialog" aria-modal="true" aria-labelledby="hoja-titulo"><div class="hoja-asa"></div>${html}</div>`;
   hoja.hidden = false;
   document.body.style.overflow = "hidden";
@@ -202,38 +278,45 @@ document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !hoja.
 // ---------------------------------------------------------------------------------------------
 // Planificar
 
-async function generar(modo, permitirRepetir = false) {
-  const c = ctxTrabajador([]);
-  let historial = estado.historial || [];
-  let inicio = estado.semana?.inicio || lunes();
-  let casa = copia(estado.patron);
-  if (modo === "siguiente") {
-    const ev = evSemana();
-    c.inventario = ev.sobrasInv; c.edad = ev.edadInv;
-    historial = [...historial.filter((h) => h.inicio !== estado.semana.inicio), { inicio: estado.semana.inicio, principales: principalesDe(estado.semana) }].slice(-6);
-    const d = fechaDia(inicio, 7); inicio = d.toISOString().slice(0, 10);
-  } else if (modo === "rehacer") {
-    casa = copia(estado.semana.casa);
-  }
-  const plan = semanaVacia(casa);
+/**
+ * modo: "nueva" (primera), "siguiente" (se añade detrás, sin tocar las anteriores) o "rehacer" (la que se está viendo).
+ * op.repetir permite platos de semanas anteriores; op.sinPedidos deja para otra vez los del recetario.
+ */
+async function generar(modo, op = {}) {
+  const rehace = modo === "rehacer" ? sem() : null;
+  const previa = modo === "siguiente" ? estado.semanas.at(-1) : null;
+  const inicio = rehace?.inicio || inicioSiguiente();
+  const casa = copia(rehace ? rehace.casa : estado.patron);
+  const c = ctxTrabajador(rehace);
+  let manual = rehace?.manual || {};
+  if (previa) { const ev = evSemana(previa); c.inventario = ev.sobrasInv; c.edad = ev.edadInv; }
+  const pedidos = op.sinPedidos ? [] : [...new Set([...(rehace ? rehace.slots.filter((x) => x.pedido && x.receta).map((x) => x.receta) : []), ...estado.pedidos])]
+    .filter((id) => D.recetas[id] && !D.recetas[id].faltan.length);
   const carga = cargando("Montando la semana", "Cuadrando precios, calorías y sobras…");
   try {
     let r, ventana;
-    for (ventana of permitirRepetir ? [0] : [3, 2]) {
-      const rec = platosRecientes(historial, inicio, ventana);
-      if (ventana && !rec.length && ventana !== 3) continue; // sin historial no hace falta reintentar
-      r = await pedir({ tipo: "planificar", ctx: { ...c, aj: { ...c.aj, recientes: rec } }, plan }, carga.avance);
+    for (ventana of op.repetir ? [0] : [3, 2, 2]) { // la búsqueda es al azar: se da otra oportunidad antes de decir que no llega
+      const rec = platosRecientes(inicio, ventana);
+      if (ventana === 2 && !rec.length) continue; // sin historial no hace falta reintentar
+      r = await pedir({ tipo: "planificar", ctx: { ...c, aj: { ...c.aj, recientes: rec } }, plan: semanaVacia(casa), pedidos }, carga.avance);
       if (r.ok || !rec.length) break;
     }
     if (!r.ok) {
-      fallo = { minimo: r.minimo, minimoExtra: r.minimoExtra, presupuesto: c.presupuesto, extra: c.extra, historial: !permitirRepetir && platosRecientes(historial, inicio, 2).length > 0, modo };
+      fallo = { minimo: r.minimo, minimoExtra: r.minimoExtra, presupuesto: c.presupuesto, extra: c.extra, historial: !op.repetir && platosRecientes(inicio, 2).length > 0, pedidos: pedidos.length, modo, op };
     } else {
       fallo = null;
-      if (modo === "siguiente") { estado.inventario = c.inventario; estado.edad = c.edad; estado.checks = {}; estado.historial = historial; }
-      estado.semana = { inicio, casa, ventana: permitirRepetir ? 0 : ventana, slots: r.plan.slots.map(({ dia, toma, rac, receta }) => ({ dia, toma, rac, receta, fija: false })), creada: Date.now() };
-      casaCambiada = false;
+      const nueva = {
+        inicio, casa, ventana, inventario: c.inventario, edad: c.edad, manual, checks: {}, creada: Date.now(),
+        slots: r.plan.slots.map(({ dia, toma, rac, receta, pedido }) => ({ dia, toma, rac, receta, fija: false, ...(pedido ? { pedido } : {}) })),
+      };
+      estado.semanas = [...estado.semanas.filter((s) => s.inicio !== inicio), nueva].sort((a, b) => a.inicio.localeCompare(b.inicio)).slice(-SEMANAS_GUARDADAS);
+      const puestos = new Set(nueva.slots.filter((x) => x.pedido).map((x) => x.receta));
+      estado.pedidos = estado.pedidos.filter((id) => !puestos.has(id));
+      estado.ver.semana = estado.ver.compra = inicio;
+      propagar(nueva);
       guardar();
       sessionStorage.setItem("recien", "1");
+      if (!op.sinPedidos && estado.pedidos.length) avisar(`No caben todos: ${estado.pedidos.length} del recetario ${estado.pedidos.length === 1 ? "queda" : "quedan"} para el siguiente menú`);
     }
   } catch (err) {
     avisar("No se ha podido planificar: " + err.message);
@@ -243,48 +326,72 @@ async function generar(modo, permitirRepetir = false) {
     pintar();
   }
 }
+function reintentar(cambios = {}) {
+  const f = fallo; fallo = null;
+  generar(f?.modo || (sem() ? "rehacer" : "nueva"), { ...f?.op, ...cambios });
+}
 
 async function ajustarHuecos() {
   // vuelve a planificar solo los huecos cuyo número de comensales ha cambiado
-  const s = estado.semana;
+  const s = sem();
   const plan = { slots: s.slots.map((x) => {
     const rac = s.casa[x.dia][x.toma];
     const igual = rac === x.rac && (rac === 0 || x.receta);
-    return { ...x, rac, receta: rac ? x.receta : null, fija: igual && rac > 0 };
+    return { ...x, rac, receta: rac ? x.receta : null, pedido: x.pedido && rac > 0, fija: igual && rac > 0 };
   }) };
   const carga = cargando("Ajustando", "Recolocando los platos que cambian…");
   try {
-    let r = await pedir({ tipo: "planificar", ctx: ctxTrabajador(), plan }, carga.avance);
-    if (!r.ok) { // si con lo demás fijo no cuadra, se deja libre toda la semana
-      r = await pedir({ tipo: "planificar", ctx: ctxTrabajador(), plan: { slots: plan.slots.map((x) => ({ ...x, fija: false })) } }, carga.avance);
+    let r;
+    // si con lo demás fijo no cuadra, se deja libre toda la semana menos lo pedido en el recetario, y si no, toda
+    for (const fija of [(x) => x.fija, (x) => !!x.pedido, () => false]) {
+      r = await pedir({ tipo: "planificar", ctx: ctxTrabajador(s), plan: { slots: plan.slots.map((x) => ({ ...x, fija: fija(x) })) } }, carga.avance);
+      if (r.ok) break;
     }
     if (r.ok) {
-      s.slots = r.plan.slots.map((x) => ({ ...x, fija: false }));
-      casaCambiada = false; fallo = null; guardar();
+      ponerPlatos(s, r.plan.slots.map((x, k) => ({ ...x, pedido: plan.slots[k].pedido && x.receta === plan.slots[k].receta })));
+      fallo = null;
       avisar("Menú ajustado a quién come en casa");
-    } else fallo = { minimo: r.minimo, minimoExtra: r.minimoExtra, presupuesto: Number(estado.aj.presupuesto), extra: Number(estado.aj.extra ?? 15) };
+    } else fallo = { minimo: r.minimo, minimoExtra: r.minimoExtra, presupuesto: Number(estado.aj.presupuesto), extra: Number(estado.aj.extra ?? 15), modo: "rehacer" };
   } finally { carga.fin(); pintar(); }
+}
+/** Cambia los platos de una semana ya guardada y pone al día las siguientes. */
+function ponerPlatos(s, slots) {
+  s.slots = slots.map((x, k) => ({ ...x, fija: false, pedido: !!x.pedido && x.receta === (s.slots[k].receta ?? x.receta) }));
+  propagar(s); guardar();
 }
 
 function preguntarGenerar() {
-  if (!estado.semana) return generar("nueva");
+  const s = sem();
+  if (!s) return generar("nueva");
+  const n = estado.pedidos.length;
+  const pasada = fechaDia(s.inicio, 6) < fechaDia(lunesDeHoy(), 0);
+  const ultima = estado.semanas.at(-1) === s;
   abrirHoja(`
     <div class="hoja-cab"><div><h2 id="hoja-titulo">Nueva semana</h2>
-      <p>¿Ya habéis comido esta semana y toca planificar la siguiente, o quieres rehacer esta?</p></div>
+      <p>Las semanas que ya tienes y sus compras se quedan guardadas.${n ? ` ${n === 1 ? "Entrará el plato" : `Entrarán los ${n} platos`} que has elegido en el recetario.` : ""}</p></div>
       <button class="boton-icono" data-cerrar aria-label="Cerrar">${icono("cerrar")}</button></div>
     <div class="hoja-pie">
-      <button class="boton primario ancho" data-modo="siguiente" autofocus>Planificar la semana siguiente</button>
-      <p style="font-size:.875rem;color:var(--tinta-2)">Lo que sobre de esta semana (despensa, congelador, huevos…) pasa a «En casa» y se usa primero.</p>
-      <button class="boton ancho" data-modo="rehacer">Rehacer esta semana</button>
-      <p style="font-size:.875rem;color:var(--tinta-2)">Si aún no has comprado: se cambian todos los platos y la lista.</p>
+      <button class="boton primario ancho" data-modo="siguiente" autofocus>Planificar del ${rangoCorto(inicioSiguiente())}</button>
+      <p class="explica">Cuenta con lo que sobre de la semana anterior (despensa, congelador, huevos…) y lo usa primero.</p>
+      ${pasada ? "" : `<button class="boton ancho" data-modo="rehacer">Rehacer la del ${rangoCorto(s.inicio)}</button>
+      <p class="explica">Si aún no has comprado: se cambian sus platos y su lista.</p>`}
+      ${ultima ? `<button class="boton plano ancho" data-borrar>Borrar la del ${rangoCorto(s.inicio)}</button>` : ""}
     </div>`, (p) => p.addEventListener("click", (ev) => {
       const b = ev.target.closest("[data-modo]");
-      if (b) { cerrarHoja(); generar(b.dataset.modo); }
+      if (b) { cerrarHoja(); return generar(b.dataset.modo); }
+      const x = ev.target.closest("[data-borrar]");
+      if (!x) return;
+      if (!x.dataset.seguro) { x.dataset.seguro = "1"; x.textContent = "Toca otra vez para borrar su menú y su compra"; return; }
+      if (estado.semanas.length === 1) { estado.inventario = s.inventario; estado.edad = s.edad; }
+      estado.semanas = estado.semanas.filter((w) => w !== s);
+      estado.ver = { semana: null, compra: null }; fallo = null;
+      guardar(); cerrarHoja(); pintar(); avisar("Semana borrada");
     }));
 }
 
 async function cambiarPlato(k) {
-  const s = estado.semana.slots[k];
+  const w = sem();
+  const s = w.slots[k];
   const r = D.recetas[s.receta];
   abrirHoja(`
     <div class="hoja-cab"><div><h2 id="hoja-titulo">Cambiar ${e(NOMBRE_TOMA[s.toma].toLowerCase())}</h2>
@@ -301,12 +408,12 @@ async function cambiarPlato(k) {
     }));
   let alts;
   try {
-    alts = await pedir({ tipo: "alternativas", ctx: ctxTrabajador(), plan: { slots: estado.semana.slots }, k });
+    alts = await pedir({ tipo: "alternativas", ctx: ctxTrabajador(w), plan: { slots: w.slots }, k });
   } catch (err) { avisar("Error: " + err.message); cerrarHoja(); return; }
   const ul = hoja.querySelector(".alternativas");
   if (!ul) return;
   ul.removeAttribute("aria-busy");
-  const ev0 = evSemana();
+  const ev0 = evSemana(w);
   if (!alts.length) {
     ul.innerHTML = `<li class="alternativa" style="padding:16px 4px">No hay otro plato que encaje sin pasarse del presupuesto o sin dejar sobras. Prueba a subir el presupuesto o a rehacer la semana.</li>`;
     return;
@@ -315,7 +422,7 @@ async function cambiarPlato(k) {
     const x = D.recetas[a.id];
     const dif = a.coste - ev0.coste - ev0.extra;
     const tambien = a.cambios.map((j) => `${nombreHueco(a.plan.slots[j])}: ${D.recetas[a.plan.slots[j].receta].nombre}`);
-    return `<li class="alternativa"><button data-n="${n}">
+    return `<li class="alternativa"><button data-n="${n}">${foto(x, "mini")}
       <span><span class="plato">${e(x.nombre)}</span>
         <span class="meta">${e(capital(x.cocina))} · ${x.min} min · ${num.format(x.n.kcal)} kcal</span>
         ${tambien.length ? `<span class="tambien" style="display:block">También cambia ${e(tambien.join("; "))}</span>` : ""}</span>
@@ -326,8 +433,8 @@ async function cambiarPlato(k) {
     const b = ev.target.closest("[data-n]");
     if (!b) return;
     const a = alts[Number(b.dataset.n)];
-    estado.semana.slots = a.plan.slots.map((x) => ({ ...x, fija: false }));
-    guardar(); cerrarHoja(); pintar();
+    ponerPlatos(w, a.plan.slots);
+    cerrarHoja(); pintar();
     avisar(a.cambios.length ? `Cambiado. También cambia ${nombreHueco(a.plan.slots[a.cambios[0]])} para no tirar nada` : "Plato cambiado");
   });
 }
@@ -335,25 +442,26 @@ async function cambiarPlato(k) {
 // ---------------------------------------------------------------------------------------------
 // Pantallas
 
-function cabecera(titulo, sub, acciones = "") {
-  return `<header class="cabecera"><div><h1>${titulo}</h1>${sub ? `<p class="sub">${sub}</p>` : ""}</div>${acciones ? `<div class="acciones">${acciones}</div>` : ""}</header>`;
+function cabecera(titulo, sub, acciones = "", pie = "") {
+  return `<header class="cabecera"><div><h1>${titulo}</h1>${sub ? `<p class="sub">${sub}</p>` : ""}</div>${acciones ? `<div class="acciones">${acciones}</div>` : ""}${pie}</header>`;
 }
 
 function avisoImposible() {
   if (!fallo) return "";
+  const sinPedidos = fallo.pedidos ? `<button class="boton" data-sin-pedidos>Planificar sin los platos del recetario</button>` : "";
   if (fallo.minimo <= fallo.presupuesto + 1e-9 && fallo.minimoExtra > fallo.extra) {
     const subeE = Math.ceil(fallo.minimoExtra);
     return `<section class="imposible" aria-labelledby="imp-t">
     <h2 id="imp-t">Faltan botes de despensa</h2>
     <p>La semana cabe en ${eur.format(fallo.presupuesto)}, pero necesita <span class="cifra">${eur.format(fallo.minimoExtra)}</span> en botes que duran meses y el extra está en ${eur.format(fallo.extra)}.</p>
-    <div class="acciones-nota"><button class="boton primario" data-subir-extra="${subeE}">Subir el extra a ${eur.format(subeE)} y planificar</button></div></section>`;
+    <div class="acciones-nota"><button class="boton primario" data-subir-extra="${subeE}">Subir el extra a ${eur.format(subeE)} y planificar</button>${sinPedidos}</div></section>`;
   }
   if (fallo.minimo <= fallo.presupuesto + 1e-9 && !(fallo.minimoExtra > fallo.extra)) {
     return `<section class="imposible" aria-labelledby="imp-t">
     <h2 id="imp-t">No he cuadrado la semana</h2>
     <p>No he encontrado una semana sin repetir comidas ni cenas${fallo.historial ? " de las últimas tres semanas" : ""} y sin que sobre nada con estos tipos de cocina. Prueba a generar otra vez o a añadir tipos de cocina.</p>
-    <div class="acciones-nota"><button class="boton primario" data-generar>Probar otra vez</button>
-      ${fallo.historial ? `<button class="boton" data-repetir="${fallo.modo}">Permitir repetir platos de semanas anteriores esta vez</button>` : ""}
+    <div class="acciones-nota"><button class="boton primario" data-reintentar>Probar otra vez</button>${sinPedidos}
+      ${fallo.historial ? `<button class="boton" data-repetir>Permitir repetir platos de semanas anteriores esta vez</button>` : ""}
       ${estado.aj.cocinas.length < COCINAS.length ? `<a class="boton" href="#/ajustes">Añadir más tipos de cocina</a>` : ""}</div></section>`;
   }
   const sube = Math.ceil(fallo.minimo);
@@ -361,14 +469,14 @@ function avisoImposible() {
     <h2 id="imp-t">Con ${eur.format(fallo.presupuesto)} no llega</h2>
     <p>La semana más barata que he encontrado, sin tirar comida y con vuestras calorías, cuesta <span class="cifra">${eur.format(fallo.minimo)}</span>. No te propongo nada que se pase del presupuesto.</p>
     <div class="acciones-nota">
-      <button class="boton primario" data-subir="${sube}">Subir el presupuesto a ${eur.format(sube)} y planificar</button>
+      <button class="boton primario" data-subir="${sube}">Subir el presupuesto a ${eur.format(sube)} y planificar</button>${sinPedidos}
       <a class="boton" href="#/casa">Marcar comidas fuera de casa</a>
       ${estado.aj.cocinas.length < COCINAS.length ? `<a class="boton" href="#/ajustes">Añadir más tipos de cocina</a>` : ""}
     </div></section>`;
 }
 
 function pantallaSemana() {
-  const s = estado.semana;
+  const s = sem();
   const gen = `<button class="boton claro" data-generar>${icono("rehacer")}${s ? "Nueva" : "Generar"}</button>`;
   if (!s) {
     return cabecera("Menú semanal", rangoSemana(lunes()), gen) + avisoImposible() + `
@@ -383,7 +491,7 @@ function pantallaSemana() {
         <div class="acciones-nota"><button class="boton primario" data-generar>Generar la semana</button><a class="boton" href="#/ajustes">Presupuesto y cocinas</a></div>
       </section>`;
   }
-  const ev = evSemana();
+  const ev = evSemana(s);
   const pres = Number(estado.aj.presupuesto);
   const obj = objetivos(estado.perfil);
   const sobra = pres - ev.coste;
@@ -396,7 +504,7 @@ function pantallaSemana() {
   const legumbre = principales.filter((r) => r.legumbre).length;
   const roja = principales.filter((r) => r.carneRoja).length;
 
-  let html = cabecera("Menú semanal", rangoSemana(s.inicio), gen);
+  let html = cabecera("Menú semanal", rangoSemana(s.inicio), gen, selectorSemanas("semana"));
   html += `<section class="cartel presupuesto${recien ? " entra" : ""}" aria-label="Coste de la compra">
     <div class="linea1"><span class="cifra total">${eur.format(ev.coste)}</span><span class="de">de ${eur.format(pres)}</span></div>
     <div class="barra" role="img" aria-label="${Math.round((ev.coste / pres) * 100)} % del presupuesto"><i style="width:${Math.min(100, (ev.coste / pres) * 100)}%"></i></div>
@@ -407,9 +515,9 @@ function pantallaSemana() {
   html += `<div class="datos">
     <div class="dato"><b>${num.format(media)}</b><span>kcal al día de media; objetivo ${num.format(obj.kcal)}</span></div>
     <div class="dato${ev.desperdicio ? "" : " bien"}"><b>${ev.desperdicio ? num.format(ev.desperdicio) + " g" : "0 g"}</b><span>de comida a la basura</span></div>
-    <div class="dato"><b>${ev.compra.length}</b><span>productos en la <a href="#/compra">lista</a></span></div>
+    <div class="dato"><b>${ev.compra.length}</b><span>productos en la <a href="#/compra" data-compra-de="${s.inicio}">lista</a></span></div>
   </div>`;
-  if (casaCambiada) {
+  if (casaCambiada(s)) {
     html += `<div class="nota atencion">${icono("alerta")}<div><h3>Ha cambiado quién come en casa</h3><p>El menú y la lista aún no lo tienen en cuenta.</p><div class="acciones-nota"><button class="boton primario" data-ajustar>Ajustar el menú</button></div></div></div>`;
   }
   if (ev.congelar.length) {
@@ -418,7 +526,7 @@ function pantallaSemana() {
   if (ev.desperdicio) {
     html += `<div class="nota atencion">${icono("alerta")}<div><h3>Sobraría comida</h3><p>${ev.tirar.map((t) => `${e(cantidad(t.id, t.g))} de ${e(D.ing[t.id].nombre.toLowerCase())}`).join(", ")}. Cambia algún plato o rehaz la semana.</p></div></div>`;
   }
-  const hayHistorial = (estado.historial || []).some((h) => h.inicio < s.inicio);
+  const hayHistorial = platosRecientes(s.inicio, 3).length > 0;
   html += `<p class="resumen-sano">${hayHistorial ? `Menú ${TEXTO_VENTANA[s.ventana ?? 3]}. ` : ""}Esta semana: <b>${pescado}</b> ${pescado === 1 ? "plato" : "platos"} de pescado, <b>${legumbre}</b> de legumbre o tofu y <b>${roja}</b> de carne roja.</p>`;
 
   for (let d = 0; d < 7; d++) {
@@ -436,10 +544,10 @@ function pantallaSemana() {
         return;
       }
       const r = D.recetas[x.receta];
-      html += `<li class="toma"><a href="#/receta/${k}">
-        <span class="que">${NOMBRE_TOMA[x.toma]}${x.rac === 1 ? `<span class="chip-persona">${icono("persona")}1</span>` : ""}</span>
+      html += `<li class="toma"><a href="#/receta/${k}">${foto(r, "mini")}<span class="cuerpo">
+        <span class="que">${NOMBRE_TOMA[x.toma]}${x.rac === 1 ? `<span class="chip-persona">${icono("persona")}1</span>` : ""}${x.pedido ? `<span class="chip-persona solo">Elegido</span>` : ""}</span>
         <span class="plato" style="display:block">${e(r.nombre)}</span>
-        <span class="meta" style="display:block">${e(capital(r.cocina))}${r.origen ? ` (${e(r.origen)})` : ""} · ${r.min} min · ${num.format(r.n.kcal)} kcal</span>
+        <span class="meta" style="display:block">${e(capital(r.cocina))}${r.origen ? ` (${e(r.origen)})` : ""} · ${r.min} min · ${num.format(r.n.kcal)} kcal</span></span>
       </a><button class="boton-icono" data-cambiar="${k}" aria-label="Cambiar ${e(r.nombre)}">${icono("cambiar")}</button></li>`;
     });
     html += `</ul></section>`;
@@ -449,10 +557,10 @@ function pantallaSemana() {
 }
 
 function pantallaReceta(k) {
-  const s = estado.semana?.slots[k];
+  const w = sem(), s = w?.slots[k];
   if (!s || !s.receta) return pantallaSemana();
   const r = D.recetas[s.receta];
-  const ev = evSemana();
+  const ev = evSemana(w);
   const aj = ev.ajustes[k] || {};
   const rac = s.rac;
   // nutrición por ración con los ajustes de cantidades
@@ -465,7 +573,20 @@ function pantallaReceta(k) {
     <div><h1>${e(r.nombre)}</h1></div>
     <div class="receta-meta"><span>${e(NOMBRE_TOMA[s.toma])} del ${e(DIAS[s.dia].toLowerCase())}</span><span>${e(capital(r.cocina))}${r.origen ? ` · ${e(r.origen)}` : ""}</span><span>${icono("reloj")}${r.min} min</span><span>${r.dificultad === "facil" ? "Fácil" : "Dificultad media"}</span><span>${icono("persona")}${rac === 1 ? "1 ración" : "2 raciones"}</span></div>
   </header>`;
-  html += `<div class="macros" role="group" aria-label="Por ración">
+  html += fotoGrande(r);
+  html += cuerpoReceta(r, n, rac, aj);
+  html += `<section class="seccion"><button class="boton ancho" data-cambiar="${k}">${icono("cambiar")}Cambiar este plato</button></section><div style="height:32px"></div>`;
+  return html;
+}
+
+function fotoGrande(r) {
+  const f = datos.fotos?.[r.id];
+  return `<figure class="foto-grande">${foto(r, "foto", "eager")}${f ? `<figcaption>Foto orientativa: <a href="${e(f.pag)}" target="_blank" rel="noopener">${e(f.autor || "autor en la fuente")}</a>, ${f.licUrl ? `<a href="${e(f.licUrl)}" target="_blank" rel="noopener">${e(f.lic)}</a>` : e(f.lic)}, reducida</figcaption>` : ""}</figure>`;
+}
+
+/** Nutrición, ingredientes y pasos; lo comparten la receta de una semana y la ficha del recetario. */
+function cuerpoReceta(r, n, rac, aj) {
+  let html = `<div class="macros" role="group" aria-label="Por ración">
     <div><b>${num.format(n.kcal)}</b><span>kcal</span></div><div><b>${num.format(n.p)}<small> g</small></b><span>proteína</span></div>
     <div><b>${num.format(n.hc)}<small> g</small></b><span>hidratos</span></div><div><b>${num.format(n.g)}<small> g</small></b><span>grasa</span></div><div><b>${num.format(n.fibra)}<small> g</small></b><span>fibra</span></div></div>
     <p class="macros-nota">Por ración, aproximado.</p>`;
@@ -488,19 +609,68 @@ function pantallaReceta(k) {
   html += `</ul>${r.equipo.length ? `<div class="equipo">${r.equipo.map((q) => `<span>${e(EQUIPO[q])}</span>`).join("")}</div>` : ""}</section>`;
   html += `<section class="seccion"><h2>Preparación</h2><ol class="pasos">${r.pasos.map((p) => `<li>${e(p)}</li>`).join("")}</ol>
     ${r.nota ? `<div class="nota" style="margin:16px 0 0">${icono("alerta")}<p>${e(r.nota)}</p></div>` : ""}</section>`;
-  html += `<section class="seccion"><button class="boton ancho" data-cambiar="${k}">${icono("cambiar")}Cambiar este plato</button></section><div style="height:32px"></div>`;
   return html;
 }
 
+// ---- Recetario
+
+const NOMBRE_TIPO = { principal: "Comida o cena", desayuno: "Desayuno", tentempie: "Tentempié" };
+const ORDEN_TIPO = ["principal", "desayuno", "tentempie"];
+const ancla = (c) => "cocina-" + c.replace(/\s/g, "-");
+
+function botonPedir(r, largo) {
+  if (r.faltan.length) return `<button class="boton pedir" disabled>Sin ingredientes en tienda</button>`;
+  const si = estado.pedidos.includes(r.id);
+  return `<button class="boton pedir${si ? " primario" : ""}${largo ? " ancho" : ""}" data-pedir="${r.id}" aria-pressed="${si}"${largo ? "" : ` aria-label="${si ? "Quitar" : "Añadir"} ${e(r.nombre)} ${si ? "del" : "al"} próximo menú semanal"`}>${icono(si ? "check" : "mas")}${si ? (largo ? "En el próximo menú. Quitar" : "Añadido") : largo ? "Añadir al próximo menú semanal" : "Próximo menú"}</button>`;
+}
+
+function pantallaRecetario() {
+  const recetas = Object.values(D.recetas);
+  const n = estado.pedidos.length;
+  let html = cabecera("Recetario", `${recetas.length} platos de ${COCINAS.length} cocinas`);
+  html += `<nav class="indice" aria-label="Tipos de cocina">${COCINAS.map((c) => `<button data-ir="${ancla(c)}">${e(capital(c))}</button>`).join("")}</nav>`;
+  html += `<section class="seccion pedidos"><h2>Próximo menú<small>${n || ""}</small></h2>`;
+  html += n
+    ? `<ul class="lista-simple">${estado.pedidos.filter((id) => D.recetas[id]).map((id) => `<li><a href="#/plato/${id}">${e(D.recetas[id].nombre)}</a><button class="boton-icono" data-pedir="${id}" aria-label="Quitar ${e(D.recetas[id].nombre)} del próximo menú">${icono("cerrar")}</button></li>`).join("")}</ul>
+      <button class="boton primario ancho" data-generar>Generar menú</button>`
+    : `<p class="leyenda sin-margen">Añade los platos que te apetezcan y entrarán seguro en el siguiente menú que generes.</p>`;
+  html += `</section>`;
+  for (const c of COCINAS) {
+    const lista = recetas.filter((r) => r.cocina === c).sort((a, b) => ORDEN_TIPO.indexOf(a.tipo) - ORDEN_TIPO.indexOf(b.tipo) || a.nombre.localeCompare(b.nombre, "es"));
+    if (!lista.length) continue;
+    html += `<section class="seccion cocina" id="${ancla(c)}" tabindex="-1"><h2>${e(capital(c))}<small>${lista.length} platos</small></h2><ul class="platos">${lista.map((r) => `<li>
+      <a href="#/plato/${r.id}">${foto(r)}<span class="que">${NOMBRE_TIPO[r.tipo]}</span><span class="plato">${e(r.nombre)}</span><span class="meta">${r.min} min · ${num.format(r.n.kcal)} kcal</span></a>${botonPedir(r)}</li>`).join("")}</ul></section>`;
+  }
+  return html + `<p class="pie">Las fotos son orientativas: platos iguales o parecidos, de autores que las comparten con licencia libre. El crédito está en la ficha de cada plato.</p>`;
+}
+
+function pantallaPlato(id) {
+  const r = D.recetas[id];
+  if (!r) return pantallaRecetario();
+  const notas = [estado.aj.vetadas.includes(id) ? "Lo tienes marcado como «No me gusta»; si lo añades, se quita la marca." : "", r.chino ? "Lleva algún ingrediente del súper asiático." : ""].filter(Boolean);
+  return `<header class="cabecera con-atras receta-cab"><a class="volver" href="#/recetario">${icono("atras")}Recetario</a>
+    <div><h1>${e(r.nombre)}</h1></div>
+    <div class="receta-meta"><span>${NOMBRE_TIPO[r.tipo]}</span><span>${e(capital(r.cocina))}${r.origen ? ` · ${e(r.origen)}` : ""}</span><span>${icono("reloj")}${r.min} min</span><span>${r.dificultad === "facil" ? "Fácil" : "Dificultad media"}</span></div>
+  </header>${fotoGrande(r)}<section class="seccion pedir-ficha">${botonPedir(r, true)}${notas.map((x) => `<p class="explica">${x}</p>`).join("")}</section>${cuerpoReceta(r, r.n, 2, {})}<div style="height:32px"></div>`;
+}
+
+function alternarPedido(id) {
+  const r = D.recetas[id], si = estado.pedidos.includes(id);
+  estado.pedidos = si ? estado.pedidos.filter((x) => x !== id) : [...estado.pedidos, id];
+  if (!si) estado.aj.vetadas = estado.aj.vetadas.filter((x) => x !== id);
+  guardar();
+  avisar(si ? "Quitado del próximo menú" : "Entrará en el próximo menú");
+}
+
 function pantallaCompra() {
-  const s = estado.semana;
+  const s = sem("compra");
   if (!s) return cabecera("Compra", "") + `<section class="vacio"><h2>No hay lista todavía</h2><p>La lista sale del menú de la semana.</p><div class="acciones-nota"><a class="boton primario" href="#/semana">Ir a la semana</a></div></section>`;
-  const ev = evSemana();
-  const checks = estado.checks[s.inicio] || {};
+  const ev = evSemana(s);
+  const checks = s.checks || {};
   const clave = (c) => `${c.id}|${c.pid}`;
   const falta = ev.compra.filter((c) => !checks[clave(c)]);
   const costeFalta = falta.reduce((a, c) => a + c.total, 0);
-  let html = cabecera("Compra", rangoSemana(s.inicio));
+  let html = cabecera("Compra", rangoSemana(s.inicio), "", selectorSemanas("compra"));
   html += `<section class="cartel compra-cartel" aria-label="Total"><span class="cifra total">${eur.format(ev.coste + ev.extra)}</span>
     <p class="falta">${!falta.length ? "<b>¡Todo!</b>Lista completa" : falta.length === ev.compra.length ? `<b>${ev.compra.length}</b>productos por coger` : `<b>${eur.format(costeFalta)}</b>por coger · ${ev.compra.length - falta.length} de ${ev.compra.length}`}</p></section>`;
   const tiendas = [["mercadona", "Mercadona"], ["chino", "Súper asiático"]];
@@ -527,7 +697,7 @@ function pantallaCompra() {
     }
     html += `</section>`;
   }
-  const usados = Object.keys(estado.inventario || {}).filter((id) => ev.compra.every((c) => c.id !== id) && s.slots.some((x) => x.receta && x.rac && D.recetas[x.receta].ing[id]));
+  const usados = Object.keys(s.inventario || {}).filter((id) => ev.compra.every((c) => c.id !== id) && s.slots.some((x) => x.receta && x.rac && D.recetas[x.receta].ing[id]));
   if (usados.length) {
     html += `<section class="tienda"><h2>Ya en casa<small>no hace falta comprar</small></h2><ul class="en-casa-lista">${usados.map((id) => `<li>${e(D.ing[id].nombre)}</li>`).join("")}</ul></section>`;
   }
@@ -536,9 +706,9 @@ function pantallaCompra() {
 }
 
 function pantallaCasa() {
-  const s = estado.semana;
+  const s = sem();
   const casa = s ? s.casa : estado.patron;
-  let html = cabecera("En casa", s ? rangoSemana(s.inicio) : "Semana tipo");
+  let html = cabecera("En casa", s ? rangoSemana(s.inicio) : "Semana tipo", "", selectorSemanas("semana"));
   html += `<section class="seccion" style="margin-top:24px"><h2>Quién come en casa</h2>
     <p class="leyenda">Toca una casilla para cambiar entre 2, 1 y fuera. Toca el día para marcarlo entero fuera. Lo que es fuera no se planifica ni se compra.</p></section>
     <div class="rejilla" role="grid" aria-label="Comensales por día y comida">
@@ -554,18 +724,18 @@ function pantallaCasa() {
   html += `</div>`;
   if (s) {
     html += `<div class="seccion" style="margin-top:16px;display:grid;gap:8px">
-      ${casaCambiada ? `<button class="boton primario" data-ajustar>Ajustar el menú a estos cambios</button>` : ""}
+      ${casaCambiada(s) ? `<button class="boton primario" data-ajustar>Ajustar el menú a estos cambios</button>` : ""}
       <button class="boton" data-patron>Usar como semana tipo para las próximas</button></div>`;
   }
   // inventario
-  const inv = estado.inventario || {};
+  const { inventario: inv = {}, edad = {} } = s || estado;
   const ids = Object.keys(inv).filter((id) => D.ing[id] && inv[id] > 0).sort((a, b) => D.ing[a].nombre.localeCompare(D.ing[b].nombre, "es"));
   html += `<section class="seccion"><h2>Lo que hay en casa<small>${ids.length}</small></h2>
-    <p class="leyenda" style="margin:12px 0 0">Se usa antes de comprar. Al pasar a la semana siguiente se añade lo que sobre (despensa, congelador, huevos…). Corrígelo si algo no cuadra.</p>
+    <p class="leyenda" style="margin:12px 0 0">${s ? "Al empezar esta semana. " : ""}Se usa antes de comprar. Lo que sobre (despensa, congelador, huevos…) pasa a la semana siguiente. Corrígelo si algo no cuadra.</p>
     <ul class="inventario">`;
   for (const id of ids) {
     const i = D.ing[id];
-    const ed = estado.edad?.[id] || 0;
+    const ed = edad[id] || 0;
     const viejo = i.vida === "larga" && ed >= 2;
     const u = LIQUIDOS.has(id) ? "ml" : "g";
     html += `<li class="${viejo ? "viejo" : ""}"><span class="nombre">${e(i.nombre)}<small>${viejo ? "Úsalo pronto: lleva " + ed + " semanas" : i.vida === "congelable" || i.vida === "congelado" ? "En el congelador" : PERECEDERO.has(i.vida) ? "Fresco" : "Despensa"}</small></span>
@@ -585,13 +755,13 @@ function pantallaCasa() {
 function pantallaAjustes() {
   const a = estado.aj, p = estado.perfil;
   const o = objetivos(p);
-  const ev = evSemana();
+  const s = sem(), ev = evSemana(s);
   let html = cabecera("Ajustes", "");
   html += `<section class="seccion" style="margin-top:24px"><h2>Compra</h2>
     <label class="campo"><span>Presupuesto máximo por semana</span>
       <span style="display:flex;align-items:center;gap:8px"><input class="entrada euros" type="number" inputmode="decimal" min="20" step="1" value="${a.presupuesto}" data-aj="presupuesto"> <b class="cifra" style="font-size:1.75rem">€</b></span>
       <small>Nunca se genera una semana que lo supere. Para dos personas con todas las comidas en casa, el mínimo suele rondar los 80–90 €.</small>
-      ${ev && ev.coste > a.presupuesto ? `<small style="color:var(--coral-tinta);font-weight:600">La semana actual cuesta ${eur.format(ev.coste)}: genera una nueva para ajustarla.</small>` : ""}
+      ${ev && ev.coste > a.presupuesto ? `<small style="color:var(--coral-tinta);font-weight:600">La semana del ${rangoCorto(s.inicio)} cuesta ${eur.format(ev.coste)}: rehazla para ajustarla.</small>` : ""}
     </label>
     <label class="campo"><span>Extra para botes de despensa</span>
       <span style="display:flex;align-items:center;gap:8px"><input class="entrada euros" type="number" inputmode="decimal" min="0" step="1" value="${a.extra ?? 15}" data-aj="extra"> <b class="cifra" style="font-size:1.75rem">€</b></span>
@@ -640,41 +810,67 @@ function pantallaAjustes() {
 
 function pintar() {
   const [, ruta = "semana", arg] = (location.hash || "#/semana").split("/");
-  const pestana = ruta === "receta" ? "semana" : ruta;
+  const pestana = { receta: "semana", plato: "recetario" }[ruta] || ruta;
   document.querySelectorAll(".pestanas a").forEach((a) => { if (a.dataset.pestana === pestana) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   const html = ruta === "receta" ? pantallaReceta(Number(arg))
     : ruta === "compra" ? pantallaCompra()
+    : ruta === "recetario" ? pantallaRecetario()
+    : ruta === "plato" ? pantallaPlato(arg)
     : ruta === "casa" ? pantallaCasa()
     : ruta === "ajustes" ? pantallaAjustes()
     : pantallaSemana();
   vista.innerHTML = html;
-  const titulos = { semana: "Menú semanal", receta: "Receta", compra: "Lista de la compra", casa: "En casa", ajustes: "Ajustes" };
+  $(".semanas [aria-pressed=true]")?.scrollIntoView({ inline: "center", block: "nearest" });
+  const titulos = { semana: "Menú semanal", receta: "Receta", compra: "Lista de la compra", recetario: "Recetario", plato: "Receta", casa: "En casa", ajustes: "Ajustes" };
   document.title = `${titulos[ruta] || "Menú semanal"} · Menú semanal`;
 }
 
-let rutaPrevia = null;
+let rutaPrevia = null, platoAbierto = null; // { id, arriba }: ficha abierta desde el recetario y dónde estaba en pantalla
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 window.addEventListener("hashchange", () => {
-  pintar();
   const ruta = location.hash.split("/")[1];
-  if (ruta !== rutaPrevia) { window.scrollTo(0, 0); vista.focus({ preventScroll: true }); }
+  const cambia = ruta !== rutaPrevia;
+  const vuelve = ruta === "recetario" && rutaPrevia === "plato" && platoAbierto;
+  pintar();
+  if (cambia) { vista.focus({ preventScroll: true }); window.scrollTo(0, 0); }
+  const plato = vuelve && $(`.platos a[href="#/plato/${platoAbierto.id}"]`);
+  if (plato) { window.scrollTo(0, plato.getBoundingClientRect().top - platoAbierto.arriba); plato.focus({ preventScroll: true }); }
   rutaPrevia = ruta;
 });
 
 vista.addEventListener("click", (ev) => {
-  const t = ev.target.closest("button, [data-generar]");
+  const enlace = ev.target.closest("[data-compra-de]"); // la lista de la semana que se está viendo
+  if (enlace) { estado.ver.compra = enlace.dataset.compraDe; guardar(); return; }
+  const ficha = ev.target.closest(".platos a");
+  if (ficha) { platoAbierto = { id: ficha.getAttribute("href").split("/").pop(), arriba: ficha.getBoundingClientRect().top }; return; }
+  const t = ev.target.closest("button");
   if (!t) return;
+  if (t.matches("[data-ver]")) {
+    estado.ver[t.dataset.donde] = t.dataset.ver; fallo = null; guardar(); pintar(); window.scrollTo(0, 0);
+    return $(`[data-ver="${t.dataset.ver}"]`)?.focus({ preventScroll: true });
+  }
+  if (t.matches("[data-ir]")) { const c = document.getElementById(t.dataset.ir); c?.scrollIntoView(); return c?.focus({ preventScroll: true }); }
+  if (t.matches("[data-pedir]")) {
+    const id = t.dataset.pedir, enLista = !!t.closest(".pedidos"), antes = t.getBoundingClientRect().top;
+    alternarPedido(id); pintar();
+    const b = $(`.pedir[data-pedir="${id}"]`); // que el botón pulsado no se mueva al crecer la lista de arriba
+    if (b && !enLista) { window.scrollBy(0, b.getBoundingClientRect().top - antes); b.focus({ preventScroll: true }); }
+    return;
+  }
   if (t.matches("[data-generar]")) return preguntarGenerar();
   if (t.matches("[data-cambiar]")) return cambiarPlato(Number(t.dataset.cambiar));
   if (t.matches("[data-ajustar]")) return ajustarHuecos();
-  if (t.matches("[data-repetir]")) { const m = t.dataset.repetir; fallo = null; return generar(m === "siguiente" ? "siguiente" : estado.semana ? "rehacer" : "nueva", true); }
-  if (t.matches("[data-subir-extra]")) { estado.aj.extra = Number(t.dataset.subirExtra); guardar(); const m = fallo?.modo; fallo = null; return generar(m === "siguiente" ? "siguiente" : estado.semana ? "rehacer" : "nueva"); }
-  if (t.matches("[data-subir]")) { estado.aj.presupuesto = Number(t.dataset.subir); guardar(); const m = fallo?.modo; fallo = null; return generar(m === "siguiente" ? "siguiente" : estado.semana ? "rehacer" : "nueva"); }
-  if (t.matches("[data-desmarcar]")) { estado.checks[estado.semana.inicio] = {}; guardar(); return pintar(); }
+  if (t.matches("[data-reintentar]")) return reintentar();
+  if (t.matches("[data-repetir]")) return reintentar({ repetir: true });
+  if (t.matches("[data-sin-pedidos]")) return reintentar({ sinPedidos: true });
+  if (t.matches("[data-subir-extra]")) { estado.aj.extra = Number(t.dataset.subirExtra); guardar(); return reintentar(); }
+  if (t.matches("[data-subir]")) { estado.aj.presupuesto = Number(t.dataset.subir); guardar(); return reintentar(); }
+  if (t.matches("[data-desmarcar]")) { sem("compra").checks = {}; guardar(); return pintar(); }
   if (t.matches("[data-permitir]")) { estado.aj.vetadas = estado.aj.vetadas.filter((x) => x !== t.dataset.permitir); guardar(); return pintar(); }
-  if (t.matches("[data-quitar]")) { delete estado.inventario[t.dataset.quitar]; guardar(); return pintar(); }
-  if (t.matches("[data-patron]")) { estado.patron = copia(estado.semana.casa); guardar(); return avisar("Guardada como semana tipo"); }
+  if (t.matches("[data-quitar]")) { corregirInventario(t.dataset.quitar, 0); return pintar(); }
+  if (t.matches("[data-patron]")) { estado.patron = copia(sem().casa); guardar(); return avisar("Guardada como semana tipo"); }
   if (t.matches(".celda") || t.matches(".fila-dia")) {
-    const casa = estado.semana ? estado.semana.casa : estado.patron;
+    const casa = sem()?.casa || estado.patron;
     if (t.matches(".celda")) {
       const { d, t: toma } = t.dataset;
       casa[d][toma] = { 2: 1, 1: 0, 0: 2 }[casa[d][toma]];
@@ -683,7 +879,6 @@ vista.addEventListener("click", (ev) => {
       const todoFuera = TOMAS.every((x) => casa[d][x] === 0);
       for (const x of TOMAS) casa[d][x] = todoFuera ? 2 : 0;
     }
-    if (estado.semana) casaCambiada = estado.semana.slots.some((x) => estado.semana.casa[x.dia][x.toma] !== x.rac);
     guardar();
     const y = window.scrollY;
     pintar(); window.scrollTo(0, y);
@@ -695,18 +890,15 @@ vista.addEventListener("click", (ev) => {
 vista.addEventListener("change", (ev) => {
   const t = ev.target;
   if (t.matches("[data-check]")) {
-    const sem = (estado.checks[estado.semana.inicio] ||= {});
-    if (t.checked) sem[t.dataset.check] = true; else delete sem[t.dataset.check];
+    const checks = (sem("compra").checks ||= {});
+    if (t.checked) checks[t.dataset.check] = true; else delete checks[t.dataset.check];
     guardar();
     const y = window.scrollY; pintar(); window.scrollTo(0, y);
     $(`[data-check="${CSS.escape(t.dataset.check)}"]`)?.focus();
     return;
   }
   if (t.matches("[data-inv]")) {
-    const v = Math.max(0, Number(t.value) || 0);
-    if (v) estado.inventario[t.dataset.inv] = v; else delete estado.inventario[t.dataset.inv];
-    delete estado.edad[t.dataset.inv];
-    guardar(); return;
+    corregirInventario(t.dataset.inv, Math.max(0, Number(t.value) || 0)); return;
   }
   if (t.matches("[data-aj]")) {
     const k = t.dataset.aj;
@@ -740,7 +932,7 @@ vista.addEventListener("submit", (ev) => {
   if (!f) return;
   ev.preventDefault();
   const id = f.elements.id.value, g = Number(f.elements.g.value);
-  if (id && g > 0) { estado.inventario[id] = g; estado.edad[id] = 0; guardar(); pintar(); avisar(`${D.ing[id].nombre}: apuntado`); }
+  if (id && g > 0) { corregirInventario(id, g); pintar(); avisar(`${D.ing[id].nombre}: apuntado`); }
 });
 
 // ---------------------------------------------------------------------------------------------
@@ -756,8 +948,24 @@ vista.addEventListener("submit", (ev) => {
   estado = cargar();
   D = prepararDatos(datos, estado.preciosChino);
   if (!estado.inventario) { estado.inventario = inventarioInicial(); guardar(); }
-  if (estado.semana) casaCambiada = estado.semana.slots.some((x) => estado.semana.casa[x.dia][x.toma] !== x.rac);
+  estado.ver.semana = null; // al abrir, el menú de la semana en curso
+  if (sem("compra") && fechaDia(sem("compra").inicio, 6) < fechaDia(lunesDeHoy(), 0)) estado.ver.compra = null;
   rutaPrevia = location.hash.split("/")[1];
   pintar();
-  if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+    navigator.serviceWorker.ready.then(descargarFotos).catch(() => {});
+  }
 })();
+
+/** Deja las fotos en el móvil poco a poco para verlas sin conexión (las guarda sw.js al pasar por él). */
+async function descargarFotos() {
+  if (navigator.connection?.saveData) return;
+  const c = await caches.open("menu-semanal-fotos-1");
+  const ya = new Set((await c.keys()).map((q) => new URL(q.url).pathname.split("/").pop()));
+  for (const id of Object.keys(D.recetas)) {
+    if (ya.has(id + ".webp")) continue;
+    const q = `fotos/${id}.webp`;
+    try { const res = await fetch(q); if (res.ok) await c.put(q, res); } catch { return; } // sin conexión: otro día
+  }
+}

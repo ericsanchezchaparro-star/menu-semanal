@@ -35,6 +35,8 @@ The plan is built from real Mercadona products and whole packages: every perisha
 - Difficulty easy or medium only.
 - Cuisines selectable: española, mediterránea, griega, italiana, mexicana, sudamericana, china, japonesa, coreana, sudeste asiático, india, oriente medio, magrebí.
 - Swap any dish ("no me gusta" vetoes it permanently).
+- Recipe book (Recetario) grouped by cuisine; any dish can be queued for the next generated menu.
+- Weeks are stored separately (menu, ticked shopping list, starting inventory); generating a new week never deletes earlier ones.
 - Per day and meal: 2, 1 or 0 people eating at home.
 - Zero waste of perishables; leftovers of long-life, frozen or pantry items go to a home inventory used first next week.
 - Shopping list with checkboxes that persist on the device.
@@ -43,7 +45,7 @@ The plan is built from real Mercadona products and whole packages: every perisha
 
 ## Evidence on Hand
 
-Real Mercadona catalogue (data/mercadona.json, ~4,400 products, warehouse mad1). 99 recipes written for this app. No photos of dishes; do not fabricate food photography.
+Real Mercadona catalogue (data/mercadona.json, ~4,400 products, warehouse mad1). 161 recipes written for this app. One real, openly licensed photo per recipe (data/fotos.json holds author, licence and source), shown as illustrative with its credit; do not fabricate food photography.
 
 ## Product Principles
 

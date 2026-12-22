@@ -156,7 +156,7 @@ components:
 
 **Creative North Star: "Cartel de mercado"**
 
-El dinero se lee como en un puesto de mercado. Cada coste es un cartelito amarillo clavado con chincheta y el presupuesto de la semana es el cartel principal, con cifras gruesas de rotulador en letra condensada. El resto de la app es el puesto: un toldo verde oscuro arriba y abajo, un suelo pálido y frío, tinta casi negra, filetes gruesos de tinta separando días y secciones, esquinas casi rectas. No hay fotos de comida, ni degradados, ni tarjetas redondeadas de recetario; la categoría (verde fresco, fotos, cantos redondos) queda rechazada a propósito.
+El dinero se lee como en un puesto de mercado. Cada coste es un cartelito amarillo clavado con chincheta y el presupuesto de la semana es el cartel principal, con cifras gruesas de rotulador en letra condensada. El resto de la app es el puesto: un toldo verde oscuro arriba y abajo, un suelo pálido y frío, tinta casi negra, filetes gruesos de tinta separando días y secciones, esquinas casi rectas. Cada plato lleva su foto, recta y sin adornos, como género expuesto en el puesto; no hay degradados ni tarjetas redondeadas de recetario.
 
 La densidad es de lista de trabajo: filas de 60 a 64 px, separadas por líneas finas, que se leen de un vistazo en el móvil con una mano. La jerarquía la llevan los rótulos condensados en mayúsculas y los filetes de 3 px, no las cajas. Solo el cartel y las etiquetas de precio salen del plano: están giradas un grado, con sombra suave, como papel clavado sobre el mostrador. Es una app de un solo usuario, solo móvil (columna máxima de 600 px), en español.
 
@@ -219,7 +219,7 @@ Un puesto de mercado: lona verde, suelo pálido, tinta negra, y dos colores fluo
 
 ## Layout
 
-Columna única de 600 px como máximo, centrada; por encima de 640 px el fondo pasa a gris verdoso (#e4e9e5) y la columna lleva un borde de 1 px, pero el diseño es solo para móvil. Márgenes laterales de 16 px (s4) en todo. Escala de espaciado de 4 px: 4, 8, 12, 16, 24, 32, 48. Las secciones (días, tiendas, bloques de receta) se separan 32 px (s6). El cartel de presupuesto se monta sobre el borde inferior del toldo (margen superior negativo) para que parezca clavado en la lona. Filas táctiles de 60 a 64 px; controles de 44 a 48 px de alto. La barra de pestañas es fija abajo, 64 px más el área segura, con cuatro columnas iguales; la cabecera respeta el área segura superior.
+Columna única de 600 px como máximo, centrada; por encima de 640 px el fondo pasa a gris verdoso (#e4e9e5) y la columna lleva un borde de 1 px, pero el diseño es solo para móvil. Márgenes laterales de 16 px (s4) en todo. Escala de espaciado de 4 px: 4, 8, 12, 16, 24, 32, 48. Las secciones (días, tiendas, bloques de receta) se separan 32 px (s6). El cartel de presupuesto se monta sobre el borde inferior del toldo (margen superior negativo) para que parezca clavado en la lona. Filas táctiles de 60 a 64 px; controles de 44 a 48 px de alto. La barra de pestañas es fija abajo, 64 px más el área segura, con cinco columnas iguales; la cabecera respeta el área segura superior.
 
 ## Elevation & Depth
 
@@ -268,7 +268,13 @@ Rectos y con peso, como un letrero de cartón.
 
 ### Navigation
 - **Cabecera (toldo):** verde toldo, título condensado en mayúsculas, subtítulo en verde claro, acción clara a la derecha. En receta, enlace «volver» en verde claro encima del título.
-- **Pestañas:** barra fija inferior en verde toldo con cuatro destinos (Semana, Compra, En casa, Ajustes), icono de trazo de 24 px y etiqueta de 0.75rem. Inactiva en verde claro; activa en suelo con una raya superior de 3 px en suelo.
+- **Pestañas:** barra fija inferior en verde toldo con cinco destinos (Semana, Compra, Recetario, En casa, Ajustes), icono de trazo de 24 px y etiqueta de 0.75rem. Inactiva en verde claro; activa en suelo con una raya superior de 3 px en suelo.
+
+### Selector de semanas
+Fila de botones sobre el toldo, visible solo con dos semanas o más: 52 px, borde de 2 px en verde claro, «Esta semana / La próxima» en pequeño y las fechas en Barlow 800. La elegida, en suelo con texto tinta.
+
+### Fotos y recetario
+Fotos 4:3 con radio de 3 px y sin sombra: miniatura de 64 px en las filas del menú y en las alternativas, a sangre en la receta con el crédito debajo. El recetario es una rejilla de dos columnas por cocina, sin cajas alrededor: foto, tipo, nombre, tiempo y kcal, y botón «Próximo menú» (en tinta con check cuando está añadido). Arriba, índice de cocinas fijo que se desplaza en horizontal.
 
 ### Cartel de precio (firma)
 Tarjeta amarilla con radio de 2 px, girada −1.1°, con sombra de cartel y una chincheta verde de 14 px centrada arriba. Lleva la cifra grande, «de X €», una barra de llenado de 10 px en tinta sobre tinta al 14 % y el resto en 600. Al entrar se clava: baja 14 px desde −4° hasta su giro en 0.7 s con la curva de salida. Sus hijas son las **etiquetas de precio**: amarillo, Barlow 800 a 1.125rem, radio 2 px, sombra de etiqueta, giro variable por fila; en verde claro cuando el cambio abarata.
@@ -296,7 +302,7 @@ Para cambiar un plato: panel en suelo con radio de 10 px arriba, asa de 44×5, m
 
 ### Don't:
 - **Don't** pintar de amarillo botones, pestañas, casillas, chips, foco, selección ni cajas de carga.
-- **Don't** usar fotos de comida, degradados ni tarjetas redondeadas de recetario.
+- **Don't** poner texto encima de las fotos, ni usar degradados o tarjetas redondeadas de recetario.
 - **Don't** girar ni dar sombra a nada que no sea un cartel (dinero o presupuesto imposible).
 - **Don't** usar Barlow Condensed para texto corrido ni la fuente del sistema para cifras de dinero.
 - **Don't** redondear esquinas por encima de 4 px salvo la hoja inferior, su asa, el interruptor y la chincheta.
